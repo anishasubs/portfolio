@@ -306,6 +306,11 @@
                 0 1px 0 rgba(255,255,255,0.6);
         }
 
+        .scent-strip__arrow--down { transform: rotate(90deg); }
+        /* Offsets the fade-in shift so the heading clears the nav */
+        #demo { scroll-margin-top: 20px; }
+        @media (max-width: 768px) { #demo { scroll-margin-top: 48px; } }
+
         /* ── Generic btn (used elsewhere on page) ── */
         .btn {
             display: inline-flex;
@@ -1423,9 +1428,9 @@
                     <span class="scent-strip__text">Take the Quiz</span>
                     <span class="scent-strip__arrow">&rarr;</span>
                 </a>
-                <a href="https://whifff.vercel.app/ledger" target="_blank" class="scent-strip">
-                    <span class="scent-strip__text">View the Ledger</span>
-                    <span class="scent-strip__arrow">&rarr;</span>
+                <a href="#demo" class="scent-strip">
+                    <span class="scent-strip__text">View Case Study</span>
+                    <span class="scent-strip__arrow scent-strip__arrow--down">&rarr;</span>
                 </a>
             </div>
         </div>
