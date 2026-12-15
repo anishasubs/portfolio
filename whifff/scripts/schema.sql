@@ -82,21 +82,30 @@ AS $$
   SELECT *
   FROM perfumes
   WHERE
-    -- prefix match first (fast, feels instant)
+    -- prefix match on name or brand
     name ILIKE query || '%'
     OR brand ILIKE query || '%'
-    -- then trigram similarity fallback
+    -- combined "brand name" match (e.g. "burberry goddess")
+    OR (brand || ' ' || name) ILIKE query || '%'
+    -- trigram similarity on individual fields
     OR similarity(name, query) > 0.25
     OR similarity(brand, query) > 0.25
+    -- trigram similarity on combined "brand name"
+    OR similarity(brand || ' ' || name, query) > 0.3
   ORDER BY
     -- exact prefix matches first
     CASE
       WHEN name ILIKE query || '%' THEN 0
-      WHEN brand ILIKE query || '%' THEN 1
+      WHEN brand ILIKE query || '%' THEN 0
+      WHEN (brand || ' ' || name) ILIKE query || '%' THEN 1
       ELSE 2
     END,
-    -- then by trigram similarity
-    GREATEST(similarity(name, query), similarity(brand, query)) DESC,
+    -- then by trigram similarity (include combined field)
+    GREATEST(
+      similarity(name, query),
+      similarity(brand, query),
+      similarity(brand || ' ' || name, query)
+    ) DESC,
     -- tie-break by popularity
     popularity_score DESC
   LIMIT lim;
