@@ -491,6 +491,73 @@
             .score-badge { text-align: left; }
             .need { gap: 16px; }
         }
+
+        /* ── Short version ── */
+        .rebars { margin-top: 44px; display: grid; gap: 18px; max-width: 820px; }
+        .rb { display: grid; grid-template-columns: 150px minmax(0,1fr) 80px; gap: 18px; align-items: center; }
+        .rb-l { font-size: 15px; color: var(--muted); }
+        .rb-t { height: 34px; border-radius: 6px; background: var(--panel); overflow: hidden; }
+        .rb-t i { display: block; height: 100%; background: var(--red); border-radius: 6px; }
+        .rb b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 40px; line-height: 1; }
+        .heard { margin-top: 44px; border-top: 1px solid var(--line); }
+        .hd { display: grid; grid-template-columns: 190px minmax(0,1fr) 190px; gap: 32px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
+        .hd-who { font-size: 14px; color: var(--muted); line-height: 1.45; } .hd-who b { display: block; font-size: 18px; color: var(--text); }
+        .hd-say { font-size: 19px; line-height: 1.5; color: var(--text); }
+        .hd-to { font-size: 17px; font-weight: 700; color: var(--gold); line-height: 1.35; } .hd-to span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+        .hd-c { grid-template-columns: 190px minmax(0,1fr) 250px; }
+        .pull-by { margin-top: 14px; font-size: 16px; color: var(--muted); max-width: 620px; }
+        .trailer-inline { height: auto; min-height: 0; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line); margin-top: 24px; }
+        .trailer-inline .trailer-cap { bottom: 28px; }
+        .sf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 28px; margin-top: 56px; }
+        .sf img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+        .sf h3 { font-size: 21px; font-weight: 800; margin: 18px 0 6px; }
+        .sf h3 span { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 26px; color: var(--red-br); margin-right: 12px; }
+        .sf p { color: var(--muted); font-size: 16px; }
+        .sf a { display: inline-block; margin-top: 8px; padding: 8px 0; color: var(--blue-br); font-size: 15px; font-weight: 600; text-decoration: none; }
+        .sf a:hover { text-decoration: underline; }
+        @media (max-width: 680px) {
+            .rb { grid-template-columns: minmax(0,1fr) 72px; gap: 6px 12px; } .rb-l { grid-column: 1 / -1; }
+            .sf-grid { grid-template-columns: 1fr; }
+            .hd, .hd-c { grid-template-columns: minmax(0,1fr); gap: 8px; padding: 22px 0; }
+            .trailer-inline .trailer-cap { bottom: 12px; }
+        }
+        @font-face { font-family: 'Bebas Neue'; src: url(assets/bebas-neue.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+        .rs { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .rs > div { padding: 28px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+        .rs h3 { font-size: 15px; font-weight: 700; color: var(--gold); margin: 0 0 18px; } .rs ol { list-style: none; counter-reset: q; margin: 0; padding: 0; display: grid; gap: 16px; } .rs li { counter-increment: q; display: grid; grid-template-columns: 28px minmax(0,1fr); align-items: baseline; font-size: 19px; line-height: 1.4; } .rs li::before { content: counter(q); font: 400 26px/1 'Bebas Neue', sans-serif; color: var(--red-br); }
+        .rs dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; } .rs dt { font: 400 50px/1 'Bebas Neue', sans-serif; } .rs dd { margin: 4px 0 0; font-size: 16px; line-height: 1.4; color: var(--muted); }
+        .rs-then { margin-top: 28px; font-size: 19px; line-height: 1.5; max-width: 760px; } .rs-then b { color: var(--gold); }
+        @media (max-width: 680px) { .rs { grid-template-columns: minmax(0,1fr); } .rs > div { padding: 22px 20px; } .rs li, .rs-then { font-size: 17px; } }
+        .sg-key { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 40px; font-size: 15px; color: var(--muted); } .sg-key span { display: inline-flex; align-items: center; gap: 8px; } .sg-key i { width: 12px; height: 12px; border-radius: 3px; }
+        .sgs { margin-top: 20px; display: grid; gap: 14px; } .sg { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 18px; align-items: center; } .sg-l { font-size: 17px; font-weight: 700; }
+        .sg-b { display: flex; gap: 4px; height: 64px; } .sg-b i { display: flex; align-items: center; justify-content: center; min-width: 0; border-radius: 6px; font: 400 30px/1 'Bebas Neue', sans-serif; }
+        .sy { background: #2B4C8F; color: #FFFFFF; } .su { background: var(--gold); color: #1A1200; } .sn { background: #2A3350; color: #C3CCE4; }
+        .punch { margin-top: 36px; font-size: 21px; line-height: 1.5; max-width: 760px; } .punch b { color: var(--gold); }
+        .yrs { margin-top: 44px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
+        .yrs > div { display: flex; flex-direction: column; } .yrs b { font: 400 54px/1 'Bebas Neue', sans-serif; } .yc-t { display: flex; align-items: flex-end; height: 190px; margin: 10px 0 16px; border-radius: 10px; background: var(--panel-2); overflow: hidden; } .yc-t i { width: 100%; background: #3B63B5; }
+        .yrs strong { font-size: 17px; } .yrs small { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--muted); } .is-hot b { color: var(--red-br); } .is-hot .yc-t i { background: var(--red); }
+        .day { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+        .day li { padding: 18px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); } .day time { display: block; font-size: 14px; color: var(--muted); } .day b { display: block; margin: 8px 0 2px; font-size: 19px; } .day span { font-size: 15px; line-height: 1.4; color: var(--muted); }
+        .day .is-lp { background: var(--red); border-color: var(--red); } .day .is-lp time, .day .is-lp span { color: #FFFFFF; }
+        .facts { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; } .facts-4 { grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 28px; }
+        .facts > div { border-top: 1px solid var(--line); padding-top: 16px; } .facts b { display: block; font: 400 56px/1 'Bebas Neue', sans-serif; } .facts span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+        .math { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 28px; } .math li { position: relative; padding: 24px 18px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
+        .math b { display: block; font: 400 40px/1 'Bebas Neue', sans-serif; white-space: nowrap; } .math span { display: block; margin-top: 8px; font-size: 16px; line-height: 1.4; color: var(--muted); } .math li + li::before { content: '\2192'; position: absolute; left: -24px; top: 30px; color: var(--muted); font-size: 18px; }
+        .math .is-sum { background: var(--gold); border-color: var(--gold); color: #1A1200; } .math .is-sum span { color: #3A2900; }
+        .north { margin-top: 40px; padding: 28px 30px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 28px; align-items: center; } .north span { grid-column: 1 / -1; font-size: 15px; color: var(--gold); font-weight: 700; } .north b { font: 400 80px/1 'Bebas Neue', sans-serif; } .north p { font-size: 21px; line-height: 1.4; max-width: 520px; }
+        @media (max-width: 900px) { .math { grid-template-columns: 1fr 1fr; gap: 14px; } .math li + li::before { display: none; } .facts-4 { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 680px) { .day { grid-template-columns: minmax(0,1fr); gap: 8px; } .day li { display: grid; grid-template-columns: 82px minmax(0,1fr); column-gap: 12px; padding: 14px 16px; } .day time { grid-row: 1 / 3; } .day b { margin: 0; }
+            .yrs { grid-template-columns: 1fr 1fr; gap: 32px 16px; } .yc-t { height: 110px; } .facts { grid-template-columns: minmax(0,1fr); gap: 18px; } .facts-4 { grid-template-columns: 1fr 1fr; } .sg { grid-template-columns: minmax(0,1fr); gap: 8px; } .sg-b { height: 52px; } .sg-b i { font-size: 24px; }
+            .math { grid-template-columns: minmax(0,1fr); } .north { grid-template-columns: minmax(0,1fr); } .north b { font-size: 64px; } .punch { font-size: 18px; } }
+        .wt { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: 30fr 25fr 20fr 15fr 10fr; gap: 6px; } .wt li { min-width: 0; padding: 16px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+        .wt b { display: block; font: 400 38px/1 'Bebas Neue', sans-serif; } .wt strong { display: block; margin-top: 6px; font-size: 15px; } .wt span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--muted); } .wt li:first-child { background: var(--red); border-color: var(--red); } .wt li:first-child span { color: #fff; }
+        .grid { margin-top: 32px; display: grid; gap: 6px; } .gr { display: grid; grid-template-columns: minmax(0,1fr) repeat(5, 84px) 96px; gap: 6px; align-items: stretch; } .gr > span { display: grid; place-items: center; min-height: 58px; border-radius: 8px; font-size: 17px; font-weight: 700; }
+        .gr-h > span { min-height: 0; padding: 4px 0; font-size: 14px; font-weight: 500; color: var(--muted); } .gr-h > span:first-child { justify-items: start; } .gr .gr-n { place-items: center start; align-content: center; padding: 8px 0; } .gr-n b { font-size: 18px; } .gr-n small { font-size: 14px; font-weight: 400; color: var(--muted); }
+        .gc5 { background: #3E6BC4; color: #fff; } .gc4 { background: #2B4C8F; color: #fff; } .gc3 { background: #1E3157; color: #C9D4EE; } .gc2 { background: #151F38; color: #9AA7C7; }
+        .gr .gr-s { font: 400 34px/1 'Bebas Neue', sans-serif; } .is-in .gr-s { color: var(--gold); } .is-in .gr-n small { color: var(--green); } .is-cut .gr-s, .is-later .gr-s { color: var(--muted); } .is-cut .gr-n small { color: var(--red-br); }
+        .trade { margin-top: 40px; padding: 28px 30px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 32px; align-items: center; } .trade p { font-size: 18px; line-height: 1.55; } .trade p b { display: block; margin-bottom: 6px; font-size: 21px; }
+        .tr-c { display: grid; gap: 14px; } .tr-c > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; } .tr-c span { grid-column: 1 / -1; font-size: 15px; font-weight: 700; } .tr-c i { font-style: normal; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; background: #2B4C8F; font-size: 15px; } .tr-c u { text-decoration: none; font: 400 30px/1 'Bebas Neue', sans-serif; } .tr-c .lo { background: #151F38; color: var(--red-br); } .tr-c .hi { background: var(--gold); color: #1A1200; }
+        @media (max-width: 980px) { .wt { grid-template-columns: minmax(0,1fr); } .wt li { display: grid; grid-template-columns: 70px minmax(0,1fr); column-gap: 12px; padding: 12px 14px; } .wt b { grid-row: 1 / 3; align-self: center; } .wt strong { margin: 0; } .wt span { margin: 2px 0 0; } .trade { grid-template-columns: minmax(0,1fr); gap: 22px; padding: 22px 20px; }
+            .gr-h { display: none; } .grid { gap: 22px; } .gr { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 5px; } .gr .gr-n { grid-column: 1 / 5; grid-row: 1; padding: 0; min-height: 0; } .gr .gr-s { grid-column: 5; grid-row: 1; min-height: 0; } .gr > span[data-l] { min-height: 60px; align-content: center; } .gr > span[data-l]::after { content: attr(data-l); font-size: 12px; font-weight: 500; } }
     </style>
 </head>
 <body>
@@ -518,16 +585,6 @@
         </ul>
     </nav>
 
-    <!-- Trailer (page opener) -->
-    <section class="trailer-hero" id="trailer">
-        <video class="trailer-vid" id="trailerVid" poster="assets/trailer-poster.jpg" preload="none" playsinline>
-            <source src="assets/trailer.mp4" type="video/mp4">
-        </video>
-        <div class="trailer-scrim"></div>
-        <button class="trailer-play" id="trailerPlay" aria-label="Play the trailer"></button>
-        <div class="trailer-cap">&#9654;&nbsp; Watch the 55-second trailer &middot; <b>sound on</b></div>
-        <a class="trailer-scroll" href="#top-hero">Skip to the case study<span>&darr;</span></a>
-    </section>
 
     <!-- Hero -->
     <header class="hero" id="top-hero">
@@ -536,356 +593,235 @@
             <div class="hero-badge"><span class="live-dot"></span>Columbia PM Lab · In partnership with the NBA</div>
             <h1 class="hero-title">NBA LEAGUE PASS</h1>
             <div class="hero-sub">From game-night utility to daily habit</div>
-            <p class="hero-desc">League Pass is the world's NBA streaming service — but most subscribers only open it when their team is live. This is a retention redesign for its highest-churn tier: an integrated, video-first product that turns occasional viewers into daily fans.</p>
+            <p class="hero-desc">Most subscribers only open League Pass when their team is live. We redesigned it to give them a reason to come back every day.</p>
             <div class="hero-ctas">
-                <a href="#demo" class="btn btn-primary">Watch the live demo &rarr;</a>
+                <a href="#trailer" class="btn btn-primary">Watch the trailer</a>
                 <a href="https://nba-league-pass.vercel.app/prototype-desktop-live.html" target="_blank" rel="noopener" class="btn btn-ghost">Open the prototype</a>
             </div>
-            <div class="hero-stats">
-                <div class="hero-stat"><div class="n"><b>42%</b></div><div class="l">of Standard subs<br>"still thinking"</div></div>
-                <div class="hero-stat"><div class="n"><b>$95M</b></div><div class="l">seasonal revenue<br>at risk</div></div>
-                <div class="hero-stat"><div class="n"><b>3&times;</b></div><div class="l">re-sub lift from<br>the frequency habit</div></div>
-                <div class="hero-stat"><div class="n"><b>18&rarr;4</b></div><div class="l">ideas scored down<br>to a shipped MVP</div></div>
-            </div>
         </div>
-        <div class="hero-credit">Columbia PM Lab · Group 03 · Anisha Subberwal, Chris Ebhogiaye, Mary Zeng, Ndeye Diarra · 2026</div>
+        <div class="hero-credit">Columbia PM Lab team of four · Anisha Subberwal, Chris Ebhogiaye, Mary Zeng, Ndeye Diarra · 2026</div>
     </header>
-
-    <!-- Meta bar -->
-    <section class="bg-2" style="padding: 56px 0;">
-        <div class="container">
-            <div class="meta-bar fade-in">
-                <div class="meta-cell"><h5>Role</h5><p>Product Management<br><span>research, strategy &amp; prototyping</span></p></div>
-                <div class="meta-cell"><h5>Context</h5><p>Columbia PM Lab<br><span>live brief with the NBA</span></p></div>
-                <div class="meta-cell"><h5>Timeline</h5><p>Feb&ndash;May 2026<br><span>MRD &rarr; PRD &rarr; prototype</span></p></div>
-                <div class="meta-cell"><h5>Deliverable</h5><p>Retention MVP<br><span>4-feature habit loop</span></p></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Demo -->
-    <section id="demo" class="fade-in">
-        <div class="container">
-            <span class="section-tag">The Prototype</span>
-            <h2>See the <span class="accent">live game</span> experience</h2>
-            <p class="section-desc">A working prototype of the redesigned live broadcast — win-probability, player lines, and a real-time reaction pulse rendered as overlays on top of the game. Interactive: click around inside the frame.</p>
-            <div class="embed-block">
-                <div class="browser-frame">
-                    <div class="browser-bar">
-                        <div class="browser-dots"><i></i><i></i><i></i></div>
-                        <div class="browser-url">nba-league-pass.vercel.app/prototype-desktop-live</div>
-                    </div>
-                    <div class="scaled-embed" data-w="1280" data-h="800">
-                        <iframe loading="lazy" data-src="https://nba-league-pass.vercel.app/prototype-desktop-live.html" title="NBA League Pass — live game prototype"></iframe>
-                    </div>
-                </div>
-                <div class="embed-hint">&#9432;&nbsp; Heat vs. Bulls, live overlays on the broadcast &mdash; <b>click and explore the real prototype above</b></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Problem -->
-    <section class="bg-2 bg-hair fade-in">
-        <div class="container">
-            <span class="section-tag">The Problem</span>
-            <h2>A frequency problem<br>wearing a <span class="accent">churn problem's</span> clothes</h2>
-            <p class="section-desc">League Pass has ~3M subscribers, but the Standard tier &mdash; roughly 70% of the base &mdash; behaves like a game-night-only utility. People think about the NBA all day and open the app twice a week. The retention problem is, at its root, a frequency problem.</p>
-            <div class="stat-grid">
-                <div class="stat-card"><div class="big"><b>96%</b></div><div class="lab">use League Pass <em>only</em> for live games &mdash; under 40% ever touch Replays or Stats</div></div>
-                <div class="stat-card"><div class="big"><b>~3</b></div><div class="lab">other apps the average subscriber juggles for NBA content (ESPN, Reddit, X)</div></div>
-                <div class="stat-card"><div class="big"><b>32%</b></div><div class="lab">of Standard subs plan to re-subscribe &mdash; vs. 62% of Premium, a near-2&times; gap</div></div>
-                <div class="stat-card"><div class="big"><b>80<span style="font-size:34px">%+</span></b></div><div class="lab">of new subscribers drop off within their first few weeks of signup</div></div>
-            </div>
-            <p class="src-note">Sources: subscriber survey (n=134, Prolific, Feb 2026) &amp; NBA product-team cohort data. Figures rounded for the public case study.</p>
-            <div class="pull">
-                <q>"The retention problem is fundamentally a frequency problem."</q>
-                <div class="who">Guiding thesis · PRD §1</div>
-            </div>
-        </div>
-    </section>
 
     <!-- Research -->
     <section class="fade-in">
         <div class="container">
-            <span class="section-tag">Research &amp; Method</span>
-            <h2>We let the <span class="accent">data pick the fight</span></h2>
-            <p class="section-desc">Before touching a wireframe, we sized the segments against revenue and churn, then pressure-tested three unmet-need hypotheses with real subscribers.</p>
-            <div class="cards c3">
-                <div class="card">
-                    <div class="kicker">Quantitative</div>
-                    <h4>134-subscriber survey</h4>
-                    <p>Recruited on Prolific (Feb 2026). Segmented by tier &mdash; 69% Standard, 18% Premium &mdash; and cross-cut for re-subscription intent, feature discovery, and weekly usage.</p>
+            <span class="section-tag">The Research</span>
+            <h2>We asked 134 fans<br><span class="accent">what keeps them.</span></h2>
+            <p class="section-desc">The question was how to keep more League Pass subscribers. Before designing anything, we surveyed current and past subscribers in February 2026 to find out who stays, who leaves and what they do in between.</p>
+            <div class="rs">
+                <div class="rs-q">
+                    <h3>What we asked</h3>
+                    <ol>
+                        <li>Will you re-subscribe next season?</li>
+                        <li>How often do you open it in a week?</li>
+                        <li>Which features do you use?</li>
+                        <li>Where else do you follow the NBA?</li>
+                    </ol>
                 </div>
-                <div class="card">
-                    <div class="kicker">Qualitative</div>
-                    <h4>In-depth interviews</h4>
-                    <p>One-on-one sessions with out-of-market diehards, casual bettors, and lapsed season-ticket holders &mdash; surfacing the "second-screen" behavior the survey only hinted at.</p>
-                </div>
-                <div class="card">
-                    <div class="kicker">Partner data</div>
-                    <h4>NBA cohort analysis</h4>
-                    <p>The NBA product team shared weekly signup trends and new-user retention cohorts &mdash; which is how the first-few-weeks drop-off cliff surfaced.</p>
+                <div class="rs-w">
+                    <h3>Who answered</h3>
+                    <dl>
+                        <div><dt>69%</dt><dd>on Standard, the main plan</dd></div>
+                        <div><dt>18%</dt><dd>on Premium</dd></div>
+                        <div><dt>34%</dt><dd>in their first year</dd></div>
+                        <div><dt>54%</dt><dd>aged 35 to 54</dd></div>
+                    </dl>
                 </div>
             </div>
-            <div class="pull" style="border-left-color: var(--blue);">
-                <q>"A Heat fan in Houston and a Cavs fan in Cleveland should open the same app and see two genuinely different experiences."</q>
-                <div class="who">Value proposition · PRD §2</div>
-            </div>
+            <p class="rs-then">Then we sat down with <b>seven subscribers</b> for longer interviews, to hear the reasons behind the numbers.</p>
+            <p class="src-note">Recruited through Prolific, a paid research panel. Answers show what people plan to do, not what they did.</p>
         </div>
     </section>
 
-    <!-- Segment + personas -->
+    <!-- Stakes -->
     <section class="bg-2 bg-hair fade-in">
         <div class="container">
-            <span class="section-tag">The Target User</span>
-            <h2>One tier, <span class="accent">three fans</span></h2>
-            <p class="section-desc">We focused on <strong style="color:var(--text)">Standard tier</strong> &mdash; the largest revenue bucket, the highest churn risk, and the lowest feature discovery. Three personas anchored the work; the out-of-market diehard led.</p>
-            <div class="persona-grid">
-                <div class="persona primary">
-                    <span class="flag">&#9733; Primary persona</span>
-                    <div class="avatar">HH</div>
-                    <h4>Hardcore Harry</h4>
-                    <div class="role">36 · Software engineer · Houston · Heat superfan</div>
-                    <p>Out-of-market diehard. Runs League Pass, r/NBA, X and the family group chat at once. Sky-high NBA intent, near-zero League Pass opens between his team's games.</p>
-                </div>
-                <div class="persona">
-                    <div class="avatar">CD</div>
-                    <h4>Casual Bettor Danny</h4>
-                    <div class="role">21 · Student · Boston · shares 1 login &times; 4</div>
-                    <p>Places small bets and wants signal-grade alerts and live stats &mdash; not another feed to scroll.</p>
-                </div>
-                <div class="persona">
-                    <div class="avatar">FA</div>
-                    <h4>Family-First Anthony</h4>
-                    <div class="role">55 · Cleveland · lifelong Cavs fan</div>
-                    <p>Former season-ticket holder. His churn risk isn't interest &mdash; it's navigation friction and forgetting to come back.</p>
-                </div>
+            <span class="section-tag">The Stakes</span>
+            <h2>Four in ten<br><span class="accent">hadn&rsquo;t decided.</span></h2>
+            <p class="section-desc">Will you come back next season? On the Standard plan, the biggest group didn&rsquo;t say yes or no. They said &ldquo;still thinking.&rdquo; Those are the fans a better product can still win.</p>
+            <div class="sg-key"><span><i class="sy"></i>Yes</span><span><i class="su"></i>Still thinking</span><span><i class="sn"></i>No, or changing plan</span></div>
+            <div class="sgs" role="img" aria-label="Standard: 32 percent yes, 42 percent still thinking, 26 percent no or changing plan. Premium: 62 percent yes, 21 percent still thinking, 17 percent no or changing plan.">
+                <div class="sg"><span class="sg-l">Standard</span><div class="sg-b"><i class="sy" style="flex:32">32%</i><i class="su" style="flex:42">42%</i><i class="sn" style="flex:26">26%</i></div></div>
+                <div class="sg"><span class="sg-l">Premium</span><div class="sg-b"><i class="sy" style="flex:62">62%</i><i class="su" style="flex:21">21%</i><i class="sn" style="flex:17">17%</i></div></div>
             </div>
+            <p class="src-note">Our survey, Feb 2026. Standard: 93 subscribers. Premium: 24.</p>
         </div>
     </section>
 
-    <!-- Unmet needs -->
+    <!-- Insight -->
     <section class="fade-in">
         <div class="container">
-            <span class="section-tag">What We Validated</span>
-            <h2>Three unmet needs, <span class="accent">all confirmed</span></h2>
-            <p class="section-desc">Each hypothesis was pre-registered, then tested. All three held.</p>
-            <div class="cards" style="margin-top:44px;">
-                <div class="card need">
-                    <div class="num">01</div>
-                    <div>
-                        <h4>The game-night-only gap <span class="tier high">High</span></h4>
-                        <p>Subscribers think about the NBA all day but use League Pass only for live games &mdash; then jump to other apps for everything in between.</p>
-                        <div class="proof">Proof: 96% use it mainly for live games; the average fan uses ~3 other NBA apps.</div>
-                    </div>
-                </div>
-                <div class="card need">
-                    <div class="num">02</div>
-                    <div>
-                        <h4>Passive viewing &amp; undiscovered value <span class="tier high">High</span></h4>
-                        <p>Subscribers want more than a passive stream, but never discover the features League Pass already has &mdash; so the subscription feels like "just live games."</p>
-                        <div class="proof">Proof: 60%+ never use Replays or Stats; 36% open the app 0&ndash;2&times; a week.</div>
-                    </div>
-                </div>
-                <div class="card need blue">
-                    <div class="num">03</div>
-                    <div>
-                        <h4>The superfan identity gap <span class="tier med">Medium</span></h4>
-                        <p>Premium's differentiators (4K, no ads, concurrent streams) don't match Standard subscribers' actual pains &mdash; so loyal fans feel unrecognized rather than upgraded.</p>
-                        <div class="proof">Signal: existing NBA ID exists but "doesn't deliver much value to fans."</div>
-                    </div>
-                </div>
+            <span class="section-tag">The Insight</span>
+            <h2>It looks like churn.<br>It's a <span class="accent">frequency</span> problem.</h2>
+            <p class="section-desc">People who open League Pass three or four times a week are three times as likely to plan on re-subscribing as those who open it once or twice.</p>
+            <div class="rebars" role="img" aria-label="Share who plan to re-subscribe, by weekly opens: 14 percent at 1 to 2 opens, 43 percent at 3 to 4, 59 percent at 5 or more.">
+                <div class="rb"><span class="rb-l">1&ndash;2 opens a week</span><span class="rb-t"><i style="width:14%"></i></span><b>14%</b></div>
+                <div class="rb"><span class="rb-l">3&ndash;4 opens</span><span class="rb-t"><i style="width:43%"></i></span><b>43%</b></div>
+                <div class="rb"><span class="rb-l">5+ opens</span><span class="rb-t"><i style="width:59%"></i></span><b>59%</b></div>
+            </div>
+            <p class="punch"><b>88%</b> of the people who plan to come back open it at least three times a week.</p>
+            <p class="src-note">Share who plan to re-subscribe, by weekly opens. Our survey of 134 subscribers, all tiers, Feb 2026. A correlation, not proof of cause.</p>
+        </div>
+    </section>
+
+    <!-- First year -->
+    <section class="bg-2 bg-hair fade-in">
+        <div class="container">
+            <span class="section-tag">The First Year</span>
+            <h2>The habit is won<br><span class="accent">or lost early.</span></h2>
+            <p class="section-desc">New subscribers are the least likely to plan on coming back, and the least likely to open the app. So we designed for the first two weeks, not the fourth season.</p>
+            <div class="yrs">
+                <div class="yc is-hot"><b>15%</b><span class="yc-t"><i style="height:15%"></i></span><strong>First year</strong><small>57% open it twice a week or less</small></div><div class="yc"><b>30%</b><span class="yc-t"><i style="height:30%"></i></span><strong>Second year</strong><small>32% open it twice a week or less</small></div><div class="yc"><b>44%</b><span class="yc-t"><i style="height:44%"></i></span><strong>Third year</strong><small>36% open it twice a week or less</small></div><div class="yc"><b>77%</b><span class="yc-t"><i style="height:77%"></i></span><strong>Four or more</strong><small>4% open it twice a week or less</small></div>
+            </div>
+            <p class="src-note">Share who plan to re-subscribe, by years subscribed. Groups of 25 to 46 people. Part of the gap is that unhappy fans have already left.</p>
+        </div>
+    </section>
+
+    <!-- Interviews -->
+    <section class="fade-in">
+        <div class="container">
+            <span class="section-tag">The Interviews</span>
+            <h2>The survey told us what.<br><span class="accent">Seven interviews</span> told us why.</h2>
+            <div class="heard">
+                <div class="hd"><p class="hd-who"><b>Knicks fan</b>Premium subscriber</p><p class="hd-say">Spots a close game on ESPN or Twitter, then opens League Pass for the fourth quarter.</p><p class="hd-to"><span>Led to</span>Close-game alerts</p></div>
+                <div class="hd"><p class="hd-who"><b>Same fan</b>On opening the app</p><p class="hd-say">Comes to watch, but the home screen leads with articles and power rankings.</p><p class="hd-to"><span>Led to</span>Video-first home</p></div>
+                <div class="hd"><p class="hd-who"><b>Warriors fan</b>Former subscriber</p><p class="hd-say">Keeps up through Reddit, Instagram and highlights. Full games are long, and time zones get in the way.</p><p class="hd-to"><span>Led to</span>Morning briefing</p></div>
+                <div class="hd"><p class="hd-who"><b>Raptors fan</b>Premium, three years</p><p class="hd-say">Didn&rsquo;t know about the daily quiz or other features he was already paying for.</p><p class="hd-to"><span>Led to</span>Onboarding</p></div>
+            </div>
+            <div class="pull">
+                <q>&ldquo;It depends on how good the Heat are next year.&rdquo;</q>
+                <p class="pull-by">A Miami Heat fan living out of market, on whether he&rsquo;ll re-subscribe. His team was keeping him, not the product.</p>
             </div>
         </div>
     </section>
 
-    <!-- Product decision -->
+    <!-- Person -->
+    <section class="bg-2 bg-hair fade-in">
+        <div class="container">
+            <span class="section-tag">The Fan</span>
+            <h2>Harry follows the NBA <span class="accent">all day.</span><br>Just not here.</h2>
+            <p class="section-desc">Harry is the persona we built from the research: a Miami Heat superfan living in Houston. On a game day he makes five stops for basketball. League Pass is one of them.</p>
+            <ol class="day">
+                <li><time>7:30 am</time><b>ESPN</b><span>Last night&rsquo;s scores</span></li>
+                <li><time>12:00 pm</time><b>X</b><span>Trade rumors</span></li>
+                <li><time>6:00 pm</time><b>YouTube</b><span>Highlights on the way home</span></li>
+                <li class="is-lp"><time>8:00 pm</time><b>League Pass</b><span>The Heat game</span></li>
+                <li><time>9:45 pm</time><b>Reddit</b><span>Game talk on r/NBA</span></li>
+            </ol>
+            <div class="facts">
+                <div><b>53%</b><span>use League Pass for live games and nothing else</span></div>
+                <div><b>72%</b><span>also follow the NBA on social media</span></div>
+                <div><b>65%</b><span>also use sports news apps like ESPN</span></div>
+            </div>
+            <p class="src-note">Harry&rsquo;s day is a composite. The percentages are from our survey of 134 subscribers.</p>
+        </div>
+    </section>
+
+    <!-- Constraints -->
+    <section class="fade-in">
+        <div class="container">
+            <span class="section-tag">The Constraints</span>
+            <h2>What we <span class="accent">couldn't change</span></h2>
+            <div class="heard">
+                <div class="hd hd-c"><p class="hd-who"><b>Blackouts</b></p><p class="hd-say">Broadcast deals decide which games are blocked. Fans told us it was a top frustration, but the product team can&rsquo;t fix it.</p><p class="hd-to"><span>So we focused on</span>Value beyond the live game</p></div>
+                <div class="hd hd-c"><p class="hd-who"><b>The NBA calendar</b></p><p class="hd-say">Interest follows the schedule. Fans drift when their team falls out of contention, and many cancel in the off-season.</p><p class="hd-to"><span>So we planned to</span>Test in Summer League and preseason, launch on opening night</p></div>
+                <div class="hd hd-c"><p class="hd-who"><b>Traffic spikes</b></p><p class="hd-say">Opening night, Christmas Day and the playoffs bring far more viewers at once. That&rsquo;s the worst time for a stream to fail.</p><p class="hd-to"><span>So we planned for</span>Far more streams at once than a normal night</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Decision -->
     <section class="bg-2 bg-hair fade-in">
         <div class="container">
             <span class="section-tag">The Decision</span>
-            <h2>18 ideas in.<br>A <span class="accent">habit loop</span> out.</h2>
-            <p class="section-desc">We scored 18 feature ideas against a weighted matrix &mdash; weighting habit-formation impact highest, because frequency is the strongest predictor of renewal. The redesign didn't win on novelty; it won on being the foundation everything else stands on.</p>
-            <div class="criteria-row">
-                <span class="crit-pill">Habit Formation <b>30%</b></span>
-                <span class="crit-pill">Desirability <b>25%</b></span>
-                <span class="crit-pill">Feasibility <b>20%</b></span>
-                <span class="crit-pill">Business Priority <b>15%</b></span>
-                <span class="crit-pill">Differentiation <b>10%</b></span>
-            </div>
-            <table class="score-table">
-                <thead>
-                    <tr><th>Feature idea</th><th>Weighted</th><th>Verdict</th></tr>
-                </thead>
-                <tbody>
-                    <tr class="win"><td>Video-First Home Screen Redesign</td><td><span class="score-badge hi">4.80</span></td><td><span class="verdict now">Ship &mdash; MVP core</span></td></tr>
-                    <tr><td>Personalized Team-First Experience</td><td><span class="score-badge">4.35</span></td><td><span class="verdict now">Folded into home</span></td></tr>
-                    <tr><td>Morning Check-In / Daily Briefing</td><td><span class="score-badge">4.30</span></td><td><span class="verdict now">Ship</span></td></tr>
-                    <tr><td>Close-Game Smart Notifications</td><td><span class="score-badge">4.25</span></td><td><span class="verdict now">Ship</span></td></tr>
-                    <tr><td>First 7-Day Onboarding Sequence</td><td><span class="score-badge">4.05</span></td><td><span class="verdict now">Ship</span></td></tr>
-                    <tr><td>NBA ID Superfan Layer</td><td><span class="score-badge">3.50</span></td><td><span class="verdict later">Next</span></td></tr>
-                    <tr><td>In-Game Predictions / MVP Voting</td><td><span class="score-badge lo">2.70</span></td><td><span class="verdict cut">Cut &mdash; no return reason</span></td></tr>
-                    <tr><td>Live Game Chat</td><td><span class="score-badge lo">2.60</span></td><td><span class="verdict cut">Cut &mdash; reinforces game-night</span></td></tr>
-                    <tr><td>Reddit / Social Integration</td><td><span class="score-badge lo">2.55</span></td><td><span class="verdict cut">Cut &mdash; brand-safety risk</span></td></tr>
-                </tbody>
-            </table>
-            <div class="cards c2" style="margin-top:24px;">
-                <div class="card">
-                    <div class="kicker">Explicit non-goal</div>
-                    <h4>Blackouts</h4>
-                    <p>The single most-cited complaint &mdash; and deliberately out of scope. Blackouts are set by broadcast-rights deals outside the product team's control; chasing them would burn the sprint on something we couldn't ship.</p>
-                </div>
-                <div class="card">
-                    <div class="kicker">Explicit non-goal</div>
-                    <h4>Becoming a multi-sport hub</h4>
-                    <p>We positioned League Pass as NBA-specific <em>depth</em>, not breadth. Competing with ESPN or YouTube TV on coverage dilutes the one thing League Pass can own: the daily NBA fan.</p>
-                </div>
-            </div>
+            <h2>18 ideas in.<br><span class="accent">Four</span> out.</h2>
+            <p class="section-desc">We gave every idea a 1 to 5 on five questions. Habit counted the most, because how often people open League Pass was our clearest sign of who plans to stay.</p>
+            <ol class="wt"><li style="--w:30"><b>30%</b><strong>Habit</strong><span>Will it bring you back between games?</span></li><li style="--w:25"><b>25%</b><strong>Fan need</strong><span>Does it solve something fans told us?</span></li><li style="--w:20"><b>20%</b><strong>Feasible</strong><span>Can it be built without outside partners?</span></li><li style="--w:15"><b>15%</b><strong>Business</strong><span>Does it help the NBA keep subscribers?</span></li><li style="--w:10"><b>10%</b><strong>Different</strong><span>Is it hard to copy?</span></li></ol>
+            <div class="grid" role="table" aria-label="Scores for seven of the 18 ideas on five criteria, with the weighted total"><div class="gr gr-h" role="row"><span role="columnheader">Idea</span><span role="columnheader">Habit</span><span role="columnheader">Fan need</span><span role="columnheader">Feasible</span><span role="columnheader">Business</span><span role="columnheader">Different</span><span role="columnheader">Score</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Video-first home</b><small>Prototyped</small></span><span class="gc5" role="cell" data-l="Habit">5</span><span class="gc5" role="cell" data-l="Fan need">5</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc5" role="cell" data-l="Business">5</span><span class="gc5" role="cell" data-l="Different">5</span><span class="gr-s" role="cell">4.80</span></div><div class="gr is-fold" role="row"><span class="gr-n" role="rowheader"><b>Team-first content</b><small>Built into all four</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc5" role="cell" data-l="Fan need">5</span><span class="gc5" role="cell" data-l="Feasible">5</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc3" role="cell" data-l="Different">3</span><span class="gr-s" role="cell">4.35</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Morning briefing</b><small>Prototyped</small></span><span class="gc5" role="cell" data-l="Habit">5</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc4" role="cell" data-l="Different">4</span><span class="gr-s" role="cell">4.30</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Close-game alerts</b><small>Prototyped</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc5" role="cell" data-l="Fan need">5</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc4" role="cell" data-l="Different">4</span><span class="gr-s" role="cell">4.25</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Onboarding</b><small>Prototyped</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc5" role="cell" data-l="Business">5</span><span class="gc3" role="cell" data-l="Different">3</span><span class="gr-s" role="cell">4.05</span></div><div class="gr is-later" role="row"><span class="gr-n" role="rowheader"><b>Fantasy rosters</b><small>Later: needs outside partners</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc3" role="cell" data-l="Feasible">3</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc5" role="cell" data-l="Different">5</span><span class="gr-s" role="cell">3.90</span></div><div class="gr is-cut" role="row"><span class="gr-n" role="rowheader"><b>Live game chat</b><small>Cut: only helps on game night</small></span><span class="gc2" role="cell" data-l="Habit">2</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc2" role="cell" data-l="Feasible">2</span><span class="gc2" role="cell" data-l="Business">2</span><span class="gc3" role="cell" data-l="Different">3</span><span class="gr-s" role="cell">2.60</span></div></div>
+            <div class="trade"><p><b>Why we cut live chat.</b> We scored it as high as the morning briefing on fan need. But chat only matters while a game is on. The briefing gives you a reason to come back tomorrow.</p>
+                <div class="tr-c"><div><span>Live chat</span><i><u>4</u> Fan need</i><i class="lo"><u>2</u> Habit</i></div><div><span>Morning briefing</span><i><u>4</u> Fan need</i><i class="hi"><u>5</u> Habit</i></div></div></div>
+            <p class="src-note">Seven of the 18 ideas shown. Scores are our team&rsquo;s judgment, based on the survey, interviews and input from the NBA.</p>
         </div>
     </section>
 
-    <!-- The solution / features with embeds -->
+    <!-- Solution -->
     <section class="fade-in">
         <div class="container">
             <span class="section-tag">The Solution</span>
-            <h2>Four features.<br>One <span class="accent">habit loop.</span></h2>
-            <p class="section-desc">No single feature solves retention. Together they construct the loop League Pass is missing &mdash; a reason to open the app in the morning, during the day, and at game time. Each screen below is a live, interactive prototype.</p>
-
-            <!-- Feature 1 -->
-            <div class="feature">
-                <div class="feature-head"><span class="feature-idx">01</span><h3>Video-First Home Screen</h3></div>
-                <p class="feature-body">The generic, article-heavy home is gone. When your team is live, the app <strong>auto-plays the muted broadcast the instant you open it</strong> &mdash; no more three-to-five taps to the game. When nothing's on, the same surface becomes a <strong>personalized daily feed</strong>: your team's highlights, news, and a next-game countdown. Think TikTok &mdash; content is already playing.</p>
-                <div class="feature-tags"><span class="ftag">Auto-play broadcast</span><span class="ftag">Live stats &amp; social overlays</span><span class="ftag">Post-game keep-watching</span></div>
-                <div class="embed-block">
-                    <div class="browser-frame">
-                        <div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">nba-league-pass.vercel.app/prototype-desktop-home</div></div>
-                        <div class="scaled-embed" data-w="1280" data-h="800"><iframe loading="lazy" data-src="https://nba-league-pass.vercel.app/prototype-desktop-home.html" title="Video-first home screen prototype"></iframe></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Feature 2 -->
-            <div class="feature">
-                <div class="feature-head"><span class="feature-idx">02</span><h3>Personalized Onboarding</h3></div>
-                <p class="feature-body">A short guided setup captures <strong>favorite team, up to three players, notification preferences, and content-format preference</strong> (full, condensed, or highlights) &mdash; then offers a <strong>calendar invite to the next game</strong> as a built-in, 48-hour reason to return. It seeds the personalization every other surface depends on.</p>
-                <div class="feature-tags"><span class="ftag">Team &amp; players</span><span class="ftag">Notif preferences</span><span class="ftag">Calendar invite hook</span><span class="ftag">KPI: 70%+ completion</span></div>
-                <div class="embed-block">
-                    <div class="phone-frame">
-                        <div class="phone-screen scaled-embed" data-w="390" data-h="844"><iframe loading="lazy" data-src="https://nba-league-pass.vercel.app/prototype-mobile-onboarding.html" title="Personalized onboarding prototype"></iframe></div>
-                    </div>
-                    <div class="embed-hint" style="justify-content:center;display:flex;">&#9432;&nbsp; <b>Tap through the onboarding flow</b></div>
-                </div>
-            </div>
-
-            <!-- Feature 3 -->
-            <div class="feature">
-                <div class="feature-head"><span class="feature-idx">03</span><h3>Personalized Morning Briefing</h3></div>
-                <p class="feature-body">A <strong>~60-second, push-triggered morning digest</strong> &mdash; last night's scores, the top plays, tonight's schedule &mdash; delivered around 7:30 AM local and deep-linking straight into the app. This is the primary habit lever: it converts the morning sports-check that ESPN and Google own today into a League Pass session, moving weekly opens from 1&ndash;2 to 3&ndash;4.</p>
-                <div class="feature-tags"><span class="ftag">7:30 AM local push</span><span class="ftag">60-second digest</span><span class="ftag">Deep-links into app</span></div>
-                <div class="embed-block">
-                    <div class="phone-frame">
-                        <div class="phone-screen scaled-embed" data-w="390" data-h="844"><iframe loading="lazy" data-src="https://nba-league-pass.vercel.app/morning-briefing.html" title="Morning briefing prototype"></iframe></div>
-                    </div>
-                    <div class="embed-hint" style="justify-content:center;display:flex;">&#9432;&nbsp; <b>Play the morning briefing</b></div>
-                </div>
-            </div>
-
-            <!-- Feature 4 -->
-            <div class="feature">
-                <div class="feature-head"><span class="feature-idx">04</span><h3>Close-Game Smart Alerts</h3></div>
-                <p class="feature-body">A notification fired by live game state &mdash; your team or player <strong>within 5 points and under 3 minutes to play</strong> &mdash; that <strong>deep-links straight into the broadcast</strong>, bypassing the home screen entirely. It turns "no game tonight" into dwell time and captures the intent that otherwise leaks to Twitter and Reddit. You can see it live inside the game prototype at the top of this page.</p>
-                <div class="feature-tags"><span class="ftag">&lt; 5 points, &lt; 3 min</span><span class="ftag">Deep-link to broadcast</span><span class="ftag">Favorite team / player</span></div>
+            <h2>Four features.<br>One <span class="accent">daily habit.</span></h2>
+    <!-- Trailer -->
+    <div class="trailer-hero trailer-inline" id="trailer">
+        <video class="trailer-vid" id="trailerVid" poster="assets/trailer-poster.jpg" preload="none" playsinline>
+            <source src="assets/trailer.mp4" type="video/mp4">
+        </video>
+        <div class="trailer-scrim"></div>
+        <button class="trailer-play" id="trailerPlay" aria-label="Play the trailer"></button>
+        <div class="trailer-cap">&#9654;&nbsp; Watch the 55-second trailer &middot; <b>sound on</b></div>
+    </div>
+            <div class="sf-grid">
+                <article class="sf">
+                    <img src="assets/still-onboarding.webp" width="1120" height="700" alt="Onboarding screen asking for a favorite team and player">
+                    <h3><span>1</span>Onboarding</h3>
+                    <p>Pick your team and players, so everything after feels like yours.</p>
+                    <a href="https://nba-league-pass.vercel.app/prototype-mobile-onboarding.html" target="_blank" rel="noopener">Try onboarding &rarr;</a>
+                </article>
+                <article class="sf">
+                    <img src="assets/still-briefing.webp" width="1120" height="700" alt="Morning briefing with last night’s score, next game and top plays">
+                    <h3><span>2</span>Morning briefing</h3>
+                    <p>Last night&rsquo;s score and tonight&rsquo;s game in 60 seconds.</p>
+                    <a href="https://nba-league-pass.vercel.app/morning-briefing.html" target="_blank" rel="noopener">Play the briefing &rarr;</a>
+                </article>
+                <article class="sf">
+                    <img src="assets/still-home.webp" width="1120" height="700" alt="Home screen with a live Heat game already playing">
+                    <h3><span>3</span>Video-first home</h3>
+                    <p>Your team&rsquo;s game is already playing when you open the app.</p>
+                    <a href="https://nba-league-pass.vercel.app/prototype-desktop-home.html" target="_blank" rel="noopener">Open the home screen &rarr;</a>
+                </article>
+                <article class="sf">
+                    <img src="assets/still-live.webp" width="1120" height="700" alt="Live game view with stats and win probability over the broadcast">
+                    <h3><span>4</span>Close-game alerts</h3>
+                    <p>One tap takes you into the final minutes, with live stats on screen.</p>
+                    <a href="https://nba-league-pass.vercel.app/prototype-desktop-live.html" target="_blank" rel="noopener">Open the live game &rarr;</a>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Business case -->
+    <!-- Impact -->
     <section class="bg-2 bg-hair fade-in">
         <div class="container">
-            <span class="section-tag">The Business Case</span>
-            <h2>Frequency is the <span class="accent">flywheel</span></h2>
-            <p class="section-desc">The whole model rests on one empirical relationship: the more days a week a subscriber opens League Pass, the more likely they are to renew. Every feature exists to add a touchpoint.</p>
-            <div class="flywheel">
-                <div class="fw-step"><div class="fw-tag">Morning</div><div class="fw-title">Briefing pulls you in</div><div class="fw-d">7:30 AM digest becomes the day's first NBA touch.</div></div>
-                <div class="fw-arrow">&rarr;</div>
-                <div class="fw-step"><div class="fw-tag">Daytime</div><div class="fw-title">Home feed keeps you</div><div class="fw-d">Personalized highlights when no game is live.</div></div>
-                <div class="fw-arrow">&rarr;</div>
-                <div class="fw-step"><div class="fw-tag">Game time</div><div class="fw-title">Alerts snap you back</div><div class="fw-d">Close-game push deep-links into the broadcast.</div></div>
-                <div class="fw-arrow">&rarr;</div>
-                <div class="fw-step"><div class="fw-tag">Renewal</div><div class="fw-title">Habit earns the re-sub</div><div class="fw-d">3&ndash;4 weekly opens &rarr; 3&times; renewal likelihood.</div></div>
-            </div>
-            <div class="fw-loop">1&ndash;2 opens/week &rarr; 14% re-sub &nbsp;·&nbsp; 3&ndash;4 &rarr; 43% &nbsp;·&nbsp; 5+ &rarr; 59%. The loop moves subscribers up the curve.</div>
-
-            <div class="kpi-grid">
-                <div class="kpi"><div class="h">Beta</div><div class="big">70%+</div><div class="d">Onboarding completion &mdash; the functional gate before we trust any habit metric.</div></div>
-                <div class="kpi"><div class="h">GA · North Star</div><div class="big">1&ndash;2 &rarr; 3&ndash;4</div><div class="d">Subscribers crossing into 3&ndash;4 weekly opens within their first 14 days &mdash; the threshold tied to the 3&times; lift.</div></div>
-                <div class="kpi"><div class="h">Long term</div><div class="big">Re-sub &amp; upgrade</div><div class="d">Standard re-subscription rate vs. baseline, plus Standard&rarr;Premium upgrades as perceived value closes.</div></div>
-            </div>
-            <p class="src-note">Retaining just 10&ndash;20% of the ~$95M at-risk swing group preserves <strong style="color:var(--text)">$9.5M&ndash;$19M per season</strong> &mdash; before any upsell to Premium.</p>
+            <span class="section-tag">The Potential</span>
+            <h2><span class="accent">$9.5M&ndash;$19M</span> a season</h2>
+            <p class="section-desc">That is our estimate of what keeping a small share of undecided fans is worth.</p>
+            <ol class="math">
+                <li><b>42%</b><span>of Standard subscribers are still thinking</span></li>
+                <li><b>~$95M</b><span>a season rides on that group</span></li>
+                <li><b>10&ndash;20%</b><span>of them stay because of the redesign</span></li>
+                <li class="is-sum"><b>$9.5M&ndash;$19M</b><span>kept each season</span></li>
+            </ol>
         </div>
     </section>
 
-    <!-- Decisions -->
+    <!-- Targets -->
     <section class="fade-in">
         <div class="container">
-            <span class="section-tag">Product Decisions</span>
-            <h2>Why we built it <span class="accent">this way</span></h2>
-            <div class="cards c3">
-                <div class="card">
-                    <h4>An integrated loop, not a feature list</h4>
-                    <p>We resisted shipping four standalone features. Onboarding seeds the personalization the home screen renders; the briefing and alerts drive traffic back to it. Decoupled, none of them move retention.</p>
-                </div>
-                <div class="card">
-                    <h4>Habit over novelty</h4>
-                    <p>Predictions, chat, and voting all tested as fun &mdash; and all failed the one test that mattered: do they give a reason to come back <em>tomorrow?</em> We weighted habit formation at 30% on purpose.</p>
-                </div>
-                <div class="card">
-                    <h4>Ship inside the constraints</h4>
-                    <p>The only new third-party dependency is a calendar invite (EventKit / Google Calendar). No new payment or auth surface &mdash; keeping the MVP feasible for a preseason Beta.</p>
-                </div>
+            <span class="section-tag">The Test</span>
+            <h2>How we&rsquo;d know<br><span class="accent">it worked.</span></h2>
+            <p class="section-desc">We set the bar up front. If a beta with about 5,000 fans misses it, the redesign doesn&rsquo;t go out to everyone.</p>
+            <div class="north"><span>The number that matters most</span><b>1 in 5</b><p>beta fans move from 1&ndash;2 opens a week to 3&ndash;4 within 14 days</p></div>
+            <div class="facts facts-4">
+                <div><b>70%+</b><span>finish onboarding within a day</span></div>
+                <div><b>40%+</b><span>open it three times in week one</span></div>
+                <div><b>25%+</b><span>open the morning briefing on game days</span></div>
+                <div><b>+5 pts</b><span>Standard renewals after full launch</span></div>
             </div>
-        </div>
-    </section>
-
-    <!-- Roadmap -->
-    <section class="bg-2 bg-hair fade-in">
-        <div class="container">
-            <span class="section-tag">What's Next</span>
-            <h2>The <span class="accent">roadmap</span></h2>
-            <p class="section-desc">The MVP is the loop. Everything after it deepens identity and habit without re-litigating the core bet.</p>
-            <div class="roadmap">
-                <div class="rm-col now">
-                    <div class="rh"><span class="dot"></span><span>Now</span></div>
-                    <ul>
-                        <li><b>Video-first home</b> — auto-play + daily feed</li>
-                        <li><b>Personalized onboarding</b> — team, players, calendar hook</li>
-                        <li><b>Morning briefing</b> — 60-sec push digest</li>
-                        <li><b>Close-game alerts</b> — deep-link to broadcast</li>
-                        <li><b>Persistent session</b> — no re-auth for 90 days</li>
-                    </ul>
-                </div>
-                <div class="rm-col next">
-                    <div class="rh"><span class="dot"></span><span>Next</span></div>
-                    <ul>
-                        <li><b>NBA ID streak nudge</b> — reward the daily habit</li>
-                        <li><b>TikTok-style highlight swipe</b> — vertical discovery</li>
-                        <li><b>Fantasy roster integration</b> — a second daily reason</li>
-                    </ul>
-                </div>
-                <div class="rm-col later">
-                    <div class="rh"><span class="dot"></span><span>Later</span></div>
-                    <ul>
-                        <li><b>Jumbotron / behind-the-scenes feed</b> — Premium preview &amp; upsell lever</li>
-                        <li><b>Localized habit loop</b> — the playbook for international launch markets</li>
-                    </ul>
-                </div>
-            </div>
+            <p class="src-note">Targets our team set, not results. The redesign is a prototype and has not launched.</p>
         </div>
     </section>
 
     <!-- Final CTA -->
     <section class="final fade-in">
-        <h2>Open the app &mdash; the NBA<br>you care about is <span class="accent">already playing</span></h2>
-        <p>Explore the working prototypes behind this case study, or get in touch about the full MRD and PRD.</p>
+        <h2>See it <span class="accent">working</span></h2>
         <div class="hero-ctas">
             <a href="https://nba-league-pass.vercel.app/prototype-desktop-live.html" target="_blank" rel="noopener" class="btn btn-primary">Open the live prototype &rarr;</a>
             <a href="mailto:anisha.subberwal2@gmail.com" class="btn btn-ghost">Get in touch</a>
@@ -895,7 +831,7 @@
     <!-- Footer -->
     <footer>
         <h3>Anisha Subberwal</h3>
-        <p>MBA Candidate, Columbia Business School 2026</p>
+        <p>MBA, Columbia Business School 2026</p>
         <p><a href="mailto:anisha.subberwal2@gmail.com">anisha.subberwal2@gmail.com</a></p>
         <p class="footer-disc">NBA League Pass retention project completed as part of the Columbia PM Lab. Figures shown are rounded and presented for portfolio purposes; internal NBA materials are not reproduced here.</p>
     </footer>

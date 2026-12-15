@@ -1086,6 +1086,127 @@
             #layer { padding-top: 140px; }
             #layer .layer-panel { margin-top: 3.5rem; }
         }
+
+        /* ── Short version ── */
+        @media (min-width: 701px) { .demands .card { min-height: 212px; } }
+        .gc-steps { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; }
+        .gc-steps li { display: grid; }
+        .gc-steps button { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; min-height: 44px; padding: 0.85rem 1rem; border: 1px solid #E6E6EE; border-radius: 12px; background: #FFFFFF; font: inherit; text-align: left; cursor: pointer; transition: background-color 0.25s ease, border-color 0.25s ease; }
+        .gc-steps button:hover { border-color: var(--violet); }
+        .gc-steps button:focus-visible, .gc-replay:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+        .gc-steps li.is-on button { background: #EDEBFF; border-color: #C9C3FF; }
+        .gc-steps b { display: block; font-size: 1.08rem; font-weight: 600; letter-spacing: -0.02em; color: var(--navy); }
+        .gc-steps span { display: block; margin-top: 0.15rem; font-size: 0.92rem; line-height: 1.4; color: var(--text-secondary); }
+        .gc { position: relative; aspect-ratio: 16 / 10; background: #FAFAFC; border: 1px solid #E6E6EE; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(14, 14, 18, 0.1); }
+        .gc > img, .gc-fill, .gc-g { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; opacity: 0; transition: opacity 0.35s ease; }
+        .gc .is-on { opacity: 1; }
+        /* chatbot frames: the whole app stays in view, everything but the chat is dimmed */
+        .gc-spot { position: absolute; left: 66.25%; top: 12.75%; width: 30%; height: 22.75%; border-radius: 14px; box-shadow: 0 0 0 2000px rgba(14, 14, 18, 0.32); opacity: 0; pointer-events: none; transition: opacity 0.45s ease, height 0.45s ease; }
+        .gc[data-frame="c1"] .gc-spot, .gc[data-frame="c2"] .gc-spot { opacity: 1; }
+        .gc[data-frame="cm"] .gc-spot, .gc[data-frame="c4"] .gc-spot, .gc[data-frame="c5"] .gc-spot { opacity: 1; height: 83%; }
+        .gc[data-frame="added"] .gc-spot { opacity: 1; left: 3.75%; top: 27.1%; width: 60.7%; height: 69.4%; }
+        .gc[data-frame="shift"] .gc-spot { opacity: 1; left: 4.3%; top: 32.25%; width: 59.5%; height: 16.75%; }
+        /* drawn over the pictures in the app's own 1280 x 800 space (1cqw = 12.8px): typing, new events, the bar */
+        .gc-live { position: absolute; top: 0; left: 0; height: 100%; aspect-ratio: 1.6; container-type: inline-size; pointer-events: none; }
+        .gc-live > * { opacity: 0; }
+        .gl-type { position: absolute; left: 68.05%; top: 28.85%; width: 22.7%; height: 3.9%; padding: 0 0.85cqw; background: #1E1E24; overflow: hidden; display: flex; align-items: center; justify-content: flex-start; font: 400 1.094cqw/1 'Instrument Sans', sans-serif; color: #FAFAFC; white-space: pre; }
+        .gl-type.is-long { justify-content: flex-end; }
+        .gl-type span { border-right: 0.11cqw solid #FAFAFC; padding-right: 0.08cqw; line-height: 1.5; flex: none; }
+        .gc[data-frame="c2"] .gl-type { opacity: 1; }
+        .gl-new { position: absolute; width: 6.62%; height: 9%; border-radius: 0.4cqw; box-shadow: 0 0 0 0.2cqw #FFFFFF, 0 0 0 0.45cqw #DC3F4A; }
+        .gc[data-frame="added"] .gl-new { animation: gl-pop 0.6s 0.5s ease both; } .gc[data-frame="added"] .gl-new + .gl-new { animation-delay: 1s; }
+        @keyframes gl-pop { from { opacity: 0; transform: scale(1.5); } to { opacity: 1; transform: none; } }
+        .gl-bar { position: absolute; left: 5.7%; top: 37.9%; width: 56.72%; height: 1.5%; background: #FFFFFF; display: flex; gap: 0.551%; }
+        .gl-bar i { height: 100%; border-radius: 0.3125cqw; flex: 19 1 0; background: #2F62E8; transition: flex-grow 1.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .gl-bar i:nth-child(2) { flex-grow: 2; background: #DC3F4A; } .gl-bar i:nth-child(3) { flex-grow: 1; background: #EA7F23; } .gl-bar i:nth-child(4) { flex-grow: 3; background: #22995C; }
+        .gl-bar.is-after i:nth-child(2) { flex-grow: 4.5; }
+        .gc.is-play[data-frame="shift"] .gl-bar:not(.gl-fix) { opacity: 1; }
+        /* the same bar in the "Fix anything" screens, taken in a 1600 x 1000 window so calendar and balance both fit */
+        .gl-fix { left: 9.5625%; top: 11.825%; width: 55.375%; height: 1.2%; gap: 0.4515%; } .gl-fix i { border-radius: 0.25cqw; }
+        .gl-fix i:nth-child(2) { flex-grow: 1; } .gl-fix i:nth-child(3) { flex-grow: 2; }
+        .gl-fix.is-after i:nth-child(2) { flex-grow: 2; } .gl-fix.is-after i:nth-child(3) { flex-grow: 1; }
+        .gc.is-play[data-frame="edited"] .gl-fix { opacity: 1; }
+        .gl-ring { position: absolute; left: 8.5%; top: 8%; width: 57.5%; height: 16.2%; border-radius: 0.9cqw; box-shadow: 0 0 0 0.22cqw #5B4CF0, 0 0 0 0.7cqw rgba(91, 76, 240, 0.16); }
+        .gc[data-frame="edited"] .gl-ring { animation: gl-ring 0.5s 0.35s ease both; }
+        @keyframes gl-ring { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+        .gc-g { background: #EFF3F8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%; }
+        .gc-page { position: relative; width: min(71.5%, 800px); container-type: inline-size; transform: translateY(14px); transition: transform 0.5s ease; }
+        .gc-page img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 18px 50px rgba(14, 14, 18, 0.1); }
+        .gc-mail { position: absolute; left: 53.4%; top: 27%; width: 43.2%; height: 12%; border-radius: 0.3cqw; background: #fff; display: none; align-items: center; padding-left: 1.55cqw; font: 400 2cqw/1.4 Roboto, Arial, sans-serif; color: #1F1F1F; }
+        .gc-mail.is-on { display: flex; box-shadow: 0 0 0 0.3cqw #0B57D0; }
+        .gc-mail span { border-right: 0.18cqw solid #1F1F1F; padding-right: 0.15cqw; white-space: pre; }
+        .gc-g.is-on .gc-page { transform: none; }
+        .gc-g p { margin: 0; max-width: 30em; padding: 0 20px; text-align: center; font-size: 1.1rem; line-height: 1.5; color: #4A4A58; }
+        .gc-g b { color: var(--navy); font-weight: 600; }
+        .gc-fill { background: #FFFFFF; display: flex; flex-direction: column; }
+        .gf-bar { display: flex; align-items: center; gap: 0.7rem; background: #0E0E12; color: #FAFAFC; padding: 1rem 1.4rem; font-size: 1.1rem; }
+        .gf-bar svg { width: 17px; height: 20px; }
+        .gf-status { margin-left: auto; font-size: 0.95rem; color: #8BE3B0; }
+        .gf-cal { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 18px 22px 0; }
+        .gf-day { display: flex; flex-direction: column; min-height: 0; font-size: 0.95rem; color: var(--text-secondary); }
+        .gf-lane { flex: 1; margin-top: 8px; position: relative; background: #FAFAFC; border: 1px solid #ECECF2; border-radius: 12px; overflow: hidden; }
+        .gf-ev { position: absolute; left: 6px; right: 6px; border-radius: 8px; padding: 6px 10px; overflow: hidden; color: #FFFFFF; font-size: 0.95rem; font-weight: 600; line-height: 1.2; transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.45s ease; }
+        .gf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.4rem; padding: 1rem 1.4rem; min-height: 60px; font-size: 1rem; color: var(--text-secondary); }
+        .gf-count { color: var(--navy); } .gf-key { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; transition: opacity 0.4s ease; }
+        .gf-key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 0.45rem; }
+        .gc-cursor { position: absolute; left: 0; top: 0; width: 28px; height: 28px; opacity: 0; transition: transform 0.7s cubic-bezier(.5,0,.2,1), opacity 0.3s ease; filter: drop-shadow(0 2px 4px rgba(14,14,18,.35)); }
+        .gc-cursor.is-press path { fill: #5B4CF0; }
+        .gc-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.9rem; font-size: 0.92rem; color: var(--text-secondary); }
+        .gc-replay { min-height: 44px; padding: 0 1rem; border: 1px solid #E6E6EE; border-radius: 10px; background: #FFFFFF; color: var(--navy); font: 600 0.9rem 'Instrument Sans', sans-serif; cursor: pointer; }
+        .gc-replay:hover { border-color: var(--violet); color: var(--violet); }
+        .solution h3.ask-title { margin: 5rem 0 1.5rem; }
+        @media (min-width: 901px) { #layer .container { max-width: 1160px; } }
+        @media (max-width: 700px) {
+            .gc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; } .gc-steps button { padding: 0.65rem 0.75rem; justify-content: center; } .gc-steps span { display: none; }
+            .gc { aspect-ratio: 1; }
+            .gc img[data-f="welcome"], .gc img[data-f="redirect"], .gc img[data-f="connected"] { object-position: 100% 0; }
+            .gc-steps li:last-child { grid-column: 1 / -1; }
+            .gc img[data-f^="c"] { object-position: 100% 0; } .gc img[data-f^="c"]:not([data-f="connected"]) { transform: scale(1.35); transform-origin: 100% 0; }
+            .gc img[data-f="cm"] { transform-origin: 100% 70% !important; }
+            .gc img[data-f="c4"], .gc img[data-f="c5"] { transform-origin: 100% 100% !important; }
+            .gc-spot { display: none; }
+            .gc img[data-f="fix"], .gc img[data-f^="edit"] { object-position: 11% 0; }
+            .gc[data-frame="edited"] .gc-live { left: -6.6%; }
+            .gc[data-frame="c2"] .gc-live { left: auto; right: 0; transform: scale(1.35); transform-origin: 100% 0; }
+            .gf-bar, .gf-foot { padding: 0.7rem 0.8rem; } .gf-cal { gap: 5px; padding: 10px 10px 0; } .gf-ev { font-size: 0; padding: 0; left: 3px; right: 3px; } .gf-foot { font-size: 0.82rem; min-height: 0; } .gf-key { gap: 0 0.7rem; }
+            .gc-g { gap: 18px; } .gc-page { width: 94%; } .gc-page img { border-radius: 14px; } .gc-g p { font-size: 0.95rem; }
+            .gc img[data-f="focus"], .gc img[data-f="focus2"] { object-position: 50% 0; }
+        }
+        @font-face { font-family: 'Instrument Sans'; src: url(assets/instrument-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+        @font-face { font-family: 'JetBrains Mono'; src: url(assets/jetbrains-mono.woff2) format('woff2'); font-weight: 100 800; font-display: swap; }
+        .bs-title { margin-top: 4rem; }
+        .bs-type { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+        .bs-type > div { border-radius: 18px; padding: 1.75rem; min-width: 0; } .bs-type p { margin: 0; font-size: 1rem; line-height: 1.55; }
+        .bs-type b { display: block; font-weight: 600; font-size: clamp(4.5rem, 9vw, 7.5rem); line-height: 1.1; letter-spacing: -0.05em; margin: 0.5rem 0 1rem; }
+        .bs-type .bs-line { font-size: 1.35rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .bs-sans { background: #F3F2FB; color: #0E0E12; font-family: 'Instrument Sans', sans-serif; } .bs-sans .bs-line { letter-spacing: -0.03em; } .bs-sans p:last-child { color: #4A4A58; }
+        .bs-mono { background: #0E0E12; color: #FAFAFC; } .bs-mono .mono-label { color: #A9A9B8; } .bs-mono b, .bs-mono .bs-line { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; } .bs-mono .bs-line { font-size: 1.1rem; line-height: 1.9; } .bs-mono p:last-child { color: #C4C4D0; font-family: 'Instrument Sans', sans-serif; }
+        .bs-desc { margin-top: 0.75rem; }
+        .bs-color { display: grid; gap: 0.6rem; margin-top: 1.75rem; } .bs-row { display: grid; gap: 0.6rem; } .bs-app { grid-template-columns: 2fr 1fr 1fr; } .bs-week { grid-template-columns: repeat(4, 1fr); }
+        .bs-row > div { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.15rem; min-height: 130px; padding: 1rem 1.1rem; border-radius: 14px; } .bs-row b { font-size: 1.05rem; font-weight: 600; } .bs-row code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; background: none; padding: 0; color: inherit; }
+        @media (max-width: 700px) { .bs-type { grid-template-columns: 1fr; } .bs-week { grid-template-columns: 1fr 1fr; } .bs-row > div { min-height: 96px; padding: 0.8rem; } .bs-title { margin-top: 3rem; } }
+        .kp-main { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; margin-top: 2.5rem; padding: 2rem; border-radius: 18px; background: #0E0E12; color: #FAFAFC; text-align: left; }
+        .kp-main .mono-label { color: #A99FFF; } .kp-main b { display: block; font-size: 1.7rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; } .kp-main p { margin: 0.75rem 0 0; color: #C4C4D0; }
+        .kp-bars { display: grid; grid-template-columns: auto 1fr auto; gap: 0.9rem 0.8rem; align-items: center; font-size: 0.9rem; color: #C4C4D0; } .kp-bars em { font: 600 1.05rem 'JetBrains Mono', ui-monospace, monospace; color: #FF8A93; } .kp-bars small { grid-column: 1 / -1; font-size: 0.82rem; color: #A9A9B8; }
+        .kp-bar { display: flex; gap: 3px; height: 16px; } .kp-bar i { border-radius: 4px; background: #2F62E8; } .kp-bar i:nth-child(2) { background: #DC3F4A; } .kp-bar i:nth-child(3) { background: #EA7F23; } .kp-bar i:nth-child(4) { background: #22995C; }
+        .kp { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; text-align: left; }
+        .kp li { background: #fff; border: 1px solid #E6E6EE; border-radius: 16px; padding: 1.35rem; } .kp b { display: block; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; color: var(--navy); line-height: 1.3; } .kp p { margin: 0.4rem 0 0; font-size: 0.95rem; line-height: 1.5; color: var(--text-secondary); }
+        @media (max-width: 900px) { .kp { grid-template-columns: 1fr 1fr; } .kp-main { grid-template-columns: 1fr; gap: 1.75rem; padding: 1.5rem; } } @media (max-width: 480px) { .kp { grid-template-columns: 1fr; gap: 0.75rem; } .kp-main b { font-size: 1.4rem; } }
+        .tools { background: #FAFAFC; }
+        .tl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin: 2.5rem 0 0; } .tl > div { border-top: 2px solid #0E0E12; padding-top: 1rem; }
+        .tl dt { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet); margin-bottom: 1rem; }
+        .tl dd { margin: 0 0 1.1rem; } .tl dd b { display: block; font-weight: 600; color: var(--navy); line-height: 1.35; } .tl dd span { display: block; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+        @media (max-width: 900px) { .tl { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; } } @media (max-width: 420px) { .tl dd span { font-size: 0.86rem; } }
+        .kbuild { margin-top: 3rem; }
+        .demo .section-desc { margin-left: auto; margin-right: auto; text-align: center; }
+        .control { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+        .control li { background: #fff; border: 1px solid #E6E6EE; border-radius: 16px; padding: 1.5rem; }
+        .control h3 { margin: 1.25rem 0 0.35rem; font-size: 1.2rem; letter-spacing: -0.02em; } .control p { margin: 0; color: var(--text-secondary); }
+        .ct-ui { display: grid; place-items: center; min-height: 128px; padding: 1rem; border-radius: 12px; background: #F3F2FB; }
+        .ct-ui .focus-chips { margin: 0; justify-content: center; align-items: center; } .ct-ui .focus-chips span { background-color: #fff; } .ct-ui .focus-chips span.is-on { background-color: #0E0E12; }
+        .ct-task { display: grid; gap: 0.6rem; justify-items: center; color: var(--navy); } .ct-task .was { color: var(--text-secondary); text-decoration: line-through; } .ct-task em { font-style: normal; color: var(--violet); }
+        .ct-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; } .ct-btns span { padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid #E6E6EE; background: #fff; font-size: 0.85rem; font-weight: 600; color: var(--navy); } .ct-btns span:first-child { background: #0E0E12; border-color: #0E0E12; color: #FAFAFC; }
+        @media (max-width: 900px) { .control { grid-template-columns: 1fr; } .ct-ui { min-height: 96px; } }
     </style>
 </head>
 <body>
@@ -1120,7 +1241,7 @@
             <div class="hero-copy">
                 <span class="hero-eyebrow">AI calendar assistant</span>
                 <h1><svg class="hero-k" viewBox="0 0 40 46" aria-hidden="true"><rect x="0" y="0" width="11" height="46" rx="3" fill="#FAFAFC"/><rect x="14" y="17" width="10" height="12" rx="3" fill="#FAFAFC"/><rect x="27" y="32" width="13" height="14" rx="3" fill="#FAFAFC"/><rect x="27" y="0" width="13" height="14" rx="3" fill="#8B7FFF"/></svg>Kaisey</h1>
-                <p class="hero-standfirst">Reads and edits your Google Calendar, reasons over it with OpenAI, and rebalances your week around what actually matters right now.</p>
+                <p class="hero-standfirst">Tell Kaisey what matters. It rebalances the Google Calendar you already use.</p>
                 <dl class="hero-meta">
                     <div><dt>Role</dt><dd>Design &amp; build, end to end</dd></div>
                     <div><dt>Stack</dt><dd>React, OpenAI, Google Calendar</dd></div>
@@ -1139,9 +1260,9 @@
         <div class="container fade-in">
             <div class="solves-head">
                 <div class="solves-copy">
-                <span class="section-tag">01 · What Kaisey solves</span>
+                <span class="section-tag">The problem</span>
                 <h2 class="section-title">Your Week Drifts Away From What Matters</h2>
-                <p class="problem-intro">It&rsquo;s recruiting season. You&rsquo;re meant to network, prep cases, keep up with classes and still sleep, and every one of those lives somewhere different: a syllabus, an inbox, a spreadsheet of coffee chats, a calendar. None of them knows about the others. So the week fills up with whatever got scheduled first, not with whatever matters most.</p>
+                <p class="problem-intro">In business school, classes, recruiting, friends and sleep all compete for the same week. The calendar fills with whatever got scheduled first, not with whatever matters most.</p>
                 </div>
                 <figure class="solves-k" aria-hidden="true">
                     <video class="solves-video" muted playsinline preload="auto"></video>
@@ -1149,26 +1270,26 @@
             </div>
 
             <h3 class="sub-title">Four demands, one week</h3>
-            <div class="cards-grid">
+            <div class="cards-grid demands">
                 <div class="card">
                     <div class="card-icon"><span class="cat-block cat-academics" aria-hidden="true"></span></div>
                     <h3>Academics</h3>
-                    <p>Coursework deadlines, group projects, and reading lists exist in a silo with zero connection to your recruiting calendar or energy levels.</p>
+                    <p>Deadlines, readings and group projects.</p>
                 </div>
                 <div class="card">
                     <div class="card-icon"><span class="cat-block cat-recruiting" aria-hidden="true"></span></div>
                     <h3>Recruiting</h3>
-                    <p>Coffee chats, application deadlines, and interview prep scattered across email, spreadsheets, and calendar invites &mdash; often with hard deadlines that override everything.</p>
+                    <p>Coffee chats, applications and interview prep.</p>
                 </div>
                 <div class="card">
                     <div class="card-icon"><span class="cat-block cat-social" aria-hidden="true"></span></div>
                     <h3>Social Life</h3>
-                    <p>Club events, networking dinners, weekend trips &mdash; the first thing sacrificed when workload spikes, but the hardest to rebuild once dropped.</p>
+                    <p>Club events, dinners and weekend trips.</p>
                 </div>
                 <div class="card">
                     <div class="card-icon"><span class="cat-block cat-wellness" aria-hidden="true"></span></div>
                     <h3>Wellness</h3>
-                    <p>Gym, sleep, mental health &mdash; always deprioritized until burnout hits, then suddenly the most urgent thing on the list.</p>
+                    <p>Gym, sleep and whatever gets dropped first.</p>
                 </div>
             </div>
         </div>
@@ -1184,9 +1305,9 @@
     <!-- ═══ 3. THE SOLUTION ═══ -->
     <section class="solution" id="layer">
         <div class="container fade-in">
-            <span class="section-tag">01 · What Kaisey solves</span>
-            <h2 class="section-title">One Intelligent Layer Across Everything</h2>
-            <p class="section-desc" style="margin-bottom: 2.5rem;">Kaisey reads your Google Calendar, reasons over it with OpenAI to work out what matters most right now, then makes the changes for you: adding, moving and removing events once you accept. Not a new calendar. A smarter layer over the one you already use.</p>
+            <span class="section-tag">The idea</span>
+            <h2 class="section-title">Not a New Calendar. A Smarter Layer.</h2>
+            <p class="section-desc" style="margin-bottom: 2.5rem;">Kaisey connects to the Google Calendar you already use. Nothing moves until you accept.</p>
 
             <div class="layer-panel">
                 <div class="chat" aria-label="Example: the student tells Kaisey they need to focus on recruiting; Kaisey proposes three coffee chats and, once accepted, recruiting goes from 4% to 16% of the week.">
@@ -1211,27 +1332,56 @@
                         <span class="layer-seg" data-w="19" data-after="18" style="background:var(--k-academics)"></span><span class="layer-seg" data-w="1" data-after="4.25" style="background:var(--k-recruiting)"></span><span class="layer-seg" data-w="2" data-after="2" style="background:var(--k-social)"></span><span class="layer-seg" data-w="3" data-after="3" style="background:var(--k-wellness)"></span>
                     </div>
                     <figcaption class="layer-legend"><span><i style="background:var(--k-academics)"></i>Academics <b data-before="76%" data-after="66%">76%</b></span><span><i style="background:var(--k-recruiting)"></i>Recruiting <b data-before="4%" data-after="16%">4%</b></span><span><i style="background:var(--k-social)"></i>Social <b data-before="8%" data-after="7%">8%</b></span><span><i style="background:var(--k-wellness)"></i>Wellness <b data-before="12%" data-after="11%">12%</b></span></figcaption>
-                    <p class="layer-note">One layer over the calendar you already use. Nothing changes until you accept.</p>
                 </figure>
             </div>
 
-            <div class="cards-grid layer-cards">
-                <div class="card">
-                    <div class="focus-chips" aria-hidden="true"><span><i style="background:var(--k-academics)"></i>Academics</span><span class="is-on"><i style="background:var(--k-recruiting)"></i>Recruiting</span><span><i style="background:var(--k-social)"></i>Social</span><span><i style="background:var(--k-wellness)"></i>Wellness</span></div>
-                    <h3>Pick a Focus</h3>
-                    <p>Tell Kaisey what matters this week with one tap. Today&rsquo;s &ldquo;next&rdquo; line jumps to your next event in that category, Kaisey flags when it&rsquo;s getting too little of your week, and Kaisey keeps it in mind when it suggests changes.</p>
+    
+            <h3 class="sub-title ask-title">Now in the real app</h3>
+            <ol class="gc-steps">
+                <li data-s="1"><button type="button"><b>Sign in with Google</b><span>No new account</span></button></li>
+                <li data-s="2"><button type="button"><b>Pick a focus</b><span>Change it anytime</span></button></li>
+                <li data-s="3"><button type="button"><b>See your real week</b><span>Read and sorted for you</span></button></li>
+                <li data-s="4"><button type="button"><b>Fix anything</b><span>Your balance updates</span></button></li>
+                <li data-s="5"><button type="button"><b>Brain dump</b><span>Type it, get a plan</span></button></li>
+            </ol>
+            <div class="gc" data-frame="today">
+                <img class="is-on" data-f="today" src="assets/app-today.webp" width="2560" height="1600" alt="Kaisey after sign-in: the day at a glance, weekly balance with recruiting at 4 percent, the Ask Kaisey chatbot, and Google Calendar synced.">
+                <img data-f="welcome" src="assets/app-welcome.webp" alt="">
+                <img data-f="redirect" src="assets/app-redirect.webp" alt="">
+                <div class="gc-g" data-f="google">
+                    <div class="gc-page"><img src="assets/app-google.webp" width="800" height="400" alt=""><div class="gc-mail"><span></span></div></div>
+                    <p><b>Google handles the sign-in.</b> You enter your Gmail and approve calendar access. Kaisey never sees your password.</p>
                 </div>
-                <div class="card">
-                    <div class="card-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-                    <h3>Plain English In, Schedule Out</h3>
-                    <p>Describe your week the way you would to a person and Kaisey pulls the commitments out of it, proposes times against your real calendar, and writes the blocks back. The model can reason across all of them at once.</p>
+                <img data-f="connected" src="assets/app-connected.webp" alt="">
+                <img data-f="focus" src="assets/app-focus.webp" alt="">
+                <img data-f="focus2" src="assets/app-focus2.webp" alt="">
+                <div class="gc-fill" data-f="fill" aria-hidden="true">
+                    <div class="gf-bar"><svg viewBox="0 0 40 46"><rect x="0" y="0" width="11" height="46" rx="3" fill="#FAFAFC"/><rect x="14" y="17" width="10" height="12" rx="3" fill="#FAFAFC"/><rect x="27" y="32" width="13" height="14" rx="3" fill="#FAFAFC"/><rect x="27" y="0" width="13" height="14" rx="3" fill="#8B7FFF"/></svg><b>Your week</b><span class="gf-status"></span></div>
+                    <div class="gf-cal"></div>
+                    <div class="gf-foot"><b class="gf-count"></b><span class="gf-key"><span><i style="background:var(--k-academics)"></i>Academics 19h</span><span><i style="background:var(--k-recruiting)"></i>Recruiting 1h</span><span><i style="background:var(--k-social)"></i>Social 2h</span><span><i style="background:var(--k-wellness)"></i>Wellness 3h</span></span></div>
                 </div>
-                <div class="card">
-                    <div class="card-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-                    <h3>Privacy-First, Session-Only</h3>
-                    <p>Calendar data is processed in-session and never persisted on any server. The model sees what it needs to reason about priorities, then the context is discarded. No data warehouse, no profile building.</p>
+                <img data-f="week" src="assets/app-week.webp" alt="">
+                <img data-f="fix" src="assets/app-fix.webp" alt="">
+                <img data-f="edit" src="assets/app-edit.webp" alt="">
+                <img data-f="edit2" src="assets/app-edit2.webp" alt="">
+                <img data-f="edited" src="assets/app-edited.webp" alt="">
+                <img data-f="c1" src="assets/app-c1.webp" alt="">
+                <img data-f="c2" src="assets/app-c2.webp" alt="">
+                <img data-f="cm" src="assets/app-cm.webp" alt="">
+                <img data-f="c4" src="assets/app-c4.webp" alt="">
+                <img data-f="c5" src="assets/app-c5.webp" alt="">
+                <img data-f="added" src="assets/app-added.webp" alt="">
+                <img data-f="shift" src="assets/app-shift.webp" alt="">
+                <div class="gc-spot"></div>
+                <div class="gc-live" aria-hidden="true">
+                    <div class="gl-type"><span></span></div>
+                    <i class="gl-new" style="left:22.43%;top:63.5%"></i><i class="gl-new" style="left:30.76%;top:61.5%"></i>
+                    <div class="gl-bar"><i></i><i></i><i></i><i></i></div>
+                    <div class="gl-ring"></div><div class="gl-bar gl-fix"><i></i><i></i><i></i><i></i></div>
                 </div>
+                <svg class="gc-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 11.5-6.3.8 3.6 6.9-2.9 1.4-3.5-7L5 20z" fill="#0E0E12" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
             </div>
+            <div class="gc-foot"><span>Click a step to jump to it. Real app, with a demo account, sample events and replies.</span><button type="button" class="gc-replay">Play all</button></div>
         </div>
         <!-- the card icons fly from Four demands into the layer bar (outside the fading container so position:fixed works) -->
         <div class="card-fly" aria-hidden="true"><span class="cat-block cat-academics"></span><span class="cat-block cat-recruiting"></span><span class="cat-block cat-social"></span><span class="cat-block cat-wellness"></span></div>
@@ -1240,9 +1390,9 @@
     <!-- ═══ BRANDING ═══ -->
     <section class="brand" id="branding">
         <div class="container fade-in">
-            <span class="section-tag">02 · Branding</span>
+            <span class="section-tag">The brand</span>
             <h2 class="section-title">A K Built From Calendar Blocks</h2>
-            <p class="section-desc">The first version wore a stock robot icon on a blue-to-purple gradient and the browser's default font, the same look as a thousand AI apps. The rebrand draws the mark from what Kaisey actually does: four calendar blocks, one per part of a student's week, arranged into a K.</p>
+            <p class="section-desc">The first version looked like every other AI app. The new mark comes from the product itself: one block for each part of a student&rsquo;s week, arranged into a K.</p>
 
             <div class="brand-compare">
                 <figure class="brand-tile-wrap">
@@ -1256,184 +1406,54 @@
                 </figure>
             </div>
 
-            <h3 class="sub-title">How the mark is built</h3>
-            <div class="kbuild" role="img" aria-label="A short animated spot: a normal week of events, coloured by which calendar they came from, is colour-coded by Kaisey into academics, recruiting, social and wellness; each category's events stack into one block, and the four blocks form the Kaisey K. Tell Kaisey what matters. Your week follows.">
+            <div class="kbuild" role="img" aria-label="A short animated spot: a normal week of events, colored by which calendar they came from, is color-coded by Kaisey into academics, recruiting, social and wellness; each category's events stack into one block, and the four blocks form the Kaisey K. Tell Kaisey what matters. Your week follows.">
                 <div class="kb-copy" aria-hidden="true">
-                    <div class="kb-beat" data-step="0"><span class="kb-kicker">01 · your week</span><b>This is your week.</b><span>Coloured by where each event came from. Not by what matters.</span></div>
+                    <div class="kb-beat" data-step="0"><span class="kb-kicker">01 · your week</span><b>This is your week.</b><span>Colored by where each event came from. Not by what matters.</span></div>
                     <div class="kb-beat" data-step="1"><span class="kb-kicker">02 · kaisey</span><b>Kaisey sorts it.</b><span class="kb-cats"><i style="background:#2F62E8"></i>Academics <i style="background:#DC3F4A"></i>Recruiting <i style="background:#EA7F23"></i>Social <i style="background:#22995C"></i>Wellness</span></div>
                     <div class="kb-beat" data-step="2"><span class="kb-kicker">03 · the mark</span><b>Every category, one block.</b><span>Four blocks of a week, arranged into a K.</span></div>
                     <div class="kb-beat kb-end" data-step="3"><b class="kb-word">Kaisey</b><span>Tell Kaisey what matters. Your week follows.</span></div>
                 </div>
                 <div class="kbuild-stage" aria-hidden="true"></div>
             </div>
-            <div class="build-steps build-steps-4">
-                <figure>
-                    <div class="build-box cal-box cal-plain" aria-hidden="true"><span class="cal-lane"><i class="src-s" style="top:4.8%;height:calc(14.3% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:21.4%;height:calc(7.1% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-s" style="top:28.6%;height:calc(19.0% - 2px);left:calc(0% + 2px);right:calc(45% + 2px)"></i><i class="src-m" style="top:33.3%;height:calc(9.5% - 2px);left:calc(45% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:57.1%;height:calc(7.1% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-s" style="top:71.4%;height:calc(11.9% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:88.1%;height:calc(4.8% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i></span><span class="cal-lane"><i class="src-s" style="top:9.5%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:19.0%;height:calc(4.8% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:38.1%;height:calc(14.3% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-c" style="top:47.6%;height:calc(9.5% - 2px);left:calc(50% + 2px);right:calc(0% + 2px)"></i><i class="src-s" style="top:61.9%;height:calc(19.0% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:85.7%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i></span><span class="cal-lane"><i class="src-s" style="top:0.0%;height:calc(21.4% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:23.8%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(50% + 2px)"></i><i class="src-c" style="top:26.2%;height:calc(9.5% - 2px);left:calc(50% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:47.6%;height:calc(4.8% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-s" style="top:54.8%;height:calc(14.3% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:76.2%;height:calc(7.1% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-c" style="top:81.0%;height:calc(9.5% - 2px);left:calc(50% + 2px);right:calc(0% + 2px)"></i></span><span class="cal-lane"><i class="src-m" style="top:14.3%;height:calc(7.1% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-s" style="top:23.8%;height:calc(19.0% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:45.2%;height:calc(4.8% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:52.4%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-s" style="top:66.7%;height:calc(23.8% - 2px);left:calc(0% + 2px);right:calc(45% + 2px)"></i><i class="src-c" style="top:71.4%;height:calc(9.5% - 2px);left:calc(50% + 2px);right:calc(0% + 2px)"></i></span><span class="cal-lane"><i class="src-m" style="top:7.1%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-s" style="top:19.0%;height:calc(16.7% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:40.5%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-c" style="top:57.1%;height:calc(4.8% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i><i class="src-m" style="top:69.0%;height:calc(14.3% - 2px);left:calc(0% + 2px);right:calc(0% + 2px)"></i></span></div>
-                    <figcaption><span class="mono-label">1</span>A normal week, coloured by calendar, not by what matters</figcaption>
-                </figure>
-                <figure>
-                    <div class="build-box cal-box cal-plain cal-coded" aria-hidden="true"><span class="cal-lane"><i style="top:4.8%;height:calc(14.3% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-academics)"></i><i style="top:21.4%;height:calc(7.1% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-recruiting)"></i><i style="top:28.6%;height:calc(19.0% - 2px);left:calc(0% + 2px);right:calc(45% + 2px);background:var(--k-academics)"></i><i style="top:33.3%;height:calc(9.5% - 2px);left:calc(45% + 2px);right:calc(0% + 2px);background:var(--k-recruiting)"></i><i style="top:57.1%;height:calc(7.1% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-wellness)"></i><i style="top:71.4%;height:calc(11.9% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-academics)"></i><i style="top:88.1%;height:calc(4.8% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-social)"></i></span><span class="cal-lane"><i style="top:9.5%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-academics)"></i><i style="top:19.0%;height:calc(4.8% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-recruiting)"></i><i style="top:38.1%;height:calc(14.3% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-academics)"></i><i style="top:47.6%;height:calc(9.5% - 2px);left:calc(50% + 2px);right:calc(0% + 2px);background:var(--k-social)"></i><i style="top:61.9%;height:calc(19.0% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-academics)"></i><i style="top:85.7%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-wellness)"></i></span><span class="cal-lane"><i style="top:0.0%;height:calc(21.4% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-academics)"></i><i style="top:23.8%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(50% + 2px);background:var(--k-academics)"></i><i style="top:26.2%;height:calc(9.5% - 2px);left:calc(50% + 2px);right:calc(0% + 2px);background:var(--k-social)"></i><i style="top:47.6%;height:calc(4.8% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-recruiting)"></i><i style="top:54.8%;height:calc(14.3% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-academics)"></i><i style="top:76.2%;height:calc(7.1% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-wellness)"></i><i style="top:81.0%;height:calc(9.5% - 2px);left:calc(50% + 2px);right:calc(0% + 2px);background:var(--k-social)"></i></span><span class="cal-lane"><i style="top:14.3%;height:calc(7.1% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-recruiting)"></i><i style="top:23.8%;height:calc(19.0% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-academics)"></i><i style="top:45.2%;height:calc(4.8% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-wellness)"></i><i style="top:52.4%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-academics)"></i><i style="top:66.7%;height:calc(23.8% - 2px);left:calc(0% + 2px);right:calc(45% + 2px);background:var(--k-academics)"></i><i style="top:71.4%;height:calc(9.5% - 2px);left:calc(50% + 2px);right:calc(0% + 2px);background:var(--k-social)"></i></span><span class="cal-lane"><i style="top:7.1%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-wellness)"></i><i style="top:19.0%;height:calc(16.7% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-academics)"></i><i style="top:40.5%;height:calc(9.5% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-recruiting)"></i><i style="top:57.1%;height:calc(4.8% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-social)"></i><i style="top:69.0%;height:calc(14.3% - 2px);left:calc(0% + 2px);right:calc(0% + 2px);background:var(--k-academics)"></i></span></div>
-                    <figcaption><span class="mono-label">2</span>The same week, colour-coded by Kaisey into the four categories</figcaption>
-                </figure>
-                <figure>
-                    <div class="build-box"><span class="bb" style="left:0;top:0;width:27.5%;height:100%;background:var(--k-academics)"></span><span class="bb" style="left:35%;top:37%;width:25%;height:26%;background:var(--k-social)"></span><span class="bb" style="left:67.5%;top:0;width:32.5%;height:30%;background:var(--k-recruiting)"></span><span class="bb" style="left:67.5%;top:70%;width:32.5%;height:30%;background:var(--k-wellness)"></span></div>
-                    <figcaption><span class="mono-label">3</span>Each category becomes one block of the K</figcaption>
-                </figure>
-                <figure>
-                    <div class="build-tile"><div class="build-box"><span class="bb" style="left:0;top:0;width:27.5%;height:100%;background:#FAFAFC"></span><span class="bb" style="left:35%;top:37%;width:25%;height:26%;background:#FAFAFC"></span><span class="bb" style="left:67.5%;top:0;width:32.5%;height:30%;background:#8B7FFF"></span><span class="bb" style="left:67.5%;top:70%;width:32.5%;height:30%;background:#FAFAFC"></span></div></div>
-                    <figcaption><span class="mono-label">4</span>Settled to ink and one violet block</figcaption>
-                </figure>
+
+            <h3 class="sub-title bs-title">Two fonts, two jobs</h3>
+            <div class="bs-type">
+                <div class="bs-sans"><span class="mono-label">Instrument Sans</span><b aria-hidden="true">Aa</b><p class="bs-line">Your day at a glance</p><p>For everything you read. Clear and friendly at any size.</p></div>
+                <div class="bs-mono"><span class="mono-label">JetBrains Mono</span><b aria-hidden="true">08:00</b><p class="bs-line">MON 16 &nbsp;TUE 17 &nbsp;WED 18</p><p>For times, dates and labels. Every digit is the same width, so schedules line up.</p></div>
             </div>
 
-            <div class="brand-grid">
-                <div class="brand-card brand-motion">
-                    <span class="mono-label">Motion</span>
-                    <div class="motion-stage" aria-hidden="true">
-                        <span class="motion-box">
-                            <span class="mk mk-mid"></span><span class="mk mk-bot"></span><span class="mk mk-stem"></span><span class="mk mk-top"></span>
-                        </span>
-                    </div>
-                    <p>The blocks pop in one at a time, turn like a cube, form the K, and the stem grows: one category taking up more of the week. It plays once when Kaisey opens, and a smaller shuffle loops while Kaisey is thinking.</p>
-                </div>
-                <div class="brand-card">
-                    <span class="mono-label">Typography</span>
-                    <div class="type-spec">
-                        <div><span class="type-name">Instrument Sans</span><span class="type-sample-display">Your day at a glance</span></div>
-                        <div><span class="type-name">Instrument Sans</span><span class="type-sample-body">Good morning. You have 5 events today and a free hour after lunch.</span></div>
-                        <div><span class="type-name">JetBrains Mono</span><span class="type-sample-mono">08:00 &nbsp;10:15 &nbsp;11:00 &nbsp;12:00</span></div>
-                    </div>
-                    <p>A tight, precise grotesque for everything people read, and a monospace for times and labels so the interface reads like a calendar.</p>
-                </div>
-                <div class="brand-card brand-colour">
-                    <span class="mono-label">Colour</span>
-                    <div class="swatch-row">
-                        <div class="swatch"><span style="background:#0E0E12"></span><b>Ink</b><code>#0E0E12</code></div>
-                        <div class="swatch"><span style="background:#5B4CF0"></span><b>Violet</b><code>#5B4CF0</code></div>
-                        <div class="swatch"><span style="background:#FAFAFC;box-shadow:inset 0 0 0 1px #E6E6EE"></span><b>Paper</b><code>#FAFAFC</code></div>
-                    </div>
-                    <div class="swatch-row">
-                        <div class="swatch"><span style="background:var(--k-academics)"></span><b>Academics</b><code>#2F62E8</code></div>
-                        <div class="swatch"><span style="background:var(--k-recruiting)"></span><b>Recruiting</b><code>#DC3F4A</code></div>
-                        <div class="swatch"><span style="background:var(--k-social)"></span><b>Social</b><code>#EA7F23</code></div>
-                        <div class="swatch"><span style="background:var(--k-wellness)"></span><b>Wellness</b><code>#22995C</code></div>
-                    </div>
-                    <p>Black and white with one violet accent keeps the chrome quiet, so the four category colours are what you notice. They mean the same thing everywhere: calendar, balance bar and logo.</p>
-                </div>
+            <h3 class="sub-title bs-title">Color belongs to your week</h3>
+            <p class="section-desc bs-desc">The app itself stays black and white with one violet accent. The bright colors are saved for your four priorities, and each means the same thing everywhere.</p>
+            <div class="bs-color">
+                <div class="bs-row bs-app"><div style="background:#0E0E12;color:#FAFAFC"><b>Ink</b><code>#0E0E12</code></div><div style="background:#FAFAFC;color:#0E0E12;box-shadow:inset 0 0 0 1px #DCDCE6"><b>Paper</b><code>#FAFAFC</code></div><div style="background:#5B4CF0;color:#FFFFFF"><b>Violet</b><code>#5B4CF0</code></div></div>
+                <div class="bs-row bs-week"><div style="background:#2F62E8;color:#FFFFFF"><b>Academics</b><code>#2F62E8</code></div><div style="background:#DC3F4A;color:#FFFFFF"><b>Recruiting</b><code>#DC3F4A</code></div><div style="background:#EA7F23;color:#0E0E12"><b>Social</b><code>#EA7F23</code></div><div style="background:#22995C;color:#0E0E12"><b>Wellness</b><code>#22995C</code></div></div>
             </div>
         </div>
     </section>
 
-    <!-- ═══ WIREFRAMES ═══ -->
-    <section class="wireframes" id="design">
-        <div class="container fade-in">
-            <span class="section-tag">03 · Design · screens</span>
-            <h2 class="section-title">Three Screens That Carry the Product</h2>
-            <p class="section-desc">Each screen was designed in Figma around one question it has to answer for a student. These are the three that shaped the build.</p>
-
-            <div class="wf-grid screens-grid">
-                <figure class="wf">
-                    <img class="screen-shot" src="assets/screen-today.webp" width="1440" height="1079" alt="Kaisey Today screen: your day at a glance with the next event, weekly balance bar and focus chips, two recommendation cards, the calendar list, and an Ask Kaisey panel." loading="lazy" decoding="async">
-                    <figcaption><span class="mono-label">A · Today</span><b>What matters right now?</b>Next event first, the week's balance as one bar, and the focus switch one tap away. The calendar list sits underneath, one row per event.</figcaption>
-                </figure>
-                <figure class="wf">
-                    <img class="screen-shot" src="assets/screen-braindump.webp" width="1440" height="960" alt="Kaisey brain dump screen: a typed message turned into four editable tasks with category, length and timing, and a progress panel showing Read, Edit, Propose, Review, Accept." loading="lazy" decoding="async">
-                    <figcaption><span class="mono-label">B · Brain dump</span><b>Can I just say it?</b>Type the week the way you'd tell a friend. Kaisey answers with tasks you can correct (category, length, timing) before anything touches the calendar.</figcaption>
-                </figure>
-                <figure class="wf">
-                    <img class="screen-shot" src="assets/screen-week.webp" width="1440" height="960" alt="Kaisey week view: a Monday to Friday calendar mostly in blue academics, with dashed red proposed coffee chats, and a Kaisey recommends panel showing recruiting rising from 4% to 16%." loading="lazy" decoding="async">
-                    <figcaption><span class="mono-label">C · Recommendation</span><b>What should change?</b>Kaisey proposes specific blocks against the real week, shown in place (dashed) so the trade-off is visible before you accept. Nothing moves without a tap.</figcaption>
-                </figure>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ IN ACTION ═══ -->
-    <section class="problem">
-        <div class="container fade-in">
-            <span class="section-tag">03 · Design · final UI</span>
-            <h2 class="section-title">Your Day at a Glance</h2>
-            <p class="problem-intro">Kaisey gives you an instant snapshot of your day and week &mdash; showing your next event, weekly time balance across all four categories, and where your focus is going. No manual tracking required.</p>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;">
-                <div style="background: white; border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(0,0,0,0.06);">
-                    <h4 style="font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; color: var(--navy);">Weekly Balance View</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">See exactly how many hours you're dedicating to each category this week.</p>
-                    <div style="margin-bottom: 10px;">
-                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px;"><span style="color: var(--k-academics); font-weight: 600;">Academics</span><span>8.5h</span></div>
-                        <div style="height: 8px; border-radius: 4px; background: #e5e7eb; overflow: hidden;"><div style="width: 65%; height: 100%; background: var(--k-academics); border-radius: 4px;"></div></div>
-                    </div>
-                    <div style="margin-bottom: 10px;">
-                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px;"><span style="color: var(--k-recruiting); font-weight: 600;">Recruiting</span><span>4.0h</span></div>
-                        <div style="height: 8px; border-radius: 4px; background: #e5e7eb; overflow: hidden;"><div style="width: 35%; height: 100%; background: var(--k-recruiting); border-radius: 4px;"></div></div>
-                    </div>
-                    <div style="margin-bottom: 10px;">
-                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px;"><span style="color: var(--k-social); font-weight: 600;">Social</span><span>3.0h</span></div>
-                        <div style="height: 8px; border-radius: 4px; background: #e5e7eb; overflow: hidden;"><div style="width: 25%; height: 100%; background: var(--k-social); border-radius: 4px;"></div></div>
-                    </div>
-                    <div>
-                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px;"><span style="color: var(--k-wellness); font-weight: 600;">Wellness</span><span>0h</span></div>
-                        <div style="height: 8px; border-radius: 4px; background: #e5e7eb; overflow: hidden;"><div style="width: 0%; height: 100%; background: var(--k-wellness); border-radius: 4px;"></div></div>
-                    </div>
-                    <div style="margin-top: 12px; padding: 8px 12px; border-radius: 8px; background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.2); font-size: 0.8rem; color: #92400e;">No wellness time scheduled this week.</div>
-                </div>
-                <div style="background: white; border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(0,0,0,0.06);">
-                    <h4 style="font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; color: var(--navy);">Today's Focus</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">Toggle between modes to set your priority for the day. Kaisey highlights what matters most.</p>
-                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem;">
-                        <span style="padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; background: var(--k-academics); color: white;">Academics</span>
-                        <span style="padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; background: #f3f4f6; color: #6b7280;">Recruiting</span>
-                        <span style="padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; background: #f3f4f6; color: #6b7280;">Social</span>
-                        <span style="padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; background: #f3f4f6; color: #6b7280;">Wellness</span>
-                    </div>
-                    <div style="padding: 12px 14px; border-radius: 8px; margin-bottom: 8px; background: rgba(47, 98, 232, 0.06); border-left: 3px solid var(--k-academics);"><strong>Up Next: Corporate Finance</strong><br><span style="font-size: 0.8rem; color: var(--text-secondary);">8:00 AM &middot; 90 min</span></div>
-                    <div style="padding: 12px 14px; border-radius: 8px; margin-bottom: 8px; background: rgba(47, 98, 232, 0.06); border-left: 3px solid var(--k-academics);"><strong>Strategy Canvas Quiz</strong><br><span style="font-size: 0.8rem; color: var(--text-secondary);">11:00 AM &middot; 60 min</span></div>
-                    <div style="padding: 12px 14px; border-radius: 8px; margin-bottom: 8px; background: rgba(220, 63, 74, 0.06); border-left: 3px solid var(--k-recruiting);"><strong>Goldman Sachs Info Session</strong><br><span style="font-size: 0.8rem; color: var(--text-secondary);">12:00 PM &middot; 60 min</span></div>
-                    <div style="padding: 12px 14px; border-radius: 8px; background: rgba(34, 153, 92, 0.06); border-left: 3px solid var(--k-wellness);"><strong>Gym Session</strong><br><span style="font-size: 0.8rem; color: var(--text-secondary);">1:00 PM &middot; 45 min</span></div>
-                </div>
-            </div>
-
-            <p style="margin-top: 1.25rem; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7;">The weekly balance bar shows at a glance where your time is going. Events are color-coded by category so you can instantly spot imbalances &mdash; like zero wellness hours during finals week. The day view surfaces your next event and full schedule, grouped by the priority mode you've selected.</p>
-        </div>
-    </section>
-
-    <!-- ═══ 4. KEY PRODUCT DECISIONS ═══ -->
+    <!-- ═══ STRATEGY ═══ -->
     <section class="decisions">
         <div class="container fade-in">
-            <span class="section-tag">03 · Design · decisions</span>
-            <h2 class="section-title">What We Chose and Why</h2>
-
-            <div class="cards-grid">
-                <div class="decision-card">
-                    <div class="label">Authentication</div>
-                    <h3>Google OAuth &rarr; Instant Calendar Access</h3>
-                    <p>One sign-in gives Kaisey read and write access to Google Calendar with zero onboarding friction, so accepted suggestions land straight in your calendar. No separate account creation, no permission pop-ups later. Students are in under 10 seconds.</p>
-                    <div style="margin-top: 12px; display: flex; gap: 8px; font-size: 0.85rem;">
-                        <span style="background: rgba(91, 76, 240, 0.1); color: var(--violet); padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(91, 76, 240, 0.2);">&check; Google OAuth</span>
-                        <span style="color: var(--text-secondary); text-decoration: line-through; padding: 4px 12px;">Email / Password</span>
-                    </div>
-                </div>
-                <div class="decision-card">
-                    <div class="label">Interaction</div>
-                    <h3>Toggle Over Manual Ranking</h3>
-                    <p>A four-mode selector beats a complex drag-and-drop ranking UI. One tap shifts the entire priority stack &mdash; fast enough to switch contexts mid-day between a lecture and a recruiting event.</p>
-                    <div style="margin-top: 12px; display: flex; gap: 8px; font-size: 0.85rem;">
-                        <span style="background: rgba(91, 76, 240, 0.1); color: var(--violet); padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(91, 76, 240, 0.2);">&check; Priority Toggle</span>
-                        <span style="color: var(--text-secondary); text-decoration: line-through; padding: 4px 12px;">Manual Ranking UI</span>
-                    </div>
-                </div>
-                <div class="decision-card">
-                    <div class="label">Build Stack</div>
-                    <h3>Hosted APIs Over Custom Infrastructure</h3>
-                    <p>Every layer of Kaisey leans on a hosted service so the build stays focused on the product, not the plumbing. The OpenAI API handles reasoning. Oura's API streams biometrics. Google OAuth handles auth. And Claude Code + Figma MCP turn design specs into shipped components without manual handoff.</p>
-                    <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem;">
-                        <span style="background: rgba(91, 76, 240, 0.1); color: var(--violet); padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(91, 76, 240, 0.2);">OpenAI API</span>
-                        <span style="background: rgba(91, 76, 240, 0.1); color: var(--violet); padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(91, 76, 240, 0.2);">Oura Ring API</span>
-                        <span style="background: rgba(91, 76, 240, 0.1); color: var(--violet); padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(91, 76, 240, 0.2);">Google Calendar OAuth</span>
-                        <span style="background: rgba(91, 76, 240, 0.1); color: var(--violet); padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(91, 76, 240, 0.2);">Claude Code</span>
-                        <span style="background: rgba(91, 76, 240, 0.1); color: var(--violet); padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(91, 76, 240, 0.2);">Figma MCP</span>
-                    </div>
-                </div>
-            </div>
+            <span class="section-tag">The strategy</span>
+            <h2 class="section-title">Kaisey Suggests. <span style="white-space:nowrap">You Decide.</span></h2>
+            <p class="section-desc">An AI could run the whole calendar. But priorities are personal, and they change between a morning lecture and an afternoon coffee chat. So Kaisey does the sorting, and the student makes every call.</p>
+            <ol class="control">
+                <li>
+                    <div class="ct-ui" aria-hidden="true"><div class="focus-chips"><span><i style="background:var(--k-academics)"></i>Academics</span><span class="is-on"><i style="background:var(--k-recruiting)"></i>Recruiting</span><span><i style="background:var(--k-social)"></i>Social</span><span><i style="background:var(--k-wellness)"></i>Wellness</span></div></div>
+                    <h3>You set the priority</h3>
+                    <p>One tap picks your focus. No ranking every event.</p>
+                </li>
+                <li>
+                    <div class="ct-ui" aria-hidden="true"><div class="ct-task"><b>Networking</b><div class="focus-chips"><span class="was"><i style="background:var(--k-social)"></i>Social</span><em>&rarr;</em><span><i style="background:var(--k-recruiting)"></i>Recruiting</span></div></div></div>
+                    <h3>You correct the AI</h3>
+                    <p>Change any category, length or time it gets wrong.</p>
+                </li>
+                <li>
+                    <div class="ct-ui" aria-hidden="true"><div class="ct-btns"><span>Accept plan</span><span>Dismiss</span></div></div>
+                    <h3>You approve the plan</h3>
+                    <p>No suggestion reaches your calendar until you accept it.</p>
+                </li>
+            </ol>
         </div>
     </section>
 
@@ -1442,7 +1462,7 @@
         <div class="container fade-in">
             <span class="section-tag">Demo</span>
             <h2 class="section-title">See Kaisey in Action</h2>
-            <p class="section-desc" style="margin-bottom: 1.5rem;">A student tells Kaisey to focus on recruiting. Kaisey reads a week that is mostly academics, recommends time-blocking coffee chats, and the calendar rebalances toward recruiting.</p>
+            <p class="section-desc" style="margin-bottom: 1.5rem;">A student asks for more recruiting time. Kaisey finds it.</p>
 
             <div class="video-wrapper">
                 <video controls preload="metadata" playsinline poster="../kaisey/kaisey-demo-poster.jpg">
@@ -1454,132 +1474,178 @@
             <div style="margin-top: 2rem;">
                 <a href="../kaisey/index.html" class="cta-btn cta-primary" target="_blank" style="background: var(--violet); color: white;">Try the Live App &rarr;</a>
             </div>
-            <p class="demo-note">Sign in with Google to try the live app &mdash; your data is processed in-session and never stored.</p>
+            <p class="demo-note">Designed in Figma. Built in React with OpenAI and two-way Google Calendar sync. Calendar data goes to OpenAI to make suggestions.</p>
         </div>
     </section>
 
-    <!-- ═══ AI ARCHITECTURE ═══ -->
-    <section class="solution" id="architecture">
-        <div class="container fade-in">
-            <span class="section-tag">04 · Technical build</span>
-            <h2 class="section-title">How OpenAI Powers Kaisey</h2>
-            <p class="section-desc" style="margin-bottom: 2.5rem;">The OpenAI API isn't a chatbot bolted onto a calendar. It's the reasoning core &mdash; every prioritization decision flows through structured tool calls, JSON-mode output, and a multi-source context window. Remove the model and there is no product.</p>
-
-            <!-- Architecture flow diagram -->
-            <div style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 2rem; background: white; border-radius: 12px; border: 1px solid rgba(0,0,0,0.06); margin-bottom: 2rem; overflow-x: auto;">
-                <div style="text-align: center; padding: 14px 18px; background: var(--pill-bg); border-radius: 10px; min-width: 120px;"><div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-secondary); margin-bottom: 4px;">Input</div><div style="font-weight: 600; font-size: 0.9rem;">Priority Toggle</div></div>
-                <span style="color: var(--text-secondary); font-size: 1.2rem;">&rarr;</span>
-                <div style="text-align: center; padding: 14px 18px; background: var(--pill-bg); border-radius: 10px; min-width: 120px;"><div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-secondary); margin-bottom: 4px;">Data Layer</div><div style="font-weight: 600; font-size: 0.9rem;">3-Calendar Sync</div></div>
-                <span style="color: var(--text-secondary); font-size: 1.2rem;">&rarr;</span>
-                <div style="text-align: center; padding: 14px 18px; background: var(--pill-bg); border-radius: 10px; min-width: 120px;"><div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-secondary); margin-bottom: 4px;">Biometrics</div><div style="font-weight: 600; font-size: 0.9rem;">Oura Ring API</div></div>
-                <span style="color: var(--text-secondary); font-size: 1.2rem;">&rarr;</span>
-                <div style="text-align: center; padding: 14px 18px; background: var(--violet); color: white; border-radius: 10px; min-width: 120px; box-shadow: 0 4px 16px rgba(91, 76, 240, 0.3);"><div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.8; margin-bottom: 4px;">Reasoning</div><div style="font-weight: 600; font-size: 0.9rem;">OpenAI API</div></div>
-                <span style="color: var(--text-secondary); font-size: 1.2rem;">&rarr;</span>
-                <div style="text-align: center; padding: 14px 18px; background: var(--pill-bg); border-radius: 10px; min-width: 120px;"><div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-secondary); margin-bottom: 4px;">Output</div><div style="font-weight: 600; font-size: 0.9rem;">Ranked Day</div></div>
-            </div>
-
-            <div class="cards-grid">
-                <div class="card">
-                    <h3>Why an LLM, Not a Sorting Algorithm?</h3>
-                    <p>A sort/filter can reorder by category. But only a language model can reason across your calendar, what you tell it in plain English, and your biometric state at the same time &mdash; multi-source reasoning, not sorting.</p>
-                </div>
-                <div class="card">
-                    <h3>What Oura Data Powers</h3>
-                    <p>Sleep score, readiness score, and activity deficit. A readiness score below 60 triggers automatic wellness promotion. High readiness + recruiting mode means the model stacks demanding events together.</p>
-                </div>
-                <div class="card">
-                    <h3>Tool Use Pattern</h3>
-                    <p>Three functions do the work: <code>extract_tasks()</code> pulls commitments out of freeform text, <code>propose_schedule()</code> fits them around what is already booked, and <code>calendar_action()</code> writes the result back. Calendar and Oura data are gathered client-side and passed in as context.</p>
-                </div>
-                <div class="card">
-                    <h3>Structured Output</h3>
-                    <p>The model returns ranked JSON: each event gets a priority score (0&ndash;100), a rank position, and a one-line rationale. The frontend renders this directly &mdash; the model's reasoning <em>is</em> the engine.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ TECHNICAL BUILD ═══ -->
-    <section class="build" id="build">
-        <div class="container fade-in">
-            <span class="section-tag">04 · Technical build</span>
-            <h2 class="section-title">Under the Hood</h2>
-            <p class="section-desc">Designed in Figma and built end to end as a single-page React app, with every sensitive call kept server-side.</p>
-
-            <div class="stack-grid">
-                <div class="stack-card"><span class="mono-label">Frontend</span><h3>React 18 + Vite</h3><p>TypeScript, Tailwind and shadcn/ui primitives, with Framer Motion for the logo and transitions. No router: views swap by state, and all state lives in one root component.</p></div>
-                <div class="stack-card"><span class="mono-label">AI layer</span><h3>OpenAI via a serverless proxy</h3><p>gpt-4o-mini with function calling, reached through a Vercel serverless function so the API key never ships to the browser. A keyword engine takes over if the model is unavailable.</p></div>
-                <div class="stack-card"><span class="mono-label">Calendar</span><h3>Google Calendar, two-way</h3><p>Google OAuth for sign-in, then every add, remove or replace flows through one handler that updates the screen and writes the change back to Google Calendar.</p></div>
-                <div class="stack-card"><span class="mono-label">Health data</span><h3>Optional Oura Ring</h3><p>Oura OAuth and API for sleep and readiness, cached on the device. Low readiness promotes wellness blocks in the recommendations.</p></div>
-                <div class="stack-card"><span class="mono-label">Privacy</span><h3>Session-only data</h3><p>Calendar data is processed in the session and not stored on a server. The model sees what it needs to reason about the week, then the context is gone.</p></div>
-                <div class="stack-card"><span class="mono-label">Ship</span><h3>Static deploy</h3><p>Built with Vite to static files on GitHub Pages; the proxy deploys separately on Vercel. Design to code moved through Figma MCP and Claude Code.</p></div>
-            </div>
-
-            <h3 class="sub-title">The brain dump, as a state machine</h3>
-            <p class="section-desc" style="margin-bottom:1.25rem">Turning a paragraph into calendar blocks is seven explicit phases, so the student can correct things at each step and nothing is written until they accept.</p>
-            <ol class="phase-row">
-                <li><code>IDLE</code><span>waiting for text</span></li>
-                <li><code>EXTRACTING</code><span>model pulls out tasks</span></li>
-                <li><code>EDITING</code><span>student fixes category and length</span></li>
-                <li><code>PROPOSING</code><span>model fits them around the week</span></li>
-                <li><code>REVIEW_SCHEDULE</code><span>proposed blocks shown in place</span></li>
-                <li><code>REVISING</code><span>changes asked for in chat</span></li>
-                <li><code>ACCEPTED</code><span>written to Google Calendar</span></li>
-            </ol>
-        </div>
-    </section>
-
-    <!-- ═══ 7. SCALE / ROADMAP ═══ -->
+    <!-- ═══ WHAT'S NEXT ═══ -->
     <section class="roadmap">
         <div class="container fade-in">
-            <span class="section-tag">Long-term Potential</span>
-            <h2 class="section-title">From Hackathon to Platform</h2>
-            <p style="margin-bottom: 2rem; font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7;">This isn't a hackathon project that dies on Monday. Kaisey has a clear distribution path from campus pilot to platform &mdash; and every phase makes the product harder to replicate.</p>
-
-            <div style="display: flex; flex-direction: column; gap: 2rem; padding-left: 2rem; border-left: 2px solid var(--violet);">
-                <div>
-                    <h3 style="font-size: 1.1rem; margin-bottom: 4px;">Phase 1 &mdash; Validate (Now)</h3>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary); letter-spacing: 0.5px; margin-bottom: 6px;">Spring 2026 &middot; 20 CBS students</div>
-                    <p style="color: var(--text-secondary); line-height: 1.7;">Closed beta measuring daily active usage, toggle frequency, and whether students report fewer missed deadlines after 2 weeks.</p>
-                </div>
-                <div>
-                    <h3 style="font-size: 1.1rem; margin-bottom: 4px;">Phase 2 &mdash; Deepen Integrations</h3>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary); letter-spacing: 0.5px; margin-bottom: 6px;">Summer 2026 &middot; API Partnerships</div>
-                    <p style="color: var(--text-secondary); line-height: 1.7;">Richer calendar edits, like changing a whole recurring series and rescheduling across weeks, and an LMS integration so coursework deadlines arrive automatically instead of being typed in.</p>
-                </div>
-                <div>
-                    <h3 style="font-size: 1.1rem; margin-bottom: 4px;">Phase 3 &mdash; Event Discovery via LinkUp</h3>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary); letter-spacing: 0.5px; margin-bottom: 6px;">Fall 2026 &middot; Luma + Meetup Integration</div>
-                    <p style="color: var(--text-secondary); line-height: 1.7;">Connect to Luma (lu.ma) and Meetup (meetup.com) via LinkUp to automatically surface relevant recruiting events, hackathons, and networking mixers in your city. Kaisey auto-recommends events that match your priority mode and adds them to your calendar.</p>
-                </div>
-                <div>
-                    <h3 style="font-size: 1.1rem; margin-bottom: 4px;">Phase 4 &mdash; Multi-University</h3>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary); letter-spacing: 0.5px; margin-bottom: 6px;">Fall 2026 &middot; 5 partner schools</div>
-                    <p style="color: var(--text-secondary); line-height: 1.7;">Career services partnerships at 4&ndash;5 university programs. Each school adds scheduling pattern data that sharpens the model's reasoning.</p>
-                </div>
-                <div>
-                    <h3 style="font-size: 1.1rem; margin-bottom: 4px;">Phase 5 &mdash; Beyond Students</h3>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary); letter-spacing: 0.5px; margin-bottom: 6px;">2027 &middot; Working professionals</div>
-                    <p style="color: var(--text-secondary); line-height: 1.7;">The priority toggle generalizes to professionals, and the optional biometrics hook extends to any wearable with a public API.</p>
-
-                    <p style="color: var(--text-secondary); line-height: 1.7; margin-top: 12px; font-size: 0.85rem; font-style: italic; border-top: 1px solid rgba(0,0,0,0.06); padding-top: 12px;">Built with Claude Code (agentic dev), Figma MCP (design-to-component handoff), OpenAI API (reasoning), Oura Ring API (biometrics), and Google Calendar OAuth.</p>
-                </div>
+            <span class="section-tag">Measuring impact</span>
+            <h2 class="section-title">Does It Change a Real Week?</h2>
+            <p class="section-desc">These are the numbers I would track in the closed beta. One matters most, and four tell me whether I can trust it.</p>
+            <div class="kp-main">
+                <div><span class="mono-label">The number that matters</span><b>Share of the week spent on your focus</b><p>Compare the first week with week four. If it does not move, Kaisey is only a nicer calendar.</p></div>
+                <div class="kp-bars" aria-hidden="true"><span>Before</span><div class="kp-bar"><i style="flex:19"></i><i style="flex:1"></i><i style="flex:2"></i><i style="flex:3"></i></div><em>4%</em><span>After</span><div class="kp-bar"><i style="flex:19"></i><i style="flex:4.5"></i><i style="flex:1"></i><i style="flex:3"></i></div><em>16%</em><small>Sample week from the walkthrough, not beta results</small></div>
             </div>
-
-            <div class="roadmap-closing">
-                <p>&ldquo;The goal isn't another productivity app. It's a system that understands the rhythm of your life and adapts with you.&rdquo;</p>
-            </div>
+            <ul class="kp">
+                <li><span class="mono-label">Trust</span><b>Suggestions accepted</b><p>Is the plan good enough to say yes to?</p></li>
+                <li><span class="mono-label">Accuracy</span><b>Fixes per plan</b><p>Does the AI need less correcting over time?</p></li>
+                <li><span class="mono-label">Habit</span><b>Students back each week</b><p>Is it part of their routine by week four?</p></li>
+                <li><span class="mono-label">Guardrail</span><b>Wellness hours</b><p>Did recruiting grow without costing sleep or the gym?</p></li>
+            </ul>
         </div>
     </section>
 
+    <section class="tools" id="tools">
+        <div class="container fade-in">
+            <span class="section-tag">The toolkit</span>
+            <h2 class="section-title">What Each Tool Was For</h2>
+            <dl class="tl">
+                <div><dt>Design</dt><dd><b>Figma</b><span>Wireframes, screens and the logo</span></dd><dd><b>Figma Make</b><span>First working version of the app</span></dd><dd><b>Blender</b><span>3D logo animation</span></dd></div>
+                <div><dt>Build</dt><dd><b>Claude Code + Figma MCP</b><span>Turning designs into code</span></dd><dd><b>React, Vite, Tailwind</b><span>The app itself</span></dd><dd><b>Framer Motion</b><span>Motion inside the app</span></dd></div>
+                <div><dt>Connect</dt><dd><b>OpenAI API</b><span>Reads a brain dump, proposes a plan</span></dd><dd><b>Google Auth</b><span>Sign-in and calendar access</span></dd><dd><b>Google Calendar API</b><span>Reads events, writes changes back</span></dd><dd><b>Oura API</b><span>Optional sleep and readiness</span></dd></div>
+                <div><dt>Show</dt><dd><b>Remotion</b><span>Original product demo video</span></dd><dd><b>Playwright</b><span>App captures for demos</span></dd></div>
+            </dl>
+        </div>
+    </section>
 
     <!-- Footer -->
     <footer>
         <h3>Anisha Subberwal</h3>
-        <p style="margin: 20px 0;">MBA Candidate, Columbia Business School 2026</p>
+        <p style="margin: 20px 0;">MBA, Columbia Business School 2026</p>
         <p><a href="mailto:anisha.subberwal2@gmail.com">anisha.subberwal2@gmail.com</a> | +1 (646) 512-1483</p>
     </footer>
 
+    <script>
+    // The real app flow: screenshots (1280 x 800) stepped through with a cursor, plus the week filling up
+    (function () {
+        var root = document.querySelector('.gc'), cur = root.querySelector('.gc-cursor'), timers = [], seen = null;
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var layers = root.querySelectorAll('[data-f]'), items = document.querySelectorAll('.gc-steps li');
+        function at(t, f) { timers.push(setTimeout(f, t)); }
+        function show(f, s) {
+            root.dataset.frame = f;
+            layers.forEach(function (l) { l.classList.toggle('is-on', l.dataset.f === f); });
+            items.forEach(function (li) { var on = +li.dataset.s === s; li.classList.toggle('is-on', on); li.firstChild.setAttribute('aria-pressed', on); });
+        }
+        // x, y are in the app's 1280 x 800 space; follow each picture's crop and zoom
+        function move(x, y) {
+            var W = root.clientWidth, H = root.clientHeight, k = Math.max(W / 1280, H / 800), img = root.querySelector('img.is-on');
+            var cs = img && getComputedStyle(img), pos = cs ? parseFloat(cs.objectPosition) / 100 || 0 : 0;
+            var px = x * k + (W - 1280 * k) * pos, py = y * k;
+            if (cs && cs.transform !== 'none') {
+                var z = parseFloat(cs.transform.split('(')[1]), o = cs.transformOrigin.split(' ').map(parseFloat);
+                px = o[0] + (px - o[0]) * z; py = o[1] + (py - o[1]) * z;
+            }
+            cur.style.opacity = 1; cur.style.transform = 'translate(' + px + 'px,' + py + 'px)';
+        }
+        function click() { cur.classList.add('is-press'); setTimeout(function () { cur.classList.remove('is-press'); }, 300); }
+        // x, y in the 800-wide capture of Google's page
+        function onGoogle(x, y) {
+            var f = root.getBoundingClientRect(), r = root.querySelector('.gc-g img').getBoundingClientRect(), k = r.width / 800;
+            cur.style.opacity = 1; cur.style.transform = 'translate(' + (r.left - f.left + x * k) + 'px,' + (r.top - f.top + y * k) + 'px)';
+        }
+        function hide() { cur.style.opacity = 0; }
+
+        // the week: sample events; titles match the app's own sorting rules
+        var C = { a: 'var(--k-academics)', r: 'var(--k-recruiting)', s: 'var(--k-social)', w: 'var(--k-wellness)' }, RAW = '#8E9BB3', evs = [];
+        var cal = root.querySelector('.gf-cal'), status = root.querySelector('.gf-status'), count = root.querySelector('.gf-count'), key = root.querySelector('.gf-key');
+        [['Mon', [9,2,'Corporate Finance','a'], [11,1,'Study session','a'], [13,2,'Problem set','a'], [17,1,'Gym','w']],
+         ['Tue', [9,1.5,'Strategy','a'], [11,2,'Deep work','a'], [14,1,'Info session','r'], [16.5,1,'Study group','a']],
+         ['Wed', [9,2,'Corporate Finance','a'], [13,2,'Library','a'], [17,1,'Workout','w']],
+         ['Thu', [9,1.5,'Strategy','a'], [13,2,'Deep work','a'], [16,1,'Networking','s']],
+         ['Fri', [10,2,'Study group','a'], [12,1,'Lunch','s'], [14,1,'Yoga','w']]].forEach(function (d) {
+            var day = document.createElement('div'), lane = document.createElement('div');
+            day.className = 'gf-day'; day.textContent = d[0]; lane.className = 'gf-lane'; day.append(lane); cal.append(day);
+            d.slice(1).forEach(function (e) {
+                var x = document.createElement('div'); x.className = 'gf-ev'; x.textContent = e[2];
+                x.style.top = 'calc(' + (e[0] - 8.5) * 10 + '% + 1px)'; x.style.height = 'calc(' + e[1] * 10 + '% - 2px)';
+                lane.append(x); evs.push({ el: x, c: C[e[3]] });
+            });
+        });
+        function empty() {
+            evs.forEach(function (v) { v.el.style.opacity = 0; v.el.style.transform = 'translateY(8px)'; v.el.style.backgroundColor = RAW; });
+            status.textContent = 'Reading Google Calendar'; count.textContent = '0 events'; key.style.opacity = 0;
+        }
+
+        // the whole flow on one clock; each step is a slice of it
+        // a demo account typed into the picture of Google's page (not a form: nothing can be entered here)
+        var MAIL = 'demo@gmail.com', mail = root.querySelector('.gc-mail');
+        function email(n) { mail.classList.toggle('is-on', n >= 0); mail.firstChild.textContent = MAIL.slice(0, Math.max(n, 0)); }
+        // the brain dump: typed into the real input, which scrolls once the text outgrows it
+        var ASK = 'Goldman info session tomorrow at 11:30, mock interview Thursday at 11', typed = root.querySelector('.gl-type'), bar = root.querySelector('.gl-bar'), fix = root.querySelector('.gl-fix');
+        function type(n) {
+            var s = typed.firstChild; s.textContent = ASK.slice(0, n); typed.classList.remove('is-long');
+            typed.classList.toggle('is-long', s.offsetWidth > typed.clientWidth * 0.925);
+        }
+        var FLOW = [], START = [0, 0, 9100, 13000, 24600, 33200, 1e9], KEY = ['', 'google', 'focus2', 'today', 'edited', 'shift'];
+        (function (at) {
+            at(0, function () { show('welcome', 1); move(1080, 720); });
+            at(1200, function () { move(985, 480); }); at(2200, click);
+            at(2500, function () { show('redirect', 1); hide(); });
+            at(3700, function () { email(-1); show('google', 1); });
+            at(4200, function () { onGoogle(600, 132); }); at(5000, click);
+            at(5100, function () { email(0); hide(); });
+            for (var m = 1; m <= MAIL.length; m++) (function (m) { at(5200 + m * 75, function () { email(m); }); })(m);
+            at(6500, function () { onGoogle(737, 334); }); at(7300, click);
+            at(7600, function () { show('connected', 1); hide(); });
+
+            at(9100, function () { show('focus', 2); move(900, 690); });
+            at(10100, function () { move(800, 350); }); at(11000, click);
+            at(11200, function () { show('focus2', 2); });
+            at(11800, function () { move(650, 640); }); at(12700, click);
+
+            at(13000, function () { empty(); show('fill', 3); hide(); });
+            evs.forEach(function (v, i) {
+                at(13600 + i * 130, function () { v.el.style.opacity = 1; v.el.style.transform = 'none'; count.textContent = (i + 1) + (i ? ' events' : ' event'); });
+                at(16500 + i * 75, function () { v.el.style.backgroundColor = v.c; });
+            });
+            at(16500, function () { status.textContent = 'Sorting your week'; });
+            at(17900, function () { status.textContent = 'Google Calendar connected'; key.style.opacity = 1; });
+            at(19500, function () { show('today', 3); });
+            at(22700, function () { show('week', 3); });
+
+            at(24600, function () { show('fix', 4); move(620, 560); });
+            at(25400, function () { move(448, 769); }); at(26300, click);
+            at(26600, function () { show('edit', 4); });
+            at(27100, function () { move(356, 722); }); at(27900, click);
+            at(28100, function () { show('edit2', 4); });
+            at(28600, function () { move(799, 722); }); at(29400, click);
+            at(29600, function () { fix.classList.remove('is-after'); root.classList.add('is-play'); show('edited', 4); hide(); });
+            at(30400, function () { fix.classList.add('is-after'); });
+
+            at(33200, function () { show('c1', 5); hide(); });
+            at(34000, function () { move(900, 420); });
+            at(34600, function () { move(1000, 248); }); at(35400, click);
+            at(35600, function () { type(0); show('c2', 5); hide(); });
+            for (var n = 1; n <= ASK.length; n++) (function (n) { at(35800 + n * 55, function () { type(n); }); })(n);
+            at(40000, function () { move(1192, 248); }); at(40800, click);
+            at(41100, function () { show('cm', 5); hide(); });
+            at(43300, function () { show('c4', 5); move(950, 600); });
+            at(44000, function () { move(1060, 712); }); at(44800, click);
+            at(45100, function () { show('c5', 5); hide(); });
+            at(47100, function () { move(1030, 713); }); at(47900, click);
+            at(48200, function () { show('added', 5); hide(); });
+            at(51400, function () { bar.classList.remove('is-after'); root.classList.add('is-play'); show('shift', 5); });
+            at(52500, function () { bar.classList.add('is-after'); });
+        })(function (t, f) { FLOW.push([t, f]); });
+        function play(from, to) {
+            timers.forEach(clearTimeout); timers = []; cur.classList.remove('is-press'); hide();
+            root.classList.remove('is-play');
+            if (still) { email(MAIL.length); show(KEY[from], from); return; }
+            FLOW.forEach(function (e) {
+                if (e[0] < START[from] || e[0] >= START[to + 1]) return;
+                if (e[0] === START[from]) e[1](); else at(e[0] - START[from], e[1]);
+            });
+        }
+        items.forEach(function (li) { li.firstChild.addEventListener('click', function () { if (seen) seen.disconnect(); play(+li.dataset.s, +li.dataset.s); }); });
+        document.querySelector('.gc-replay').addEventListener('click', function () { play(1, 5); });
+        if (!('IntersectionObserver' in window) || still) return;
+        seen = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { seen.disconnect(); play(1, 5); } }, { threshold: 0.45 });
+        seen.observe(root);
+    })();
+    </script>
     <!-- ═══ SCRIPTS ═══ -->
     <script>
         // Fade-in on scroll
