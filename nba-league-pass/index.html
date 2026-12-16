@@ -558,6 +558,52 @@
         .tr-c { display: grid; gap: 14px; } .tr-c > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; } .tr-c span { grid-column: 1 / -1; font-size: 15px; font-weight: 700; } .tr-c i { font-style: normal; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; background: #2B4C8F; font-size: 15px; } .tr-c u { text-decoration: none; font: 400 30px/1 'Bebas Neue', sans-serif; } .tr-c .lo { background: #151F38; color: var(--red-br); } .tr-c .hi { background: var(--gold); color: #1A1200; }
         @media (max-width: 980px) { .wt { grid-template-columns: minmax(0,1fr); } .wt li { display: grid; grid-template-columns: 70px minmax(0,1fr); column-gap: 12px; padding: 12px 14px; } .wt b { grid-row: 1 / 3; align-self: center; } .wt strong { margin: 0; } .wt span { margin: 2px 0 0; } .trade { grid-template-columns: minmax(0,1fr); gap: 22px; padding: 22px 20px; }
             .gr-h { display: none; } .grid { gap: 22px; } .gr { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 5px; } .gr .gr-n { grid-column: 1 / 5; grid-row: 1; padding: 0; min-height: 0; } .gr .gr-s { grid-column: 5; grid-row: 1; min-height: 0; } .gr > span[data-l] { min-height: 60px; align-content: center; } .gr > span[data-l]::after { content: attr(data-l); font-size: 12px; font-weight: 500; } }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .pl { margin-top: 44px; } .pl-r { position: relative; display: grid; grid-template-columns: minmax(0,1.5fr) repeat(3, minmax(0,1fr)); } .pl-r > span { padding: 13px 14px; text-align: center; font-size: 17px; border-bottom: 1px solid var(--line); } .pl-r > span[role=rowheader] { text-align: left; padding-left: 0; }
+        .pl-r > span.is-f { background: rgba(200, 16, 46, 0.16); } .pl-h > span:nth-child(2) { grid-column: 2; } .pl-h > span { padding: 18px 10px 16px; } .pl-h > span.is-f { border-radius: 12px 12px 0 0; background: var(--red); }
+        .pl-h strong { display: block; font-size: 16px; } .pl-h b { display: block; margin: 6px 0 2px; font: 400 38px/1 'Bebas Neue', sans-serif; } .pl-h small { font-size: 14px; color: var(--muted); } .pl-h .is-f small { color: #fff; }
+        .pl-g { display: grid; grid-template-columns: minmax(0,1.5fr) repeat(3, minmax(0,1fr)); } .pl-g span { padding: 22px 0 6px; font-size: 14px; font-weight: 700; color: var(--gold); } .pl-g::after { content: ''; grid-column: 3; background: rgba(200, 16, 46, 0.16); }
+        .pl i { font-style: normal; font-weight: 700; } .pl .y { color: var(--green); font-size: 19px; } .pl .n { color: #66759A; }
+        .steps3 { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; } .steps3 > div { padding: 22px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); } .steps3 span { font-size: 15px; color: var(--muted); } .steps3 b { display: block; margin: 6px 0 4px; font: 400 46px/1 'Bebas Neue', sans-serif; } .steps3 p { font-size: 17px; line-height: 1.45; } .steps3 .is-gap { background: var(--gold); border-color: var(--gold); color: #1A1200; } .steps3 .is-gap span { color: #3A2900; }
+        .bets { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; align-items: stretch; } .bets > div { display: flex; flex-direction: column; padding: 26px 24px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); } .bets .bt { font-size: 15px; color: var(--muted); } .bets h3 { margin: 6px 0 10px; font: 400 36px/1 'Bebas Neue', sans-serif; letter-spacing: 0.01em; } .bets p { font-size: 17px; line-height: 1.5; color: #C3CCE4; } .bets em { margin-top: auto; padding-top: 18px; font-style: normal; font-size: 15px; font-weight: 700; color: var(--muted); } .bets .is-pick { background: var(--red); border-color: var(--red); } .bets .is-pick .bt, .bets .is-pick p, .bets .is-pick em { color: #fff; }
+        @media (max-width: 680px) { .pl-r, .pl-g { grid-template-columns: repeat(3, minmax(0,1fr)); } .pl-r > span[role=rowheader] { grid-column: 1 / -1; border: 0; padding: 14px 0 2px; font-size: 16px; } .pl-r > span { padding: 8px 4px 12px; font-size: 15px; } .pl-h > span:nth-child(2) { grid-column: auto; } .pl-h > span { padding: 14px 4px; } .pl-h b { font-size: 30px; } .pl-g span { grid-column: 1 / -1; } .pl-g::after { display: none; } .steps3, .bets { grid-template-columns: minmax(0,1fr); } }
+        .wy { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 22px; } .wy li { display: flex; flex-direction: column; } .wy-i { aspect-ratio: 552 / 768; border-radius: 18px; overflow: hidden; border: 1px solid #2E3858; background: #000; } .wy-i img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .wy h3 { margin: 18px 0 6px; font-size: 19px; display: flex; align-items: baseline; gap: 10px; } .wy h3 span { font: 400 26px/1 'Bebas Neue', sans-serif; color: var(--red-br); } .wy p { font-size: 16px; line-height: 1.5; color: var(--muted); }
+        .wy-k { box-sizing: border-box; height: 100%; padding: 11% 10% 10%; display: flex; flex-direction: column; gap: 8px; background: linear-gradient(#1A0F2E, #0A0714); } .wy-k small { font-size: 14px; color: var(--gold); } .wy-k b { font: 400 64px/1 'Bebas Neue', sans-serif; } .wy-k strong { font-size: 19px; margin-bottom: 4px; } .wy-k span { font-size: 15px; } .wy-k span::before { content: '\2713'; color: var(--green); margin-right: 8px; } .wy-k em { margin-top: auto; padding: 11px; border-radius: 8px; background: var(--red); text-align: center; font-style: normal; font-size: 15px; font-weight: 700; }
+        .ld-h { margin: 56px 0 18px; font-size: 22px; } .ld { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; align-items: end; } .ld > div { padding: 20px 22px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); } .ld > div:nth-child(2) { padding-top: 40px; background: var(--red); border-color: var(--red); } .ld > div:nth-child(3) { padding-top: 60px; } .ld span { font-size: 15px; color: var(--muted); } .ld b { display: block; margin: 4px 0 6px; font: 400 34px/1 'Bebas Neue', sans-serif; } .ld p { font-size: 16px; line-height: 1.45; color: #C3CCE4; } .ld > div:nth-child(2) span, .ld > div:nth-child(2) p { color: #fff; }
+        @media (max-width: 820px) { .wy { grid-template-columns: 1fr 1fr; gap: 28px 16px; } .wy h3 { font-size: 17px; } .wy-k { padding: 12% 10% 9%; gap: 5px; } .wy-k b { font-size: 44px; } .wy-k strong { font-size: 16px; } .wy-k span { font-size: 13px; } .wy-k em { padding: 8px; } .ld { grid-template-columns: minmax(0,1fr); } .ld > div, .ld > div:nth-child(2), .ld > div:nth-child(3) { padding: 18px 20px; } }
+        @media (max-width: 480px) { .wy-k small { display: none; } .wy-k strong { line-height: 1.25; } .wy-k span { line-height: 1.35; } }
+        .ivs { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 12px; } .ivs li { display: grid; grid-template-columns: 190px minmax(0,1.15fr) minmax(0,1.15fr) 190px; gap: 26px; align-items: center; padding: 24px 26px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+        .iv-t strong { display: block; font-size: 20px; } .iv-t span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--muted); } .ivs blockquote { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 600; } .ivs p { font-size: 16px; line-height: 1.5; color: #C3CCE4; } .iv-l span { display: block; font-size: 14px; color: var(--muted); } .iv-l b { display: block; margin-top: 2px; font-size: 16px; line-height: 1.35; color: var(--gold); }
+        .sy2 { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .sy2 > div { padding: 28px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--red); } .sy2 .is-p { border-top-color: #3E6BC4; } .sy2 .sy-t { font-size: 15px; color: var(--muted); } .sy2 h3 { margin: 4px 0 18px; font: 400 36px/1.05 'Bebas Neue', sans-serif; } .sy2 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; } .sy2 li { font-size: 17px; line-height: 1.5; color: #C3CCE4; } .sy2 li b { color: var(--text); }
+        .asks { margin-top: 16px; padding: 28px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); } .asks h3 { font-size: 20px; margin: 0 0 18px; } .asks > div { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; } .asks > div b { display: block; font: 400 70px/1 'Bebas Neue', sans-serif; } .asks > div span { font-size: 17px; line-height: 1.4; color: #C3CCE4; } .asks .is-z b { color: var(--gold); } .asks p { margin-top: 22px; font-size: 18px; line-height: 1.5; max-width: 720px; }
+        .tbs { display: grid; gap: 12px; } .tb { display: grid; grid-template-columns: 110px minmax(0,1fr) minmax(0,1fr); gap: 20px; align-items: center; font-size: 17px; } .tb > div { display: flex; align-items: center; gap: 12px; } .tb i { height: 34px; border-radius: 6px; flex: none; width: calc((100% - 62px) * var(--p) / 75); } .tb b { font: 400 28px/1 'Bebas Neue', sans-serif; } .ts { background: var(--red); } .tp { background: #3E6BC4; } .tb-h { font-size: 15px; color: var(--muted); } .tb-h em { width: 12px; height: 12px; border-radius: 3px; }
+        @media (max-width: 980px) { .ivs li { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 22px 20px; } }
+        @media (max-width: 680px) { .sy2 { grid-template-columns: minmax(0,1fr); } .sy2 > div, .asks { padding: 22px 20px; } .asks > div { grid-template-columns: minmax(0,1fr); gap: 14px; } .asks > div > div { display: grid; grid-template-columns: 56px minmax(0,1fr); align-items: center; } .asks > div b { font-size: 54px; } .tb { grid-template-columns: 46px minmax(0,1fr) minmax(0,1fr); gap: 10px; font-size: 15px; } .tb i { height: 26px; width: calc((100% - 46px) * var(--p) / 75); } .tb > div { gap: 8px; } .tb b { font-size: 22px; } .tb-h { font-size: 13px; } }
+        .pes { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; } .pes > li { display: flex; flex-direction: column; padding: 24px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); } .pes .is-h { border-color: var(--gold); } .pes .is-r { border-color: var(--red-br); }
+        .pe-k { font-size: 15px; font-weight: 700; color: var(--gold); } .pes h3 { margin: 4px 0 2px; font: 400 46px/1 'Bebas Neue', sans-serif; } .pe-w { font-size: 16px; line-height: 1.4; color: var(--muted); min-height: 2.8em; }
+        .pe-b { display: flex; gap: 3px; height: 14px; margin-top: 16px; } .pe-b i { border-radius: 4px; } .pe-b.is-o { border: 1px dashed #56648A; border-radius: 4px; } .pe-n { margin-top: 10px; font-size: 16px; } .pe-n b { font: 400 34px/1 'Bebas Neue', sans-serif; margin-right: 4px; } .pe-n span { color: var(--muted); font-size: 14px; }
+        .pes ul { margin: 16px 0 20px; padding: 0; list-style: none; display: grid; gap: 8px; } .pes ul li { position: relative; padding-left: 16px; font-size: 16px; line-height: 1.45; color: #C3CCE4; } .pes ul li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: #56648A; }
+        .pes dl { margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--line); } .pes dt { font-size: 14px; color: var(--muted); } .pes dd { margin: 1px 0 10px; font-size: 16px; line-height: 1.4; } .pes dd:last-child { margin-bottom: 0; } .pes .pe-g { color: var(--gold); font-weight: 700; }
+        .tr-c .pe-f { grid-column: 1 / -1; } .tr-c .pe-f u { white-space: nowrap; }
+        @media (max-width: 980px) { .pes { grid-template-columns: 1fr 1fr; } } @media (max-width: 680px) { .pes { grid-template-columns: minmax(0,1fr); } .pe-w { min-height: 0; } }
+        @media (max-width: 680px) { .wm > div > div { grid-template-columns: 96px minmax(0,1fr); } }
+        @media (max-width: 680px) { .asks.wm > div > div { grid-template-columns: 96px minmax(0,1fr); } }
+        .yr { margin-top: 40px; padding: 28px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); } .yr h3 { margin: 0 0 6px; font-size: 21px; } .yr > p { font-size: 17px; line-height: 1.5; color: #C3CCE4; }
+        .yr-b { margin: 22px 0; display: grid; grid-template-columns: 47fr 19fr 34fr; gap: 5px; } .yr-b > div { padding: 14px 14px 16px; border-radius: 10px; background: #2A3350; min-width: 0; } .yr-b b { display: block; font-size: 17px; } .yr-b span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: #C3CCE4; } .yr-b .is-l { background: var(--red); } .yr-b .is-l span { color: #fff; }
+        .yr ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; } .yr li { font-size: 17px; line-height: 1.5; color: #C3CCE4; } .yr li b { color: var(--text); } .yr .yr-s { padding-top: 18px; border-top: 1px solid var(--line); color: var(--gold); font-weight: 600; }
+        .pl-h small { display: block; line-height: 1.35; }
+        @media (max-width: 680px) { .yr { padding: 22px 20px; } .yr-b { grid-template-columns: minmax(0,1fr); } .yr-b .is-l { padding-bottom: 46px; } .pl-h small { font-size: 12px; } }
+        .amz { margin-top: 16px; } .amz-b { margin: 20px 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; } .amz-b b { display: block; font: 400 40px/1 'Bebas Neue', sans-serif; } .amz-b span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.4; color: #C3CCE4; }
+        @media (min-width: 981px) { .pes { grid-template-columns: repeat(2, minmax(0,1fr)); } .pes > li { padding: 28px; } }
+        .cp { margin-top: 56px; } .cp h3 { margin: 0; font: 400 40px/1.05 'Bebas Neue', sans-serif; } .cp > p { margin-top: 4px; font-size: 18px; line-height: 1.5; color: var(--muted); }
+        .cp-g { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; } .cp figure { margin: 0; min-width: 0; } .cp figcaption { margin-bottom: 10px; font-size: 16px; font-weight: 700; color: #C3CCE4; } .cp .is-new figcaption { color: var(--gold); }
+        .cp img { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid #3A4568; } .cp .is-new img { border-color: var(--gold); }
+        .cp ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; } .cp li { position: relative; padding-left: 18px; font-size: 17px; line-height: 1.45; color: #C3CCE4; } .cp li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: #56648A; } .cp .is-new li { color: var(--text); } .cp .is-new li::before { background: var(--gold); }
+        .is-ph figure { display: grid; grid-template-columns: 250px minmax(0,1fr); column-gap: 24px; align-items: start; } .is-ph figcaption { grid-column: 1 / -1; } .is-ph img { border-radius: 14px 14px 30px 30px; } .is-ph ul { margin-top: 8px; }
+        @media (max-width: 980px) { .is-ph figure { grid-template-columns: minmax(0,1fr); } .is-ph img { max-width: 250px; } .is-ph ul { margin-top: 16px; } }
+        @media (max-width: 680px) { .cp-g { grid-template-columns: minmax(0,1fr); gap: 32px; } .is-ph .cp-g { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; } .is-ph li { font-size: 16px; } }
+        .is-ph figure { align-content: start; } @media (max-width: 680px) { .is-ph figcaption { font-size: 15px; } }
     </style>
 </head>
 <body>
@@ -602,8 +648,33 @@
         <div class="hero-credit">Columbia PM Lab team of four · Anisha Subberwal, Chris Ebhogiaye, Mary Zeng, Ndeye Diarra · 2026</div>
     </header>
 
-    <!-- Research -->
+    <!-- Offer -->
     <section class="fade-in">
+        <div class="container">
+            <span class="section-tag">The Offer</span>
+            <h2>You pay for the games.<br><span class="accent">The daily fix is free.</span></h2>
+            <p class="section-desc">Fans have three main choices: the free NBA App, League Pass Standard or League Pass Premium. Side by side, they show the problem: scores, news and highlights, the things fans check every day, cost nothing.</p>
+            <div class="pl" role="table" aria-label="What the free NBA App, League Pass Standard and League Pass Premium include"><div class="pl-r pl-h" role="row"><span role="columnheader" class="sr">Feature</span><span role="columnheader" class=""><strong>NBA App</strong><b>Free</b><small>no subscription</small></span><span role="columnheader" class="is-f"><strong>Standard</strong><b>$109.99</b><small>a season, or $16.99 a month</small></span><span role="columnheader" class=""><strong>Premium</strong><b>$159.99</b><small>a season, or $24.99 a month</small></span></div><div class="pl-g" role="row"><span role="cell">Any day</span></div><div class="pl-r" role="row"><span role="rowheader">Scores, stats and news</span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-r" role="row"><span role="rowheader">Highlights</span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-r" role="row"><span role="rowheader">Full replays</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-r" role="row"><span role="rowheader">NBA TV channel</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-g" role="row"><span role="cell">Game night</span></div><div class="pl-r" role="row"><span role="rowheader">Live out-of-market games</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-r" role="row"><span role="rowheader">Four games on one screen</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-r" role="row"><span role="rowheader">Blackouts</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f>Apply</span><span role="cell">Apply</span></div><div class="pl-g" role="row"><span role="cell">Comfort</span></div><div class="pl-r" role="row"><span role="rowheader">Devices at once</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f>1</span><span role="cell">3</span></div><div class="pl-r" role="row"><span role="rowheader">During breaks</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f>Commercials</span><span role="cell">Arena feed</span></div><div class="pl-r" role="row"><span role="rowheader">Downloads</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f><i class="n" aria-label="No">&ndash;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div></div>
+            <div class="yr"><h3>What &ldquo;a season&rdquo; means</h3>
+                <p>You pay once for about a year of access, but live games only run for about six months.</p>
+                <div class="yr-b"><div class="is-l"><b>Live games</b><span>Oct 20 to Apr 11, the regular season</span></div><div><b>Playoffs</b><span>Mid-April to June. Replays only, not live</span></div><div><b>Off-season</b><span>To September. Replays, plus some Summer League games</span></div></div>
+                <ul><li><b>It renews by itself</b> before the next season, with an email 30 days ahead.</li><li><b>Prepaying isn&rsquo;t cheaper for live games.</b> Six monthly payments for Standard come to $101.94, less than the $109.99 season price.</li></ul>
+                <p class="yr-s">So for about half the year, there are almost no live games to open the app for. Then it&rsquo;s time to renew.</p></div>
+            <div class="yr amz"><h3>You can also buy it through Amazon</h3>
+                <p>League Pass is sold as an add-on inside Prime Video, at the same prices. Amazon handles the billing, and fans can watch without opening the NBA app.</p>
+                <div class="amz-b"><div><b>12 of 134</b><span>fans we surveyed watch through Amazon</span></div><div><b>9 of 12</b><span>of them use it only for live games</span></div></div>
+                <p class="yr-s">This is a limit on our idea. A daily habit in the NBA app may never reach a fan who only watches in Prime Video.</p></div>
+            <div class="steps3">
+                <div><span>Free to Standard</span><b>+$110</b><p>a season buys the games.</p></div>
+                <div><span>Standard to Premium</span><b>+$50</b><p>a season buys comfort. Same games, same blackouts.</p></div>
+                <div class="is-gap"><span>At any price</span><b>Missing</b><p>a strong reason to open it when there is no game on.</p></div>
+            </div>
+            <p class="src-note">US prices and dates for the 2026&ndash;27 season, from NBA.com; Amazon prices from published price guides. Summer League games are on NBA TV. Team Pass, which covers one team, is not shown.</p>
+        </div>
+    </section>
+
+    <!-- Research -->
+    <section class="bg-2 bg-hair fade-in">
         <div class="container">
             <span class="section-tag">The Research</span>
             <h2>We asked 134 fans<br><span class="accent">what keeps them.</span></h2>
@@ -628,13 +699,13 @@
                     </dl>
                 </div>
             </div>
-            <p class="rs-then">Then we sat down with <b>seven subscribers</b> for longer interviews, to hear the reasons behind the numbers.</p>
+            <p class="rs-then">Then we <b>talked to fans one on one</b>, to hear the reasons behind the numbers.</p>
             <p class="src-note">Recruited through Prolific, a paid research panel. Answers show what people plan to do, not what they did.</p>
         </div>
     </section>
 
     <!-- Stakes -->
-    <section class="bg-2 bg-hair fade-in">
+    <section class="fade-in">
         <div class="container">
             <span class="section-tag">The Stakes</span>
             <h2>Four in ten<br><span class="accent">hadn&rsquo;t decided.</span></h2>
@@ -649,7 +720,7 @@
     </section>
 
     <!-- Insight -->
-    <section class="fade-in">
+    <section class="bg-2 bg-hair fade-in">
         <div class="container">
             <span class="section-tag">The Insight</span>
             <h2>It looks like churn.<br>It's a <span class="accent">frequency</span> problem.</h2>
@@ -665,7 +736,7 @@
     </section>
 
     <!-- First year -->
-    <section class="bg-2 bg-hair fade-in">
+    <section class="fade-in">
         <div class="container">
             <span class="section-tag">The First Year</span>
             <h2>The habit is won<br><span class="accent">or lost early.</span></h2>
@@ -677,30 +748,71 @@
         </div>
     </section>
 
+    <!-- Bet -->
+    <section class="bg-2 bg-hair fade-in">
+        <div class="container">
+            <span class="section-tag">The Bet</span>
+            <h2>Three groups to win.<br><span class="accent">We picked the middle.</span></h2>
+            <p class="section-desc">We could bring in free fans, sell more Premium, or keep the Standard fans the NBA already has. We started with keeping them, because the other two depend on it.</p>
+            <div class="bets">
+                <div><span class="bt">Free fans</span><h3>Let them try it</h3><p>Only 15% of first-year subscribers plan to renew. So free fans should build the habit first, and see the bill second.</p><em>The way in</em></div>
+                <div class="is-pick"><span class="bt">Standard</span><h3>Keep them</h3><p>The biggest group in our survey at 69%, and 42% are undecided. The most to lose, and the most still winnable.</p><em>Our focus</em></div>
+                <div><span class="bt">Premium</span><h3>Sell them more</h3><p>62% already plan to renew. And Premium adds comfort, while Standard fans complained about price and blackouts.</p><em>Next step</em></div>
+            </div>
+            <p class="rs-then">A fan who opens League Pass most days has a reason to <b>stay</b> first, and a reason to <b>upgrade</b> second.</p>
+        </div>
+    </section>
+
     <!-- Interviews -->
     <section class="fade-in">
         <div class="container">
             <span class="section-tag">The Interviews</span>
-            <h2>The survey told us what.<br><span class="accent">Seven interviews</span> told us why.</h2>
-            <div class="heard">
-                <div class="hd"><p class="hd-who"><b>Knicks fan</b>Premium subscriber</p><p class="hd-say">Spots a close game on ESPN or Twitter, then opens League Pass for the fourth quarter.</p><p class="hd-to"><span>Led to</span>Close-game alerts</p></div>
-                <div class="hd"><p class="hd-who"><b>Same fan</b>On opening the app</p><p class="hd-say">Comes to watch, but the home screen leads with articles and power rankings.</p><p class="hd-to"><span>Led to</span>Video-first home</p></div>
-                <div class="hd"><p class="hd-who"><b>Warriors fan</b>Former subscriber</p><p class="hd-say">Keeps up through Reddit, Instagram and highlights. Full games are long, and time zones get in the way.</p><p class="hd-to"><span>Led to</span>Morning briefing</p></div>
-                <div class="hd"><p class="hd-who"><b>Raptors fan</b>Premium, three years</p><p class="hd-say">Didn&rsquo;t know about the daily quiz or other features he was already paying for.</p><p class="hd-to"><span>Led to</span>Onboarding</p></div>
+            <h2>The survey told us what.<br><span class="accent">Fans told us why.</span></h2>
+            <p class="section-desc">We talked to fans one on one: people who pay for Premium, one who left, and one who never signed up. Here are five of them, and what each one changed.</p>
+            <ol class="ivs"><li class=""><div class="iv-t"><strong>Knicks fan</strong><span>Premium, shared with his brother</span></div><blockquote>Checks scores on ESPN or X, spots a close game, then opens League Pass for the fourth quarter.</blockquote><p>League Pass is his last stop, never his first. And the home screen greets him with articles, not games.</p><div class="iv-l"><span>Led to</span><b>Close-game alerts and video-first home</b></div></li><li class=""><div class="iv-t"><strong>Warriors fan</strong><span>Used to have Standard</span></div><blockquote>&ldquo;Blackouts were the most annoying thing.&rdquo;</blockquote><p>He moved on to Reddit, Instagram and highlights. Games are long, and time zones get in the way.</p><div class="iv-l"><span>Led to</span><b>Morning briefing</b></div></li><li class=""><div class="iv-t"><strong>Raptors fan</strong><span>Premium, three years</span></div><blockquote>&ldquo;No ads and stadium feed, that&rsquo;s why I pay for Premium.&rdquo;</blockquote><p>He found what he loves, but had never heard of other features he already pays for.</p><div class="iv-l"><span>Led to</span><b>Onboarding</b></div></li><li class=""><div class="iv-t"><strong>Heat fan</strong><span>Premium, shared with his brother</span></div><blockquote>&ldquo;It depends on how good the Heat are next year.&rdquo;</blockquote><p>His team is keeping him, not the product. One bad season and he could leave.</p><div class="iv-l"><span>Led to</span><b>A reason to open it beyond one team</b></div></li><li class=""><div class="iv-t"><strong>Lakers fan</strong><span>Has never subscribed</span></div><blockquote>&ldquo;I just don&rsquo;t need access to every game.&rdquo;</blockquote><p>A huge fan who checks Reddit daily and watches free streams. He isn&rsquo;t sold on paying, and would think about it if it were cheaper.</p><div class="iv-l"><span>Led to</span><b>The free path and five-minute preview</b></div></li></ol>
+        </div>
+    </section>
+
+    <!-- Stay -->
+    <section class="bg-2 bg-hair fade-in">
+        <div class="container">
+            <span class="section-tag">Why They Stay</span>
+            <h2>Same games.<br><span class="accent">Different reasons.</span></h2>
+            <p class="section-desc">Both plans show the same games. So we looked at what keeps people on each one, and what they asked for.</p>
+            <div class="sy2">
+                <div class="is-s"><span class="sy-t">Standard</span><h3>It does the job for less</h3>
+                    <ul><li><b>It has the games.</b> &ldquo;It has everything I need,&rdquo; said one fan who plans to renew.</li><li><b>It costs $50 less.</b> Price tied with blackouts as what they brought up most.</li><li><b>They use it.</b> Those who open it five or more times a week are six times as likely to plan on renewing as those who open it once or twice.</li></ul></div>
+                <div class="is-p"><span class="sy-t">Premium</span><h3>It&rsquo;s nicer, and it&rsquo;s shared</h3>
+                    <ul><li><b>No commercials.</b> They see the arena feed instead, which one fan called the reason he pays.</li><li><b>More than one person uses it.</b> Two of the three Premium fans we interviewed share it with a brother.</li><li><b>They get more from it.</b> Half watch replays, compared with a third of Standard fans.</li></ul></div>
             </div>
-            <div class="pull">
-                <q>&ldquo;It depends on how good the Heat are next year.&rdquo;</q>
-                <p class="pull-by">A Miami Heat fan living out of market, on whether he&rsquo;ll re-subscribe. His team was keeping him, not the product.</p>
-            </div>
+            <div class="asks"><h3>What Standard fans asked us for</h3><div><div><b>8</b><span>brought up price</span></div><div><b>8</b><span>wanted more games or fewer blackouts</span></div><div class="is-z"><b>0</b><span>asked for fewer ads, more devices or downloads</span></div></div><p>Nobody asked for what Premium adds. So we didn&rsquo;t try to upsell them. We gave them more reasons to use what they already have.</p></div>
+            <h3 class="ld-h">Opening it more goes with staying, on both plans</h3>
+            <div class="tbs" role="img" aria-label="Share who plan to renew by weekly opens. One to two opens: Standard 9 percent, Premium 33 percent. Three to four: Standard 39, Premium 70. Five or more: Standard 56, Premium 75."><div class="tb tb-h"><span>Opens a week</span><div><em class="ts"></em>Standard</div><div><em class="tp"></em>Premium</div></div><div class="tb"><span>1&ndash;2</span><div><i class="ts" style="--p:9"></i><b>9%</b></div><div><i class="tp" style="--p:33"></i><b>33%</b></div></div><div class="tb"><span>3&ndash;4</span><div><i class="ts" style="--p:39"></i><b>39%</b></div><div><i class="tp" style="--p:70"></i><b>70%</b></div></div><div class="tb"><span>5+</span><div><i class="ts" style="--p:56"></i><b>56%</b></div><div><i class="tp" style="--p:75"></i><b>75%</b></div></div></div>
+            <p class="src-note">Share who plan to renew. Standard: 93 people. Premium: 24, so each Premium bar is only 6 to 10 people. Comments were optional; counts are from Standard subscribers who left one.</p>
+        </div>
+    </section>
+
+    <!-- Personas -->
+    <section class="fade-in">
+        <div class="container">
+            <span class="section-tag">The Fans</span>
+            <h2>One app.<br><span class="accent">Four kinds of fan.</span></h2>
+            <p class="section-desc">They follow the path a fan takes: not paying yet, first year, regular, then Premium. Each one needs something different from us.</p>
+            <div class="sg-key"><span><i class="sy"></i>Plan to renew</span><span><i class="su"></i>Undecided</span><span><i class="sn"></i>No, or changing plan</span></div>
+            <ol class="pes"><li class=""><span class="pe-k">The skeptic</span><h3>Michael</h3><p class="pe-w">Lakers fan in San Francisco. Never subscribed.</p><div class="pe-b is-o"></div><p class="pe-n"><b>0</b> subscriptions, ever</p><ul><li>Checks Reddit every day</li><li>Scores on ESPN, highlights on YouTube</li><li>Watches free streams</li></ul><dl><dt>Needs</dt><dd>Proof before a price</dd><dt>We&rsquo;d give them</dt><dd class="pe-g">Free briefing and a five-minute preview</dd></dl></li><li class="is-r"><span class="pe-k">The newcomer</span><h3>Maya</h3><p class="pe-w">27. It&rsquo;s her first year on Standard.</p><div class="pe-b" role="img" aria-label="Plan to renew: 1 of 21 yes, 10 undecided, 10 no or changing plan"><i class="sy" style="flex:1"></i><i class="su" style="flex:10"></i><i class="sn" style="flex:10"></i></div><p class="pe-n"><b>5%</b> plan to renew <span>(1 of 21)</span></p><ul><li>She opens it twice a week at most</li><li>Half her group are women, and 62% are under 35</li><li>62% only watch live games</li></ul><dl><dt>Needs</dt><dd>Help getting started, before she forgets it</dd><dt>We&rsquo;d give them</dt><dd class="pe-g">Onboarding</dd></dl></li><li class="is-h"><span class="pe-k">The regular</span><h3>Harry</h3><p class="pe-w">36, Houston. Four years on Standard.</p><div class="pe-b" role="img" aria-label="Plan to renew: 22 of 45 yes, 19 undecided, 4 no or changing plan"><i class="sy" style="flex:22"></i><i class="su" style="flex:19"></i><i class="sn" style="flex:4"></i></div><p class="pe-n"><b>49%</b> plan to renew <span>(22 of 45)</span></p><ul><li>Opens it three or more times a week</li><li>58% of his group only watch live games</li><li>80% also use apps like ESPN</li></ul><dl><dt>Needs</dt><dd>A reason to stay between games</dd><dt>We&rsquo;d give them</dt><dd class="pe-g">Video-first home</dd></dl></li><li class=""><span class="pe-k">The comfort fan</span><h3>Denise</h3><p class="pe-w">48, on Premium. She shares it with her brother.</p><div class="pe-b" role="img" aria-label="Plan to renew: 15 of 24 yes, 5 undecided, 4 no or changing plan"><i class="sy" style="flex:15"></i><i class="su" style="flex:5"></i><i class="sn" style="flex:4"></i></div><p class="pe-n"><b>62%</b> plan to renew <span>(15 of 24)</span></p><ul><li>75% of her group open it three or more times a week</li><li>Half watch replays</li><li>She pays to skip commercials</li></ul><dl><dt>Needs</dt><dd>A setup that works for everyone at home</dd><dt>We&rsquo;d give them</dt><dd class="pe-g">More devices, no commercials</dd></dl></li></ol>
+            <div class="trade pe-x"><p><b>Not every first-year fan is like Maya.</b> Some open League Pass three or more times a week, and more of them plan to renew. That&rsquo;s why we designed for the first two weeks, to help more Mayas build the habit.</p>
+                <div class="tr-c"><div><span>Maya&rsquo;s group, twice a week or less</span><i class="lo pe-f"><u>1 of 21</u> plan to renew</i></div><div><span>First-year fans, three times or more</span><i class="hi pe-f"><u>5 of 13</u> plan to renew</i></div></div></div>
+            <div class="asks wm"><h3>Women are a real opening</h3><div><div><b>47%</b><span>of women were in their first year, compared with 29% of men</span></div><div><b>47%</b><span>of women were undecided, compared with 35% of men</span></div><div class="is-z"><b>36%</b><span>planned to renew, about the same as men (37%), even though they opened it less often</span></div></div><p>Women are newer, and more of them are still deciding. A better first two weeks could help them most. Next, we&rsquo;d interview more women like Maya.</p></div>
+            <p class="src-note">Women were 36 of the 134 people surveyed. Names, ages and cities are made up. Michael comes from our interviews. The other three are groups from our survey: 21 first-year and 45 longer-term Standard fans, and 24 Premium fans. Another 27 Standard fans didn&rsquo;t fit these groups. Some groups are small, so read them as patterns, not proof.</p>
         </div>
     </section>
 
     <!-- Person -->
     <section class="bg-2 bg-hair fade-in">
         <div class="container">
-            <span class="section-tag">The Fan</span>
+            <span class="section-tag">Harry&rsquo;s Day</span>
             <h2>Harry follows the NBA <span class="accent">all day.</span><br>Just not here.</h2>
-            <p class="section-desc">Harry is the persona we built from the research: a Miami Heat superfan living in Houston. On a game day he makes five stops for basketball. League Pass is one of them.</p>
+            <p class="section-desc">Harry is the fan we designed for first: a Miami Heat superfan living in Houston. On a game day he makes five stops for basketball. League Pass is one of them.</p>
             <ol class="day">
                 <li><time>7:30 am</time><b>ESPN</b><span>Last night&rsquo;s scores</span></li>
                 <li><time>12:00 pm</time><b>X</b><span>Trade rumors</span></li>
@@ -768,7 +880,7 @@
                 <article class="sf">
                     <img src="assets/still-briefing.webp" width="1120" height="700" alt="Morning briefing with last night’s score, next game and top plays">
                     <h3><span>2</span>Morning briefing</h3>
-                    <p>Last night&rsquo;s score and tonight&rsquo;s game in 60 seconds.</p>
+                    <p>Last night&rsquo;s score and tonight&rsquo;s game in 60 seconds. Free for every fan.</p>
                     <a href="https://nba-league-pass.vercel.app/morning-briefing.html" target="_blank" rel="noopener">Play the briefing &rarr;</a>
                 </article>
                 <article class="sf">
@@ -784,6 +896,37 @@
                     <a href="https://nba-league-pass.vercel.app/prototype-desktop-live.html" target="_blank" rel="noopener">Open the live game &rarr;</a>
                 </article>
             </div>
+        </div>
+    </section>
+
+    <!-- Compare -->
+    <section class="bg-2 bg-hair fade-in">
+        <div class="container">
+            <span class="section-tag">Before and After</span>
+            <h2>Same league.<br><span class="accent">A different front door.</span></h2>
+            <p class="section-desc">Here is NBA.com when we did this project, next to what we designed.</p>
+<div class="cp "><h3>Opening the site</h3><p>Harry wants to know one thing: is my team playing?</p><div class="cp-g"><figure class=""><figcaption>NBA.com, April 2026</figcaption><img src="assets/cmp-home-now.webp" width="1128" height="641" alt="NBA.com home page leading with a finished Nuggets and Timberwolves game, with scores, headlines and trivia around it" loading="lazy"><ul><li>Leads with a game that&rsquo;s over, between two teams he doesn&rsquo;t follow</li><li>Scores, headlines, stories and trivia all compete</li><li>Twelve links in the menu</li></ul></figure><figure class="is-new"><figcaption>Our design</figcaption><img src="assets/cmp-home-new.webp" width="1140" height="648" alt="Redesigned home page saying Heat are playing right now, with the live game behind it and one red button" loading="lazy"><ul><li>His team&rsquo;s game, already playing</li><li>One clear button: take me to the game</li><li>Four links in the menu</li></ul></figure></div></div>
+<div class="cp "><h3>Watching</h3><p>Once he&rsquo;s in, can he follow the game without picking up his phone?</p><div class="cp-g"><figure class=""><figcaption>NBA.com, April 2026</figcaption><img src="assets/cmp-game-now.webp" width="1128" height="545" alt="NBA.com video page with a half-width player, a playlist of recaps and a rewards banner" loading="lazy"><ul><li>The video fills about half the page</li><li>Recaps of other games sit beside it</li><li>No stats on screen, so he checks another app</li></ul></figure><figure class="is-new"><figcaption>Our design</figcaption><img src="assets/cmp-game-new.webp" width="1140" height="551" alt="Redesigned live game with player stats, score, win probability and fan reactions over full-width video" loading="lazy"><ul><li>The game fills the screen</li><li>Player stats and win probability on top</li><li>He can see other fans reacting</li></ul></figure></div></div>
+<div class="cp is-ph"><h3>Signing up</h3><p>Michael has never paid. What does he see first?</p><div class="cp-g"><figure class=""><figcaption>NBA.com, April 2026</figcaption><img src="assets/cmp-join-now.webp" width="266" height="558" alt="NBA.com sign-up page on a phone showing Premium at $24.99 a month and League Pass at $16.99 a month" loading="lazy"><ul><li>The price comes first</li><li>Nothing about his team</li></ul></figure><figure class="is-new"><figcaption>Our design</figcaption><img src="assets/cmp-join-new.webp" width="266" height="558" alt="Setup screen on a phone with the Lakers and LeBron James already picked" loading="lazy"><ul><li>His team and player come first</li><li>The price comes after a free preview</li></ul></figure></div></div>
+            <p class="src-note">NBA.com screens were captured in April 2026. The video page is from a postgame show. The League Pass live player has a similar layout. Our screens are from the prototype.</p>
+        </div>
+    </section>
+
+    <!-- Way in -->
+    <section class="fade-in">
+        <div class="container">
+            <span class="section-tag">The Way In</span>
+            <h2>Let fans feel it<br><span class="accent">before they pay.</span></h2>
+            <p class="section-desc">Back to Michael, the skeptic. He has a free NBA account and has never paid for League Pass. Today he gets a price page. In our version, he gets a reason to want it.</p>
+            <ol class="wy">
+                <li><div class="wy-i"><img src="assets/way-1.webp" width="552" height="768" alt="Setup screen: Your team and player, with the Los Angeles Lakers and LeBron James selected" loading="lazy"></div><h3><span>1</span>Pick a team</h3><p>A short setup for every fan, free or paid. What he sees is about the Lakers from then on.</p></li>
+                <li><div class="wy-i"><img src="assets/way-2.webp" width="552" height="768" alt="Setup screen with the 60-second morning briefing switched on" loading="lazy"></div><h3><span>2</span>Get the briefing</h3><p>Free too. A 60-second update each morning brings him back tomorrow.</p></li>
+                <li><div class="wy-i"><img src="assets/way-3.webp" width="552" height="768" alt="Home screen with a five-minute free preview of Lakers against Warriors" loading="lazy"></div><h3><span>3</span>Watch five minutes</h3><p>He opens a live Lakers game. No card needed, just a timer.</p></li>
+                <li><div class="wy-i"><div class="wy-k"><small>Free preview</small><b>0:00</b><strong>Keep your season</strong><span>Your Lakers feed</span><span>Close-game alerts</span><em>Subscribe</em></div></div><h3><span>4</span>Decide</h3><p>Time runs out mid-game. His team and alerts are already set up, so paying means keeping them.</p></li>
+            </ol>
+            <h3 class="ld-h">Now each level has one job</h3>
+            <div class="ld"><div><span>Free</span><b>Build the habit</b><p>Team setup, morning briefing, five-minute previews</p></div><div><span>Standard</span><b>Watch the games</b><p>Every out-of-market game, opening on your team</p></div><div><span>Premium</span><b>Watch in comfort</b><p>No commercials, more devices, downloads</p></div></div>
+            <p class="src-note">Screens from our spring 2026 prototype. Five minutes is a starting point to test, not a proven number.</p>
         </div>
     </section>
 
