@@ -13,192 +13,6 @@
         html { overscroll-behavior: none; scroll-behavior: smooth; }
         body { background: #fffaed; overflow-x: hidden; color: #1c4e89; }
 
-        /* ── Artboard system ─────────────────────────────────── */
-        .scroll-zone { position: relative; }
-        .artboard-frame {
-            position: sticky; top: 0; width: 100%;
-            display: flex; justify-content: center; overflow: visible;
-        }
-        .artboard {
-            position: relative; background: #fffaed; transform-origin: top center;
-        }
-
-        /* ── Nav pocket icon ─────────────────────────────────── */
-        .nav-pocket-icon {
-            position: relative; width: 36px; height: 36px;
-            display: inline-block; flex-shrink: 0;
-            filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.10));
-            transition: transform 0.3s ease;
-        }
-        .nav-pocket-icon:hover { transform: scale(1.08); }
-        .nav-pocket-icon img {
-            position: absolute; display: block;
-        }
-        .nav-pocket-icon .menu-v1 { inset: 15% 10% 10% 10%; width: 80%; height: 75%; }
-        .nav-pocket-icon .menu-v2 { inset: 13% 30% auto 30%; width: 40%; height: 6%; }
-        .nav-pocket-icon .menu-v3 { inset: 21% auto auto 46%; width: 8%; height: 8%; }
-
-        /* ── Balloon letters ─────────────────────────────────── */
-        .letter {
-            position: absolute; will-change: transform; z-index: 30;
-        }
-        .letter img {
-            width: 100%; height: 100%;
-            object-fit: contain; pointer-events: none; user-select: none;
-        }
-
-        /* ── Interactive objects ──────────────────────────────── */
-        .object {
-            position: absolute;
-            will-change: left, top, width, height, transform;
-            overflow: hidden;
-            pointer-events: none; user-select: none;
-            transition: filter 0.3s ease, transform 0.3s ease;
-        }
-        .object.clickable { pointer-events: auto; cursor: pointer; }
-        .object.clickable:hover {
-            filter: drop-shadow(4px 6px 4px rgba(0,0,0,0.25)) brightness(1.02);
-            transform: translateY(-2px);
-        }
-        .object img {
-            width: 100%; height: 100%;
-            object-fit: cover; pointer-events: none; display: block;
-        }
-        #tube       { border-radius: 0; z-index: 5; overflow: visible; }
-        #tube img   { object-fit: contain; }
-        #receipt    { border-radius: 4px;  z-index: 6; }
-        #phone-case { border-radius: 24px; z-index: 7; }
-        #phone-case.clickable:hover {
-            filter: drop-shadow(6px 8px 6px rgba(0,0,0,0.3)) brightness(1.02);
-        }
-        #todo       { border-radius: 8px;  z-index: 8; }
-        #rollon     { border-radius: 0; z-index: 9; overflow: visible; }
-        #rollon img { object-fit: cover; }
-        #basketball img { object-fit: contain; }
-        #basketball { filter: drop-shadow(0 10px 18px rgba(0,0,0,0.28)); }
-
-        /* ── Hover labels ────────────────────────────────────── */
-        .hover-label {
-            position: absolute;
-            font-family: 'Raleway', sans-serif;
-            font-size: 18px;
-            line-height: 1.15;
-            color: #1c4e89;
-            text-transform: uppercase;
-            text-align: center;
-            z-index: 25;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-            transform: translateX(-50%);
-            white-space: nowrap;
-        }
-        .hover-label.visible { opacity: 1; }
-        .hover-label strong {
-            font-weight: 700;
-        }
-        .metric-subtitle {
-            display: block;
-            font-family: 'Raleway', sans-serif;
-            font-size: 11px;
-            font-weight: 400;
-            color: #3d6088;
-            text-transform: none;
-            letter-spacing: 0.02em;
-            margin-top: 3px;
-        }
-
-        /* ── Denim pocket ────────────────────────────────────── */
-        .pocket {
-            position: absolute; z-index: 10;
-        }
-        .pocket img {
-            width: 100%; height: 100%;
-            object-fit: cover; pointer-events: none; user-select: none;
-        }
-
-        /* ── Text section (below scroll zone) ────────────────── */
-        .text-section {
-            width: 100%; display: flex; justify-content: center;
-            overflow: visible;
-        }
-        .text-artboard {
-            position: relative; transform-origin: top center;
-            text-align: center; padding: 60px 0 80px;
-        }
-        .portfolio-title {
-            font-family: 'Bodoni Moda', serif;
-            font-size: 200px;
-            font-weight: 600;
-            letter-spacing: -19px;
-            line-height: 1;
-            color: #1c4e89;
-            /* The display cut (opsz 96) has hairlines too fine to read on
-               cream at these sizes; a mid optical size keeps them visible. */
-            font-optical-sizing: none;
-            font-variation-settings: "opsz" 36;
-            font-kerning: normal;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        .portfolio-title.visible {
-            opacity: 1; transform: translateY(0);
-        }
-        .byline {
-            position: relative;
-            display: inline-block;
-            margin-top: 20px;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
-        }
-        .byline.visible {
-            opacity: 1; transform: translateY(0);
-        }
-        .by-label {
-            font-family: 'Raleway', sans-serif;
-            font-size: 28px;
-            font-weight: 400;
-            text-transform: uppercase;
-            color: #1c4e89;
-            vertical-align: baseline;
-            margin-right: 12px;
-        }
-        .by-name {
-            font-family: 'Parisienne', cursive;
-            font-size: 59px;
-            font-weight: 400;
-            color: #1c4e89;
-        }
-        .by-underline {
-            display: block;
-            width: 312px;
-            height: 2px;
-            margin: -8px auto 0;
-            object-fit: contain;
-        }
-        .portfolio-desc {
-            font-family: 'Raleway', sans-serif;
-            font-size: 18.6px;
-            font-weight: 500;
-            line-height: 1.6;
-            color: #3d6088;
-            text-transform: none;
-            text-align: left;
-            letter-spacing: 0.005em;
-            text-wrap: pretty;
-            max-width: 535px;
-            margin: 40px auto 0;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s;
-        }
-        .portfolio-desc.visible {
-            opacity: 1; transform: translateY(0);
-        }
-
-
         /* ── About me view ───────────────────────────────────── */
         #about-view {
             background: #fffaed;
@@ -277,100 +91,6 @@
             text-transform: uppercase;
             text-align: justify;
         }
-
-        /* ── Phone mockup (about page) ───────────────────────── */
-        .phone-mockup {
-            position: absolute; overflow: visible;
-        }
-        .phone-wallpaper {
-            width: 100%; height: 100%;
-            border-radius: 54px; object-fit: cover; display: block;
-        }
-        .phone-bezel {
-            position: absolute; pointer-events: none; z-index: 3;
-        }
-        .phone-screen {
-            position: absolute; top: 0; left: 0;
-            width: 100%; height: 100%;
-            border-radius: 54px; overflow: hidden; z-index: 2;
-            pointer-events: none;
-            display: flex; flex-direction: column;
-            font-family: -apple-system, 'SF Pro', 'Helvetica Neue', sans-serif;
-        }
-        /* Status bar */
-        .sb { display:flex; align-items:center; justify-content:center; padding:0 10px; }
-        .sb-left, .sb-right { flex:1; display:flex; align-items:center; }
-        .sb-left { justify-content:center; padding:18px 0 13px; }
-        .sb-right { justify-content:center; padding:18px 0 13px; }
-        .sb-time { font-size:18px; font-weight:600; color:#fff; letter-spacing:-0.44px; }
-        .sb-island { width:126px; height:37px; background:#000; border-radius:100px; margin:11px 0 6px; flex-shrink:0; }
-        .sb-icons { display:flex; gap:1px; align-items:flex-end; }
-        .sb-icons img { display:block; }
-        /* Widgets */
-        .wrow { display:flex; justify-content:space-between; padding:0 33px; }
-        .wcard {
-            width:170px; height:170px; background:#fff; border-radius:23px;
-            overflow:hidden; position:relative;
-            font-family: -apple-system, 'SF Pro Display', 'SF Pro', sans-serif;
-        }
-        .wcard-rem .wc-title { position:absolute; left:16px; top:11px; font-size:17px; font-weight:600; color:#007bfe; line-height:22px; letter-spacing:0.38px; }
-        .wcard-rem .wc-count { position:absolute; right:17px; top:7px; font-size:24px; font-weight:600; color:#000; text-align:right; }
-        .wcard-rem .wc-item { position:absolute; left:51px; display:flex; align-items:center; gap:1px; font-size:15px; color:#000; letter-spacing:0.5px; }
-        .wcard-rem .wc-item .wc-emoji { font-size:19px; }
-        .wcard-rem .wc-radio { position:absolute; left:16px; width:24px; height:24px; border:1.5px solid #c7c7cc; border-radius:100px; }
-        .wcard-rem .wc-div { position:absolute; left:15px; width:138px; height:1px; background:#c7c7cc; }
-        .wcard-cal .wc-day { position:absolute; left:16px; top:14px; font-size:13px; font-weight:600; color:#ff382b; text-transform:uppercase; letter-spacing:-0.08px; line-height:16px; }
-        .wcard-cal .wc-date { position:absolute; left:16px; top:28px; font-size:34px; font-weight:400; color:#000; line-height:41px; letter-spacing:0.4px; }
-        .wcard-cal .wc-events { position:absolute; left:16px; top:73px; width:138px; display:flex; flex-direction:column; gap:4px; }
-        .wc-evt { display:flex; gap:3px; align-items:stretch; overflow:hidden; }
-        .wc-evt-line { width:4px; background:#1badf8; border-radius:100px; flex-shrink:0; }
-        .wc-evt-body { background:rgba(27,173,248,0.2); border-radius:4px; padding:0 4px 3px; flex:1; }
-        .wc-evt-title { font-size:15px; font-weight:600; color:#106895; line-height:20px; letter-spacing:-0.23px; }
-        .wc-evt-time { font-size:14px; font-weight:400; color:#168ac6; letter-spacing:-0.15px; }
-        .wc-evt-time small { font-size:12px; }
-        .wlabel-row { display:flex; justify-content:space-between; padding:4px 33px 0; }
-        .wlabel { width:170px; text-align:center; font-size:12px; font-weight:400; color:#fff; line-height:16px; }
-        /* App grid */
-        .agrid { display:flex; justify-content:space-between; padding:0 35px; }
-        .agrid.mt42 { margin-top:42px; }
-        .agrid.mt8 { margin-top:8px; }
-        .acell { display:flex; flex-direction:column; align-items:center; gap:4px; width:64px; }
-        .aicon {
-            width:64px; height:64px; border-radius:14px;
-            display:flex; align-items:center; justify-content:center;
-            overflow:hidden; position:relative;
-        }
-        .aicon svg { width:100%; height:100%; display:block; }
-        .albl { font-size:12px; font-weight:400; color:#fff; text-align:center; line-height:16px; }
-        .acell.linkedin-app { pointer-events:auto; cursor:pointer; }
-        .acell.linkedin-app:hover .aicon {
-            box-shadow:0 0 20px 8px rgba(10,102,194,0.5);
-            transform:scale(1.08);
-        }
-        .acell.linkedin-app .aicon { transition:box-shadow 0.3s ease, transform 0.3s ease; }
-        /* Search */
-        .ph-search {
-            height:30px; padding:0 11px;
-            background:rgba(255,255,255,0.3); backdrop-filter:blur(40px); -webkit-backdrop-filter:blur(40px);
-            border-radius:40px;
-            display:flex; align-items:center; justify-content:center; gap:2px;
-        }
-        .ph-search span { font-size:12px; font-weight:600; color:#fff; }
-        .ph-search .ph-s-icon { font-size:10px; }
-        /* Dock */
-        .ph-dock {
-            position:absolute; bottom:14px; left:15px; right:15px; height:106px;
-            background:rgba(255,255,255,0.3); backdrop-filter:blur(40px); -webkit-backdrop-filter:blur(40px);
-            border-radius:40px;
-            display:flex; align-items:center; justify-content:space-between;
-            padding:0 20px;
-        }
-        .dock-icon {
-            width:64px; height:64px; border-radius:14px;
-            display:flex; align-items:center; justify-content:center;
-            overflow:hidden;
-        }
-        .dock-icon svg { width:100%; height:100%; display:block; }
 
         /* ── Sticky top nav ──────────────────────────────────── */
         .site-nav {
@@ -465,35 +185,6 @@
             .nav-work-dropdown a { padding: 10px 32px 10px 48px; }
         }
 
-        /* ── Scroll hint ─────────────────────────────────────── */
-        .scroll-hint {
-            position: fixed; bottom: 34px; left: 50%;
-            transform: translateX(-50%);
-            z-index: 199;
-            display: flex; flex-direction: column;
-            align-items: center; gap: 10px;
-            font-family: 'Raleway', sans-serif;
-            font-size: 11px; font-weight: 700;
-            line-height: 1;
-            /* letter-spacing leaves a trailing space after the last letter,
-               which pulls centred text off its axis; indent balances it */
-            letter-spacing: 0.22em; text-indent: 0.22em;
-            text-transform: uppercase;
-            color: #1c4e89;
-            opacity: 0;
-            transition: opacity 0.6s ease;
-            pointer-events: none;
-        }
-        .scroll-hint::before { content: "Scroll"; }
-        .scroll-hint span {
-            display: inline-block;
-            font-size: 17px;
-            line-height: 1;
-            animation: bob 1.6s ease-in-out infinite;
-        }
-        .scroll-hint.visible { opacity: 1; }
-        @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-
         /* ── Voiceover button ─────────────────────────────── */
         .voiceover-btn {
             position: fixed; bottom: 32px; left: 32px;
@@ -569,10 +260,6 @@
             letter-spacing: 0.02em;
         }
 
-        /* ── Mobile-only elements (hidden by default) ─────── */
-        .mobile-grid { display: none; }
-        .mobile-pocket { display: none; }
-
         /* ── Mobile responsive (≤768px) ─────────────────────── */
         @media (max-width: 768px) {
             /* About section — convert absolute positioning to stacked flexbox */
@@ -647,75 +334,6 @@
                 display: none;
             }
 
-            /* Text section — responsive type */
-            .portfolio-title {
-                font-size: clamp(48px, 13vw, 200px) !important;
-                letter-spacing: -0.015em !important;
-                line-height: 0.98 !important;
-            }
-            .text-artboard {
-                width: 100% !important;
-                transform: none !important;
-                /* clears the fixed nav now that the text leads the page */
-                padding: 92px 24px 8px !important;
-            }
-            .text-section {
-                height: auto !important;
-            }
-            .by-label {
-                font-size: 18px;
-            }
-            .by-name {
-                font-size: clamp(32px, 8vw, 59px);
-            }
-            .by-underline {
-                width: 200px;
-            }
-            .portfolio-desc {
-                font-size: 16px;
-                padding: 0;
-                max-width: 340px;
-                margin: 20px auto 0;
-                text-align: center;
-            }
-
-            /* Mobile artboard — pocket + objects visible, animated like desktop */
-            .letter {
-                display: none !important;
-            }
-            /* Fix cropping — contain all images, allow overflow */
-            .object {
-                overflow: visible !important;
-                border-radius: 0 !important;
-            }
-            .object img {
-                object-fit: contain !important;
-            }
-            #phone-case {
-                border-radius: 10px !important;
-            }
-            #phone-case img {
-                border-radius: 10px;
-            }
-            /* Hover labels on mobile — smaller, below objects */
-            .hover-label {
-                font-size: 10px;
-                white-space: nowrap;
-                line-height: 1.2;
-                transform: translateX(-50%);
-            }
-            .hover-label .metric-subtitle {
-                display: none;
-            }
-
-            /* Hide the CSS grid and standalone pocket on mobile — artboard handles everything */
-            .mobile-grid {
-                display: none !important;
-            }
-            .mobile-pocket {
-                display: none !important;
-            }
-
             /* Nav — ensure tap targets */
             .site-nav-links a {
                 min-height: 44px;
@@ -723,96 +341,118 @@
                 align-items: center;
             }
 
-            /* Artboard frame — let mobile JS handle sizing */
-            .artboard-frame {
-                overflow: hidden;
             }
         }
+        .about-artboard { flex: 0 0 auto; }
 
-        /* ── Artboard flex fix ───────────────────────────────────
-           The artboards are 1440px-wide fixed-coordinate canvases that
-           JS scales with transform-origin: top center. As flex children
-           they were shrinking to the viewport width, which moved the
-           transform origin off the canvas centre and pushed the right
-           edge (the final WELCOME balloon) out of view below 1440px.
-           Keep them at their intrinsic width so the scale stays centred. */
-        .artboard, .text-artboard, .about-artboard { flex: 0 0 auto; }
-
-        /* ── Hero text block, inline in the artboard ────────────
-           On desktop the title sits bottom-right inside the scaled
-           artboard so the whole composition reads in one screen. JS moves
-           the node in and out of .text-section at the mobile breakpoint. */
-        .text-artboard.hero-inline {
-            position: absolute;
-            padding: 0;
-            transform: none !important;
-            text-align: left;
+        /* ── New homepage, shared ────────────────────────────── */
+        .her { position: relative; aspect-ratio: 1; }
+        .her img, .her canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }
+        #her { transform-origin: 50% 92%; }
+        .title {
+            font-family: 'Bodoni Moda', serif; font-weight: 600; line-height: 0.98; letter-spacing: -0.015em;
+            /* a mid optical size keeps Bodoni's hairlines readable on cream */
+            font-optical-sizing: none; font-variation-settings: "opsz" 36;
         }
-        .text-artboard.hero-inline .portfolio-title {
-            font-size: 88px;
-            letter-spacing: -0.015em;
-            line-height: 0.98;
-        }
-        .text-artboard.hero-inline .portfolio-desc {
-            margin: 22px 0 0;
-            max-width: 470px;
-            font-size: 16.5px;
-        }
-        .text-artboard.hero-inline .portfolio-title { white-space: nowrap; }
-        /* Bodoni's W carries a wide right sidebearing, which opened a gap
-           in "Who"; pull the h in. */
         .kern-w { letter-spacing: -0.07em; }
-        .text-artboard.hero-inline .byline {
-            display: block;
-            margin: 0 0 2px;
+        .byline { font-family: 'Parisienne', cursive; line-height: 1.2; }
+        .intro { font-family: 'Raleway', sans-serif; font-weight: 500; line-height: 1.6; color: #3d6088; text-wrap: pretty; }
+        /* on phones the voice button stays, without the bubble over the page */
+        @media (max-width: 768px) { .voiceover-bubble { display: none; } }
+        #home-view a:focus-visible { outline: 3px solid #cc99ff; outline-offset: 6px; border-radius: 6px; }
+
+        /* ── Homepage: Anisha center stage ───────────────────────
+           The stage stays put for a stretch of scrolling. That scroll sets
+           --p (0 to 1) on each object, which slides it out from behind her. */
+        .zone { height: 230svh; }
+        .stage {
+            position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip;
+            padding: 92px 0 26px; display: flex; flex-direction: column; color: #1c4e89;
         }
-        .text-artboard.hero-inline .by-name { font-size: 35px; }
-
-        /* ── Object hover fixes ───────────────────────────────
-           #basketball sets a resting drop-shadow by id, which outranks
-           .object.clickable:hover, so the keychain never picked up the
-           hover treatment. Match the id specificity and stack its resting
-           shadow with the shared hover one. (#phone-case already did this.)
-
-           The lift is applied with the translate property rather than
-           transform,
-           because the scroll animation writes an inline transform on every
-           object each frame, which overrides any transform set in CSS. */
-        #basketball.clickable:hover {
-            filter: drop-shadow(0 10px 18px rgba(0,0,0,0.28))
-                    drop-shadow(4px 6px 4px rgba(0,0,0,0.25))
-                    brightness(1.02);
+        .scene { flex: 1; min-height: 0; position: relative; container-type: size; width: 100%; max-width: 1640px; margin: 0 auto; }
+        .scene .her {
+            --w: min(114cqh, 64cqw);
+            position: absolute; z-index: 2; left: 50%; bottom: calc(var(--w) * -0.055); width: var(--w); margin-left: calc(var(--w) / -2); pointer-events: none;
         }
-        .object.clickable { transition: filter 0.3s ease, translate 0.3s ease; }
-        .object.clickable:hover { translate: 0 -2px; }
+        .scene .her::before {
+            content: ''; position: absolute; left: 14%; top: 87.5%; width: 72%; height: 7%; border-radius: 50%;
+            background: radial-gradient(closest-side, rgba(60, 44, 24, .3), rgba(60, 44, 24, 0));
+        }
+        .object {
+            --p: 0;
+            position: absolute; z-index: 1; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqh); width: max-content;
+            display: flex; flex-direction: column; align-items: center; color: #1c4e89; text-decoration: none; pointer-events: none;
+            transform: translate(-50%, 0) translate(calc((50 - var(--x)) * (1 - var(--p)) * 1cqw), calc((40 - var(--y)) * (1 - var(--p)) * 1cqh)) scale(calc(.4 + .6 * var(--p)));
+        }
+        .object.out { pointer-events: auto; }
+        .object img {
+            height: calc(var(--h) * 1cqh); aspect-ratio: var(--a); object-fit: contain; display: block; user-select: none; rotate: var(--r);
+            filter: drop-shadow(0 6px 8px rgba(28, 40, 70, .18)); transition: scale .35s cubic-bezier(.3, 1.5, .5, 1), filter .3s ease;
+            animation: drift 5s ease-in-out infinite alternate;
+        }
+        .object:nth-of-type(even) img { animation-delay: -2.4s; }
+        @keyframes drift { from { translate: 0 -3px; } to { translate: 0 4px; } }
+        .object:hover img, .object:focus-visible img { scale: 1.07; filter: drop-shadow(0 12px 14px rgba(28, 40, 70, .28)); }
+        #tube img { filter: drop-shadow(0 3px 4px rgba(28, 40, 70, .1)); }
+        #tube:hover img, #tube:focus-visible img { filter: drop-shadow(0 6px 8px rgba(28, 40, 70, .16)); }
+        #rollon img { object-fit: cover; }
+        /* the project text shows on hover, or when tabbed to */
+        .label {
+            position: absolute; top: calc(100% + 12px); left: 50%; width: max-content; max-width: min(200px, 17cqw);
+            text-align: center; font: 500 clamp(14px, 1.1vw, 17px)/1.35 'Raleway', sans-serif; color: #3d6088;
+            opacity: 0; transform: translate(-50%, -6px); transition: opacity .2s ease, transform .25s ease;
+        }
+        .label strong { display: block; font-weight: 700; font-size: 1.15em; color: #1c4e89; }
+        .label small { display: block; font-size: 13px; margin-top: 3px; }
+        .object.out:hover .label, .object.out:focus-visible .label { opacity: 1; transform: translate(-50%, 0); }
+        #tube { --x: 26; --y: 5; --h: 36; --a: 54/222; --r: -8deg; }
+        #rollon { --x: 74; --y: 4; --h: 33; --a: 100/170; --r: 5deg; }
+        #basketball { --x: 15.5; --y: 58; --h: 24; --a: 150/106; --r: -6deg; }
+        #todo { --x: 85.5; --y: 56; --h: 30; --a: 128/151; --r: 6deg; }
 
-        /* -- Mobile hover labels --------------------------------
-           All six labels are shown at once on mobile, so nowrap let the
-           longer ones (WHIFFF, COFFEECHAIN) spill into their neighbours
-           and off the right edge. Cap each to its grid column and wrap. */
+        .words { position: relative; z-index: 3; text-align: center; padding: 14px 24px 0; }
+        .words .title { font-size: min(5.9vw, 11.5svh, 104px); white-space: nowrap; }
+        .words .intro { font-size: clamp(15px, 1.15vw, 18px); max-width: 56em; margin: 12px auto 0; }
+        .hint { position: absolute; bottom: calc(92.6% + 7px); left: 0; right: 0; color: #1c4e89; text-align: center; font: 700 14px/1.4 'Raleway', sans-serif; transition: opacity .4s ease; }
+        .hint span { display: inline-block; font: 700 18px/1 system-ui, sans-serif; vertical-align: -1px; margin-left: 4px; animation: bob 1.6s ease-in-out infinite; }
+        .hint.gone { opacity: 0; }
+        @keyframes bob { 50% { transform: translateY(4px); } }
+        .project-list { display: none; list-style: none; }
+        .voiceover-bubble { bottom: 28px; }
+        .voiceover-bubble::before { bottom: 14px; left: -8px; transform: rotate(135deg); }
+        @media (max-width: 1100px) { .voiceover-bubble { display: none; } }
+        /* phone menu: left aligned, and tall enough to show every link */
+        @media (max-width: 680px) {
+            .site-nav-links { align-items: stretch; }
+            .site-nav-links.open { max-height: calc(100svh - 52px); overflow-y: auto; }
+        }
+        /* smaller windows: name and role only, so hover text stays clear of the headline */
+        @media (max-width: 1100px), (max-height: 760px) { .label small { display: none; } }
+
         @media (max-width: 768px) {
-            .hover-label {
-                white-space: normal !important;
-                width: 105px;
-                overflow-wrap: break-word;
+            .zone { height: 165svh; }
+            .stage { justify-content: center; }
+            .scene { flex: none; aspect-ratio: 760 / 620; height: auto; width: min(100% - 48px, 56svh); }
+            .scene .her { --w: 79cqw; }
+            .object .label { display: none; }
+            #tube { --x: 13; --y: 8; --h: 38; }
+            #rollon { --x: 87; --y: 10; --h: 31; }
+            #basketball { --x: 12; --y: 66; --h: 20; }
+            #todo { --x: 87; --y: 58; --h: 28; }
+            .words .title { font-size: 8.1vw; }
+            .words .intro { max-width: 340px; font-size: 16px; }
+            .project-list { display: block; max-width: 460px; margin: 8px auto 110px; padding: 0 20px; }
+            .project-list a {
+                display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; min-height: 48px;
+                border-bottom: 1px solid rgba(28, 78, 137, .2); color: #1c4e89; text-decoration: none; font: 500 15px/1.4 'Raleway', sans-serif;
             }
+            .project-list strong { font-weight: 700; font-size: 17px; }
+            .project-list span { text-align: right; color: #3d6088; }
         }
-
-
-        /* -- Edge hover labels -------------------------------------
-           The two outermost labels anchor to their object rather than
-           centring on it: left-aligned from the lip balm, right-aligned
-           to the keychain. Scoped above the mobile breakpoint, since an
-           id selector would otherwise beat the mobile .hover-label rule. */
-        @media (min-width: 769px) {
-            #label-tube {
-                text-align: left;
-                transform: none;
-            }
-            #label-basketball {
-                text-align: right;
-                transform: translateX(-100%);
-            }
+        @media (prefers-reduced-motion: reduce) {
+            .zone { height: auto; }
+            .hint { display: none; }
+            .object img, .hint span { animation: none; }
         }
     </style>
 </head>
@@ -821,12 +461,7 @@
 <!-- ═══ STICKY NAV ═══ -->
 <nav class="site-nav">
     <a class="site-nav-name" href="index.html">
-        <span class="nav-pocket-icon">
-            <img class="menu-v1" src="./assets/pocket-v1.svg" alt="">
-            <img class="menu-v2" src="./assets/pocket-v2.svg" alt="">
-            <img class="menu-v3" src="./assets/pocket-v3.svg" alt="">
-        </span>
-        Anisha Subberwal
+        Anisha&rsquo;s Portfolio
     </a>
     <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -837,9 +472,8 @@
             <ul class="nav-work-dropdown">
                 <li><a href="nba-league-pass/index.html">nba league pass · retention</a></li>
                 <li><a href="inde-wild-case-study/index.html">ind&#275; wild &middot; campaign identity</a></li>
-                <li><a href="coffeechain/index.html">coffeechain &middot; loyalty app design</a></li>
-                <li><a href="kaisey-case-study/index.html">kaisey &middot; ai calendar, designed &amp; coded</a></li>
-                <li><a href="whifff-case-study/index.html">whifff &middot; ai fragrance recommender</a></li>
+                <li><a href="kaisey-case-study/index.html">kaisey &middot; brand + ai calendar</a></li>
+                <li><a href="whifff-case-study/index.html">whifff &middot; brand + ai fragrance recommender</a></li>
             </ul>
         </li>
         <li><a href="#about" id="nav-about-link">About</a></li>
@@ -851,84 +485,29 @@
 
 <!-- ═══ HOME VIEW ═══ -->
 <div id="home-view">
-
-    <!-- Scroll animation zone -->
-    <div class="scroll-zone" id="scroll-zone">
-        <div class="artboard-frame" id="artboard-frame">
-            <div class="artboard" id="artboard">
-
-                <!-- WELCOME balloon letters -->
-                <div class="letter" id="let-0"><img src="./assets/balloon-w.webp" alt="W" draggable="false"></div>
-                <div class="letter" id="let-1"><img src="./assets/balloon-e.webp" alt="E" draggable="false"></div>
-                <div class="letter" id="let-2"><img src="./assets/balloon-l.webp" alt="L" draggable="false"></div>
-                <div class="letter" id="let-3"><img src="./assets/balloon-c.webp" alt="C" draggable="false"></div>
-                <div class="letter" id="let-4"><img src="./assets/balloon-o.webp" alt="O" draggable="false"></div>
-                <div class="letter" id="let-5"><img src="./assets/balloon-m.webp" alt="M" draggable="false"></div>
-                <div class="letter" id="let-6"><img src="./assets/balloon-e.webp" alt="E" draggable="false"></div>
-
-                <!-- Objects -->
-                <div class="object" id="tube"><img src="./assets/tube.webp" alt="Cosmetic tube" draggable="false"></div>
-                <div class="object" id="receipt"><img src="./assets/receipt.svg" alt="Receipt" draggable="false"></div>
-                <div class="object" id="phone-case"><img src="./assets/phone-case.webp" alt="Phone case" draggable="false"></div>
-                <div class="object" id="todo"><img src="./assets/todo.webp" alt="To-Do List" draggable="false"></div>
-                <div class="object" id="rollon"><img src="./assets/perfume-bottle.webp" alt="Perfume bottle" draggable="false"></div>
-                <div class="object" id="basketball"><img src="./nba-league-pass/assets/basketball-keychain.png" alt="Basketball keychain" draggable="false"></div>
-
-                <!-- Hover labels -->
-                <div class="hover-label" id="label-tube">INDĒ WILD<br><strong>CAMPAIGN IDENTITY</strong><span class="metric-subtitle">Art direction · 160+ creators · 28% activation</span></div>
-                <div class="hover-label" id="label-receipt">COFFEECHAIN<br><strong>LOYALTY APP DESIGN</strong><span class="metric-subtitle">Solana dApp concept · rewards for indie cafés</span></div>
-                <div class="hover-label" id="label-todo">KAISEY<br><strong>AI CALENDAR</strong><span class="metric-subtitle">Designed &amp; coded end to end · 20-user beta</span></div>
-                <div class="hover-label" id="label-rollon">WHIFFF<br><strong>AI FRAGRANCE RECOMMENDER</strong><span class="metric-subtitle">20,000+ products · L’Oréal Brandstorm 2026</span></div>
-                <div class="hover-label" id="label-phone-case">ABOUT<br><strong>ME</strong></div>
-                <div class="hover-label" id="label-basketball">NBA<br><strong>LEAGUE PASS</strong><span class="metric-subtitle">Retention redesign · game-night → daily habit</span></div>
-
-                <!-- Denim pocket -->
-                <div class="pocket" id="pocket"><img src="./assets/denim-pocket.webp" alt="Denim pocket" draggable="false"></div>
-
+    <main>
+        <div class="zone" id="zone">
+            <div class="stage">
+                <div class="scene">
+                <div class="her"><img src="./assets/her/her.webp" alt="A clay figure of Anisha in a white tank top" draggable="false"><canvas id="her" aria-hidden="true"></canvas><p class="hint" id="hint">Scroll to see my work <span>&darr;</span></p></div>
+                <a class="object" id="basketball" href="nba-league-pass/index.html"><img src="./assets/her/keychain.webp" alt="" draggable="false"><span class="label"><strong>NBA League Pass</strong>Retention redesign<small>Game-night to daily habit</small></span></a>
+                <a class="object" id="tube" href="inde-wild-case-study/index.html"><img src="./assets/tube.webp" alt="" draggable="false"><span class="label"><strong>Indē Wild</strong>Campaign identity<small>Art direction, 160+ creators, 28% activation</small></span></a>
+                <a class="object" id="todo" href="kaisey-case-study/index.html"><img src="./assets/todo.webp" alt="" draggable="false"><span class="label"><strong>Kaisey</strong>Brand + AI calendar<small>Designed and coded end to end, 20-user beta</small></span></a>
+                <a class="object" id="rollon" href="whifff-case-study/index.html"><img src="./assets/perfume-bottle.webp" alt="" draggable="false"><span class="label"><strong>Whifff</strong>Brand + AI fragrance recommender<small>20,000+ products, L’Oréal Brandstorm 2026</small></span></a>
+                </div>
+                <div class="words">
+                    <h1 class="title">A Designer <span class="kern-w">W</span>ho Builds</h1>
+                    <p class="intro">I&rsquo;m a creative at heart. I design brands and build the products behind them.<br>My Parsons BFA taught me to design things people love. My Columbia MBA taught me to bring them to market.</p>
+                </div>
             </div>
         </div>
-    </div>
-
-    <!-- Mobile grid (hidden on desktop, shown on mobile after scroll) -->
-    <div class="mobile-grid" id="mobile-grid">
-        <div class="mg-cell" id="mg-tube">
-            <img src="./assets/tube.webp" alt="Cosmetic tube" draggable="false">
-            <span class="mg-label">IND&#274; WILD<br><strong>CAMPAIGN IDENTITY</strong></span>
-        </div>
-        <div class="mg-cell" id="mg-receipt">
-            <img src="./assets/receipt.svg" alt="Receipt" draggable="false">
-            <span class="mg-label">COFFEECHAIN<br><strong>LOYALTY APP DESIGN</strong></span>
-        </div>
-        <div class="mg-cell" id="mg-rollon">
-            <img src="./assets/perfume-bottle.webp" alt="Perfume bottle" draggable="false">
-            <span class="mg-label">WHIFFF<br><strong>AI FRAGRANCE</strong></span>
-        </div>
-        <div class="mg-cell" id="mg-todo">
-            <img src="./assets/todo.webp" alt="To-Do List" draggable="false">
-            <span class="mg-label">KAISEY<br><strong>AI CALENDAR</strong></span>
-        </div>
-        <div class="mg-cell" id="mg-phone-case">
-            <img src="./assets/phone-case.webp" alt="Phone case" draggable="false">
-            <span class="mg-label">ABOUT<br><strong>ME</strong></span>
-        </div>
-    </div>
-
-    <!-- Mobile pocket (visible only on mobile, below the grid) -->
-    <div class="mobile-pocket">
-        <img src="./assets/denim-pocket.webp" alt="Denim pocket" draggable="false">
-    </div>
-
-    <!-- Text section below scroll zone -->
-    <div class="text-section" id="text-section">
-        <div class="text-artboard" id="text-artboard">
-            <div class="byline" id="byline">
-                <span class="by-name">Anisha&rsquo;s Portfolio</span>
-            </div>
-            <h1 class="portfolio-title" id="portfolio-title">A Designer<br><span class="kern-w">W</span>ho Builds</h1>
-            <p class="portfolio-desc" id="portfolio-desc">Parsons BFA to Columbia Business School. Brand systems, campaigns, and products I design and ship myself. All the skills in my back pocket &mdash; click on an object to open a project.</p>
-        </div>
-    </div>
-
+        <ul class="project-list">
+            <li><a href="nba-league-pass/index.html"><strong>NBA League Pass</strong><span>Retention redesign</span></a></li>
+            <li><a href="inde-wild-case-study/index.html"><strong>Indē Wild</strong><span>Campaign identity</span></a></li>
+            <li><a href="kaisey-case-study/index.html"><strong>Kaisey</strong><span>Brand + AI calendar</span></a></li>
+            <li><a href="whifff-case-study/index.html"><strong>Whifff</strong><span>Brand + AI fragrance recommender</span></a></li>
+        </ul>
+    </main>
 </div>
 
 <!-- ═══ ABOUT VIEW ═══ -->
@@ -979,642 +558,66 @@
     <p class="vo-credit">Powered by ElevenLabs</p>
 </div>
 
-<div class="scroll-hint" id="scroll-hint"><span>&darr;</span></div>
 
+<script src="./assets/her/her-data.js" defer></script>
+<script src="./assets/her/her.js" defer></script>
 <script>
 (function () {
     'use strict';
+    var homeView = document.getElementById('home-view');
+    var aboutView = document.getElementById('about-view');
+    var aboutFrame = document.getElementById('about-frame-inner');
+    var aboutArt = document.getElementById('about-artboard-inner');
+    var navLinks = document.getElementById('nav-links');
 
-    /* ================================================================
-       CONSTANTS — coordinates from updated Figma @ 1440px
-       ================================================================ */
-    var ARTBOARD_W     = 1440;
-    var ABOUT_H        = 1950;
-    var POCKET         = { x: 235, y: 460, w: 360, h: 360 };
-    var HOME_ARTBOARD_H = 820;  // one-screen composition
-    var HERO_TEXT      = { x: 735, w: 560 };
-    // Vertical centre of the pocket and its objects (tube top ~350, pocket
-    // bottom 820). The block is centred here, but kept clear of the object
-    // row above (objects + labels end ~400) and of the scroll cue below.
-    var HERO_CENTER_Y  = 585;
-    var HERO_MIN_TOP   = 405;
-    var HERO_MAX_BOTTOM = 725;
-    var HINT_X         = 665;
-
-    var LETTERS = [
-        { x: 84,   y: 110, w: 203, h: 203 },
-        { x: 262,  y: 110, w: 203, h: 203 },
-        { x: 440,  y: 110, w: 203, h: 203 },
-        { x: 618,  y: 110, w: 204, h: 203 },
-        { x: 797,  y: 110, w: 203, h: 203 },
-        { x: 975,  y: 110, w: 203, h: 203 },
-        { x: 1153, y: 110, w: 203, h: 203 }
-    ];
-
-    var OBJECTS = {
-        tube: {
-            start: { x: 325, y: 350, w: 51,  h: 210 },
-            end:   { x: 120, y: 135, w: 51,  h: 210 },
-            startRot: -18.77, endRot: 0
-        },
-        receipt: {
-            start: { x: 350, y: 380, w: 91,  h: 180 },
-            end:   { x: 290, y: 148, w: 91,  h: 180 },
-            startRot: 0, endRot: 0
-        },
-        'phone-case': {
-            start: { x: 385, y: 360, w: 90,  h: 184 },
-            end:   { x: 900, y: 125, w: 90,  h: 184 },
-            startRot: 0, endRot: 0
-        },
-        todo: {
-            start: { x: 365, y: 400, w: 121, h: 143 },
-            end:   { x: 470, y: 170, w: 121, h: 143 },
-            startRot: 0, endRot: 0
-        },
-        rollon: {
-            start: { x: 405, y: 375, w: 95,  h: 162 },
-            end:   { x: 700, y: 150, w: 95,  h: 162 },
-            startRot: 0, endRot: 0
-        },
-        basketball: {
-            start: { x: 375, y: 410, w: 132, h: 94  },
-            end:   { x: 1120, y: 215, w: 132, h: 94 },
-            startRot: -16, endRot: 0
-        }
-    };
-
-    var SCROLL_VH = 1.5;
-
-    /* ── Mobile constants ─────────────────────────────────── */
-    var MOBILE_BREAKPOINT = 768;
-    var MOBILE_ARTBOARD_W = 375;
-    var MOBILE_ARTBOARD_H = 760;
-    var MOBILE_SCROLL_VH  = 2.5;
-
-    // Pocket: centered horizontally, starts near bottom, ends further down
-    var M_PKT_W = 240, M_PKT_H = 240;
-    var M_PKT_X = Math.round((MOBILE_ARTBOARD_W - M_PKT_W) / 2); // 67
-    var M_PKT_START_Y = 340;
-    var M_PKT_END_Y   = 500;
-
-    // Grid-like end positions computed from a 3-col / 2-col layout
-    var M_PAD = 16, M_GAP = 12;
-    var M_COL_W = Math.round((MOBILE_ARTBOARD_W - 2 * M_PAD - 2 * M_GAP) / 3); // ~105
-    var M_ROW1_Y = 70;   // top of row 1 (clears nav)
-    var M_ROW2_Y = 310;  // top of row 2 (below row 1 + labels + gap)
-
-    // Row 2: 2 items centered
-    var M_R2_TOTAL = 2 * M_COL_W + M_GAP; // ~222
-    var M_R2_X0 = Math.round((MOBILE_ARTBOARD_W - M_R2_TOTAL) / 2); // ~76
-
-    // Objects peek ABOVE the pocket at FULL grid size (no scaling, just move — like desktop)
-    var MOBILE_OBJECTS = {
-        tube: {
-            start: { x: M_PKT_X - 10,  y: M_PKT_START_Y - 140, w: M_COL_W, h: 180 },
-            end:   { x: M_PAD,          y: M_ROW1_Y,             w: M_COL_W, h: 180 },
-            startRot: -15, endRot: 0
-        },
-        receipt: {
-            start: { x: M_PKT_X + 45,  y: M_PKT_START_Y - 110, w: M_COL_W, h: 180 },
-            end:   { x: M_PAD + M_COL_W + M_GAP, y: M_ROW1_Y,   w: M_COL_W, h: 180 },
-            startRot: 0, endRot: 0
-        },
-        rollon: {
-            start: { x: M_PKT_X + 130, y: M_PKT_START_Y - 40, w: M_COL_W, h: 180 },
-            end:   { x: M_PAD + 2*(M_COL_W + M_GAP), y: M_ROW1_Y, w: M_COL_W, h: 180 },
-            startRot: 0, endRot: 0
-        },
-        todo: {
-            start: { x: M_PKT_X + 70,  y: M_PKT_START_Y - 20,  w: M_COL_W, h: 140 },
-            end:   { x: M_PAD,          y: M_ROW2_Y,             w: M_COL_W, h: 140 },
-            startRot: 0, endRot: 0
-        },
-        'phone-case': {
-            start: { x: M_PKT_X + 110, y: M_PKT_START_Y - 50,  w: M_COL_W, h: 140 },
-            end:   { x: M_PAD + M_COL_W + M_GAP, y: M_ROW2_Y, w: M_COL_W, h: 140 },
-            startRot: 0, endRot: 0
-        },
-        basketball: {
-            start: { x: M_PKT_X + 90,  y: M_PKT_START_Y - 30,  w: M_COL_W, h: 140 },
-            end:   { x: M_PAD + 2 * (M_COL_W + M_GAP), y: M_ROW2_Y, w: M_COL_W, h: 140 },
-            startRot: 0, endRot: 0
-        }
-    };
-
-    var isMobile = false;
-
-    /* ================================================================
-       EASING / MATH
-       ================================================================ */
-    function easeOutCubic(t)   { return 1 - Math.pow(1 - t, 3); }
-    function easeInOutCubic(t) { return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
-    function lerp(a, b, t)     { return a + (b - a) * t; }
-    function clamp(v, lo, hi)  { return Math.min(hi, Math.max(lo, v)); }
-    function phase(p, s, e)    { return clamp((p - s) / (e - s), 0, 1); }
-
-    /* ================================================================
-       DOM REFS
-       ================================================================ */
-    var scrollZone    = document.getElementById('scroll-zone');
-    var artboardFrame = document.getElementById('artboard-frame');
-    var artboard      = document.getElementById('artboard');
-    var pocketEl      = document.getElementById('pocket');
-    var hintEl        = document.getElementById('scroll-hint');
-    var homeView      = document.getElementById('home-view');
-    var aboutView     = document.getElementById('about-view');
-    var aboutFrameEl  = document.getElementById('about-frame-inner');
-    var aboutArtboard = document.getElementById('about-artboard-inner');
-    var textArtboard  = document.getElementById('text-artboard');
-    var textSection   = document.getElementById('text-section');
-
-    var mobileGridEl = document.getElementById('mobile-grid');
-
-    var letterEls = [];
-    for (var i = 0; i < 7; i++) letterEls.push(document.getElementById('let-' + i));
-
-    var objectEls = {
-        tube:         document.getElementById('tube'),
-        receipt:      document.getElementById('receipt'),
-        'phone-case': document.getElementById('phone-case'),
-        todo:         document.getElementById('todo'),
-        rollon:       document.getElementById('rollon'),
-        basketball:   document.getElementById('basketball')
-    };
-
-    var labelEls = {
-        tube:         document.getElementById('label-tube'),
-        receipt:      document.getElementById('label-receipt'),
-        'phone-case': document.getElementById('label-phone-case'),
-        todo:         document.getElementById('label-todo'),
-        rollon:       document.getElementById('label-rollon'),
-        basketball:   document.getElementById('label-basketball')
-    };
-
-    /* ================================================================
-       STATE
-       ================================================================ */
-    var scale              = 1;
-    var balloonsPlayed     = false;
-    var objectsClickable   = false;
-    var currentView        = 'home'; // 'home' or 'about'
-
-    /* ================================================================
-       RESPONSIVE SCALING
-       ================================================================ */
-    function updateLayout() {
-        isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
-
-        if (isMobile) {
-            var aw = MOBILE_ARTBOARD_W;
-            var ah = MOBILE_ARTBOARD_H;
-            scale = Math.min(1, window.innerWidth / aw);
-
-            artboard.style.width     = aw + 'px';
-            artboard.style.height    = ah + 'px';
-            artboard.style.transform = 'scale(' + scale + ')';
-            artboardFrame.style.height = Math.ceil(ah * scale) + 'px';
-
-            var vh = window.innerHeight;
-            scrollZone.style.height = Math.ceil(vh * MOBILE_SCROLL_VH + ah * scale) + 'px';
-
-            // Text section — leads the page on mobile, above the pocket, so
-            // the headline is the first thing on screen instead of arriving
-            // after ~3000px of scroll animation.
-            if (textArtboard.parentNode !== textSection) textSection.appendChild(textArtboard);
-            if (textSection.nextElementSibling !== scrollZone) scrollZone.parentNode.insertBefore(textSection, scrollZone);
-            textArtboard.classList.remove('hero-inline');
-            textArtboard.style.left      = '';
-            textArtboard.style.top       = '';
-            textArtboard.style.width     = '100%';
-            textArtboard.style.transform = 'none';
-            textSection.style.height     = 'auto';
-            hintEl.style.left            = '';
-
-            // About — CSS flexbox handles layout
-            aboutArtboard.style.width     = '100%';
-            aboutArtboard.style.height    = 'auto';
-            aboutArtboard.style.transform = 'none';
-            aboutFrameEl.style.height     = 'auto';
-        } else {
-            // Fill the viewport instead of capping at the canvas size: cap
-            // at 1 meant a 1920 screen showed the 1440 artboard centred with
-            // 480px of dead margin, which read as everything being too small.
-            // Constrained by height too, so the composition stays one screen.
-            scale = Math.min(window.innerWidth / ARTBOARD_W,
-                             window.innerHeight / HOME_ARTBOARD_H);
-
-            artboard.style.width     = ARTBOARD_W + 'px';
-            artboard.style.height    = HOME_ARTBOARD_H + 'px';
-            artboard.style.transform = 'scale(' + scale + ')';
-            artboardFrame.style.height = Math.ceil(HOME_ARTBOARD_H * scale) + 'px';
-
-            var vh = window.innerHeight;
-            // Zone must leave vh*SCROLL_VH of travel AFTER the sticky frame, or the
-            // animation never reaches 1.0 and the objects never become clickable.
-            scrollZone.style.height = Math.ceil(vh * SCROLL_VH + Math.max(vh, HOME_ARTBOARD_H * scale)) + 'px';
-
-            // Text block lives inside the artboard, bottom-right
-            if (textArtboard.parentNode !== artboard) artboard.appendChild(textArtboard);
-            textArtboard.classList.add('hero-inline');
-            textArtboard.style.left      = HERO_TEXT.x + 'px';
-            textArtboard.style.width     = HERO_TEXT.w + 'px';
-            positionHeroText();
-            textSection.style.height     = '0px';
-
-            // Centre the scroll cue in the gutter between pocket (ends x 595)
-            // and text (starts x 735), so it can't sit on the paragraph.
-            hintEl.style.left = Math.round((window.innerWidth - ARTBOARD_W * scale) / 2 + HINT_X * scale) + 'px';
-
-            aboutArtboard.style.width     = ARTBOARD_W + 'px';
-            aboutArtboard.style.height    = ABOUT_H + 'px';
-            aboutArtboard.style.transform = 'scale(' + scale + ')';
-            aboutFrameEl.style.height     = Math.ceil(ABOUT_H * scale) + 'px';
-        }
+    /* The About page is a 1440px canvas scaled to fit; phones use CSS instead */
+    function layoutAbout() {
+        var small = window.innerWidth <= 768, k = Math.min(window.innerWidth / 1440, window.innerHeight / 820);
+        aboutArt.style.width = small ? '100%' : '1440px';
+        aboutArt.style.height = small ? 'auto' : '1240px';
+        aboutArt.style.transform = small ? 'none' : 'scale(' + k + ')';
+        aboutFrame.style.height = small ? 'auto' : Math.ceil(1240 * k) + 'px';
     }
-
-    function positionHeroText() {
-        if (isMobile) return;
-        var h   = textArtboard.offsetHeight;
-        var top = HERO_CENTER_Y - h / 2;
-        top = Math.min(top, HERO_MAX_BOTTOM - h);
-        top = Math.max(top, HERO_MIN_TOP);
-        textArtboard.style.top = Math.round(top) + 'px';
-    }
-
-    /* ================================================================
-       PLACEMENT
-       ================================================================ */
-    function setBox(el, cfg) {
-        el.style.left   = cfg.x + 'px';
-        el.style.top    = cfg.y + 'px';
-        el.style.width  = cfg.w + 'px';
-        el.style.height = cfg.h + 'px';
-    }
-
-    function initPlacement() {
-        if (isMobile) {
-            setBox(pocketEl, { x: M_PKT_X, y: M_PKT_START_Y, w: M_PKT_W, h: M_PKT_H });
-            for (var key in MOBILE_OBJECTS) {
-                var cfg = MOBILE_OBJECTS[key];
-                var el  = objectEls[key];
-                if (el) {
-                    setBox(el, cfg.start);
-                    el.style.transform = 'rotate(' + cfg.startRot + 'deg)';
-                }
-            }
-        } else {
-            setBox(pocketEl, POCKET);
-            for (var i = 0; i < LETTERS.length && i < letterEls.length; i++) {
-                if (letterEls[i]) setBox(letterEls[i], LETTERS[i]);
-            }
-            for (var key in OBJECTS) {
-                var cfg = OBJECTS[key];
-                var el  = objectEls[key];
-                if (el) {
-                    setBox(el, cfg.start);
-                    el.style.transform = 'rotate(' + cfg.startRot + 'deg)';
-                }
-            }
-        }
-    }
-
-    /* ================================================================
-       BALLOON ANIMATION (time-based, fires once)
-       ================================================================ */
-    function startBalloonAnimation() {
-        if (balloonsPlayed) return;
-        balloonsPlayed = true;
-        if (isMobile) return;
-
-        var startTime = null;
-        var DURATION  = isMobile ? 3000 : 4000;
-        var Y_TRAVEL  = isMobile ? -400 : -900;
-        var X_DRIFT   = isMobile ? 20 : 50;
-
-        function tick(timestamp) {
-            if (!startTime) startTime = timestamp;
-            var elapsed  = timestamp - startTime;
-            var progress = Math.min(elapsed / DURATION, 1);
-
-            for (var i = 0; i < letterEls.length; i++) {
-                var el = letterEls[i];
-                if (!el) continue;
-                var dist    = Math.abs(i - 3);
-                var stagger = dist * (isMobile ? 150 : 250);
-                var local   = clamp((elapsed - stagger) / (DURATION - stagger * 0.5), 0, 1);
-                var lp      = easeOutCubic(local);
-                var yUp     = Y_TRAVEL * lp;
-                var xDrift  = (i - 3) * X_DRIFT * lp;
-                var scl     = 1 + 0.15 * lp;
-                el.style.transform = 'translate(' + xDrift + 'px,' + yUp + 'px) scale(' + scl + ')';
-            }
-
-            if (progress < 1) {
-                requestAnimationFrame(tick);
-            } else {
-                for (var j = 0; j < letterEls.length; j++) {
-                    if (letterEls[j] && letterEls[j].parentNode) {
-                        letterEls[j].parentNode.removeChild(letterEls[j]);
-                    }
-                }
-                letterEls = [];
-                // Show scroll hint after balloons finish
-                if (window.scrollY < 10) {
-                    hintEl.classList.add('visible');
-                }
-            }
-        }
-
-        setTimeout(function () {
-            requestAnimationFrame(tick);
-        }, 800);
-    }
-
-    /* ================================================================
-       HOVER LABELS
-       ================================================================ */
-    function setupHoverLabels() {
-        if (isMobile) return; // Mobile labels handled in animate()
-        for (var key in objectEls) {
-            (function (k) {
-                objectEls[k].addEventListener('mouseenter', function () {
-                    if (objectsClickable && labelEls[k]) {
-                        labelEls[k].classList.add('visible');
-                    }
-                });
-                objectEls[k].addEventListener('mouseleave', function () {
-                    if (labelEls[k]) {
-                        labelEls[k].classList.remove('visible');
-                    }
-                });
-            })(key);
-        }
-    }
-
-    /* ================================================================
-       CLICKABILITY
-       ================================================================ */
-    function enableClicking() {
-        if (objectsClickable) return;
-        objectsClickable = true;
-        for (var k in objectEls) objectEls[k].classList.add('clickable');
-    }
-    function disableClicking() {
-        if (!objectsClickable) return;
-        objectsClickable = false;
-        for (var k in objectEls) objectEls[k].classList.remove('clickable');
-        for (var k in labelEls) labelEls[k].classList.remove('visible');
-    }
-
-    /* ================================================================
-       SCROLL-DRIVEN ANIMATION
-       ================================================================ */
-    function animate() {
-        var vh        = window.innerHeight;
-        var svh       = isMobile ? MOBILE_SCROLL_VH : SCROLL_VH;
-        var maxScroll = vh * svh;
-        // Measured from the top of the scroll zone: on mobile the hero text
-        // sits above it, so progress starts once the pocket reaches the top.
-        var raw       = clamp((window.scrollY - scrollZone.offsetTop) / maxScroll, 0, 1);
-
-        if (raw > 0.01) hintEl.classList.remove('visible');
-        else if (balloonsPlayed) hintEl.classList.add('visible');
-
-        if (isMobile) {
-            // Objects move from pocket to grid positions
-            var oPhase = phase(raw, 0.15, 0.85);
-            var ep     = easeInOutCubic(oPhase);
-
-            // Pocket slides down
-            var pktY = lerp(M_PKT_START_Y, M_PKT_END_Y, ep);
-            pocketEl.style.top = pktY + 'px';
-
-            // Animate objects
-            var LABEL_GAP = 6;
-            for (var key in MOBILE_OBJECTS) {
-                var cfg   = MOBILE_OBJECTS[key];
-                var objEl = objectEls[key];
-                if (!objEl) continue;
-                var curX = lerp(cfg.start.x, cfg.end.x, ep);
-                var curY = lerp(cfg.start.y, cfg.end.y, ep);
-                var curW = lerp(cfg.start.w, cfg.end.w, ep);
-                var curH = lerp(cfg.start.h, cfg.end.h, ep);
-                objEl.style.left   = curX + 'px';
-                objEl.style.top    = curY + 'px';
-                objEl.style.width  = curW + 'px';
-                objEl.style.height = curH + 'px';
-                var rot = lerp(cfg.startRot, cfg.endRot, ep);
-                objEl.style.transform = 'rotate(' + rot + 'deg)';
-
-                // Labels below objects on mobile
-                if (labelEls[key]) {
-                    labelEls[key].style.left = (curX + curW / 2) + 'px';
-                    labelEls[key].style.top  = (curY + curH + LABEL_GAP) + 'px';
-                }
-            }
-
-            // Show labels + enable clicking when settled
-            if (oPhase > 0.95) {
-                enableClicking();
-                for (var lk in labelEls) {
-                    if (labelEls[lk]) labelEls[lk].classList.add('visible');
-                }
-            } else {
-                disableClicking();
-                for (var lk in labelEls) {
-                    if (labelEls[lk]) labelEls[lk].classList.remove('visible');
-                }
-            }
-        } else {
-            // Desktop: position-based animation
-            var oPhase = phase(raw, 0.20, 1.0);
-            var ep     = easeInOutCubic(oPhase);
-
-            var LABEL_GAP = 12;
-            var LABEL_EDGE = 72;
-            for (var key in OBJECTS) {
-                var cfg   = OBJECTS[key];
-                var objEl = objectEls[key];
-                if (!objEl) continue;
-                var curX  = lerp(cfg.start.x, cfg.end.x, ep);
-                var curY  = lerp(cfg.start.y, cfg.end.y, ep);
-                var curW  = lerp(cfg.start.w, cfg.end.w, ep);
-                var curH  = lerp(cfg.start.h, cfg.end.h, ep);
-                objEl.style.left   = curX + 'px';
-                objEl.style.top    = curY + 'px';
-                objEl.style.width  = curW + 'px';
-                objEl.style.height = curH + 'px';
-                var rot = lerp(cfg.startRot, cfg.endRot, ep);
-                objEl.style.transform = 'rotate(' + rot + 'deg)';
-
-                if (labelEls[key]) {
-                    // Labels are centred on their object, so the outermost ones
-                    // sat hard against the canvas edge. Clamp the centre so the
-                    // label box keeps LABEL_EDGE clear on both sides, without
-                    // moving the objects themselves.
-                    var anchor;
-                    if (key === 'tube') {
-                        // left-aligned, starting at the lip balm
-                        anchor = curX;
-                    } else if (key === 'basketball') {
-                        // right-aligned, ending at the keychain
-                        anchor = curX + curW;
-                    } else {
-                        var halfLabel = labelEls[key].offsetWidth / 2;
-                        anchor = curX + curW / 2;
-                        var minC = LABEL_EDGE + halfLabel;
-                        var maxC = ARTBOARD_W - LABEL_EDGE - halfLabel;
-                        if (maxC > minC) anchor = Math.min(Math.max(anchor, minC), maxC);
-                    }
-                    labelEls[key].style.left = anchor + 'px';
-                    labelEls[key].style.top  = (curY + curH + LABEL_GAP) + 'px';
-                }
-            }
-
-            if (oPhase > 0.95) enableClicking();
-            else disableClicking();
-        }
-
-        requestAnimationFrame(animate);
-    }
-
-    /* ================================================================
-       TEXT SECTION FADE-IN
-       ================================================================ */
-    function setupTextObservers() {
-        var els = [
-            document.getElementById('portfolio-title'),
-            document.getElementById('byline'),
-            document.getElementById('portfolio-desc')
-        ];
-        els.forEach(function (el) {
-            var obs = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        el.classList.add('visible');
-                        obs.unobserve(el);
-                    }
-                });
-            }, { threshold: 0.1 });
-            obs.observe(el);
-        });
-    }
-
-    /* ================================================================
-       PAGE NAVIGATION
-       ================================================================ */
-    function showAbout() {
-        currentView = 'about';
+    function showAbout(e) {
+        if (e) e.preventDefault();
+        navLinks.classList.remove('open');
         homeView.style.display = 'none';
         aboutView.style.display = 'block';
-        hintEl.style.display = 'none';
         window.scrollTo(0, 0);
-        if (isMobile) {
-            aboutArtboard.style.transform = 'none';
-            aboutArtboard.style.width = '100%';
-            aboutArtboard.style.height = 'auto';
-            aboutFrameEl.style.height = 'auto';
+        layoutAbout();
+    }
+    window.addEventListener('resize', layoutAbout);
+    // case study pages link here as index.html#about
+    if (location.hash === '#about') showAbout();
+    document.querySelectorAll('a[href="#about"]').forEach(function (a) { a.addEventListener('click', showAbout); });
+    document.getElementById('nav-hamburger').addEventListener('click', function () { navLinks.classList.toggle('open'); });
+    navLinks.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { navLinks.classList.remove('open'); }); });
+
+    window.addEventListener('DOMContentLoaded', function () {
+        Her.mount(document.getElementById('her'));
+        // scrolling through the zone brings the projects out, one after another
+        var zone = document.getElementById('zone'), hint = document.getElementById('hint');
+        var things = ['tube', 'rollon', 'basketball', 'todo'].map(function (id) { return document.getElementById(id); });
+        function bringOut() {
+            var travel = zone.offsetHeight - window.innerHeight;
+            var t = travel > 40 ? Math.min(1, Math.max(0, window.scrollY / (travel * .88))) : 1;
+            things.forEach(function (el, i) {
+                var k = Math.min(1, Math.max(0, (t - i * .16) / .5));
+                k = 1 - Math.pow(1 - k, 3);
+                el.style.setProperty('--p', k.toFixed(4));
+                el.classList.toggle('out', k > .85);
+            });
+            hint.classList.toggle('gone', t > .05);
         }
-        updateLayout();
-    }
-
-    function showHome() {
-        currentView = 'home';
-        aboutView.style.display = 'none';
-        homeView.style.display = 'block';
-        hintEl.style.display = '';
-        updateLayout();
-    }
-
-    /* ================================================================
-       CLICK HANDLERS
-       ================================================================ */
-    // Desktop object clicks
-    objectEls['phone-case'].addEventListener('click', function () {
-        if (objectsClickable) showAbout();
-    });
-    objectEls.tube.addEventListener('click', function () {
-        if (objectsClickable) window.location.href = 'inde-wild-case-study/index.html';
-    });
-    objectEls.receipt.addEventListener('click', function () {
-        if (objectsClickable) window.location.href = 'coffeechain/index.html';
-    });
-    objectEls.todo.addEventListener('click', function () {
-        if (objectsClickable) window.location.href = 'kaisey-case-study/index.html';
-    });
-    objectEls.rollon.addEventListener('click', function () {
-        if (objectsClickable) window.location.href = 'whifff-case-study/index.html';
-    });
-    objectEls.basketball.addEventListener('click', function () {
-        if (objectsClickable) window.location.href = 'nba-league-pass/index.html';
+        // tabbing to a project that is still tucked away brings it out
+        things.forEach(function (el) { el.addEventListener('focus', function () {
+            if (!el.classList.contains('out')) window.scrollTo(0, zone.offsetHeight - window.innerHeight);
+        }); });
+        window.addEventListener('scroll', bringOut, { passive: true });
+        window.addEventListener('resize', bringOut);
+        bringOut();
     });
 
-    // Mobile grid clicks
-    document.getElementById('mg-tube').addEventListener('click', function () {
-        window.location.href = 'inde-wild-case-study/index.html';
-    });
-    document.getElementById('mg-receipt').addEventListener('click', function () {
-        window.location.href = 'coffeechain/index.html';
-    });
-    document.getElementById('mg-todo').addEventListener('click', function () {
-        window.location.href = 'kaisey-case-study/index.html';
-    });
-    document.getElementById('mg-rollon').addEventListener('click', function () {
-        window.location.href = 'whifff-case-study/index.html';
-    });
-    document.getElementById('mg-phone-case').addEventListener('click', function () {
-        showAbout();
-    });
-
-    /* ================================================================
-       BOOT
-       ================================================================ */
-    /* ================================================================
-       STICKY NAV
-       ================================================================ */
-    var hamburger = document.getElementById('nav-hamburger');
-    var navLinks  = document.getElementById('nav-links');
-    hamburger.addEventListener('click', function () {
-        navLinks.classList.toggle('open');
-    });
-    // Close mobile menu on any link click
-    var allNavLinks = navLinks.querySelectorAll('a');
-    for (var nl = 0; nl < allNavLinks.length; nl++) {
-        allNavLinks[nl].addEventListener('click', function () {
-            navLinks.classList.remove('open');
-        });
-    }
-    var navAbout = document.getElementById('nav-about-link');
-    navAbout.addEventListener('click', function (e) {
-        e.preventDefault();
-        navLinks.classList.remove('open');
-        showAbout();
-    });
-
-    isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
-    initPlacement();
-    updateLayout();
-    setupHoverLabels();
-    setupTextObservers();
-    window.addEventListener('resize', function () {
-        var wasMobile = isMobile;
-        updateLayout();
-        if (wasMobile !== isMobile) {
-            initPlacement();
-        }
-    });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionHeroText);
-    requestAnimationFrame(animate);
-    startBalloonAnimation();
-    // Show scroll hint immediately on mobile (no balloons to wait for)
-    if (isMobile) {
-        hintEl.classList.add('visible');
-    }
-
-    /* ================================================================
-       VOICEOVER
-       ================================================================ */
     var voAudio = document.getElementById('voiceover-audio');
     var voBtn   = document.getElementById('voiceover-btn');
     var voPlay  = document.getElementById('vo-icon-play');
@@ -1642,6 +645,5 @@
 
 })();
 </script>
-
 </body>
 </html>

@@ -7,6 +7,7 @@ Remote: `anishasubs/portfolio`, branch: `master`.
 ## Structure
 - `index.html` — Homepage (single-file HTML/CSS/JS). Figma: `iV0QYcCHRSLhCYJD841pol`.
 - `assets/` — Homepage images (webp/svg). Keep transparency when converting images.
+- `assets/her/` — The clay Anisha on the homepage. `her.js` draws her (WebGL, blends nine head poses so she looks at the cursor); `her-data.js` is generated (poses, blink and motion between them); `her.webp` is the still fallback.
 - `kaisey-src/` — Kaisey app source (React + Vite + Tailwind + shadcn). Edit here.
 - `kaisey/` — Kaisey built output (Vite `outDir: '../kaisey'`). Do not edit directly.
 - `kaisey-proxy/` — OpenAI proxy for Kaisey (Vercel serverless function). Deployed separately.
