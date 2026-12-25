@@ -197,7 +197,7 @@
         .byline { font-family: 'Parisienne', cursive; line-height: 1.2; }
         .intro { font-family: 'Raleway', sans-serif; font-weight: 500; line-height: 1.6; color: #3d6088; text-wrap: pretty; }
         /* on phones the voice button stays, without the bubble over the page */
-        @media (max-width: 768px) { .voiceover-bubble { display: none; } }
+        @media (max-width: 768px) { .voiceover-bubble { display: none; } .voiceover-btn { top: 5px; bottom: auto; left: auto; right: 62px; width: 42px; height: 42px; box-shadow: none; background: transparent; border-color: transparent; z-index: 1001; } }
         #home-view a:focus-visible { outline: 3px solid #cc99ff; outline-offset: 6px; border-radius: 6px; }
 
         /* ── Homepage: Anisha center stage ───────────────────────
@@ -256,7 +256,6 @@
         .hint span { display: inline-block; font: 700 18px/1 system-ui, sans-serif; vertical-align: -1px; margin-left: 4px; animation: bob 1.6s ease-in-out infinite; }
         .hint.gone { opacity: 0; }
         @keyframes bob { 50% { transform: translateY(4px); } }
-        .project-list { display: none; list-style: none; }
         .voiceover-bubble { bottom: 28px; }
         .voiceover-bubble::before { bottom: 14px; left: -8px; transform: rotate(135deg); }
         @media (max-width: 1100px) { .voiceover-bubble { display: none; } }
@@ -270,23 +269,39 @@
 
         @media (max-width: 768px) {
             .zone { height: 165svh; }
-            .stage { justify-content: center; }
-            .scene { flex: none; aspect-ratio: 760 / 620; height: auto; width: min(100% - 48px, 56svh); }
-            .scene .her { --w: 79cqw; }
-            .object .label { display: none; }
-            #tube { --x: 13; --y: 8; --h: 38; }
-            #rollon { --x: 87; --y: 10; --h: 31; }
-            #basketball { --x: 12; --y: 66; --h: 20; }
-            #todo { --x: 87; --y: 58; --h: 28; }
-            .words .title { font-size: 8.1vw; }
-            .words .intro { max-width: 340px; font-size: 16px; }
-            .project-list { display: block; max-width: 460px; margin: 8px auto 110px; padding: 0 20px; }
-            .project-list a {
-                display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; min-height: 48px;
-                border-bottom: 1px solid rgba(28, 78, 137, .2); color: #1c4e89; text-decoration: none; font: 500 15px/1.4 'Raleway', sans-serif;
+            /* words sit at the foot of the screen, she fills the space above them */
+            .stage { padding: 58px 0 max(24px, env(safe-area-inset-bottom)); }
+            /* she fills the height; --spare is whatever is still left above the crown */
+            .scene .her, .object { --w: min(118cqw, 82cqh); --spare: max(0px, 100cqh - var(--w) * 1.2); }
+            /* one size the whole way through the scroll */
+            .scene .her { --w: min(102cqw, 82cqh); transform: scale(1.03); transform-origin: 50% 94%; }
+            /* just above her head, until the crown needs the place */
+            .hint { bottom: calc(92.6% + 7px); }
+            /* no hover on phones, so each name sits under its object */
+            .object .label { display: block; top: calc(100% + 5px); max-width: none; font-size: 0; transition-delay: .1s; }
+            .object .label strong { font-size: 13.5px; line-height: 1.2; white-space: nowrap; }
+            .object.out .label { opacity: 1; transform: translate(-50%, 0); }
+            /* the objects form a crown over her head: --y is how high the top sits, in % of her size */
+            .object {
+                top: max(var(--w) * -.018, 100cqh - var(--w) * var(--y) / 100 - var(--spare) * var(--lift));
+                transform: translate(-50%, 0) translate(calc((50 - var(--x)) * (1 - var(--p)) * 1cqw), calc(var(--w) * (var(--y) - 55) / 100 * (1 - var(--p)))) scale(calc(.4 + .6 * var(--p)));
             }
-            .project-list strong { font-weight: 700; font-size: 17px; }
-            .project-list span { text-align: right; color: #3d6088; }
+            .object img { height: calc(var(--w) * var(--h) / 100); }
+            #tube, #todo { --lift: .4; } #basketball { --lift: .3; } #rollon { --lift: .8; }
+            #tube { --x: 10.5; --y: 95; --h: 32; } #basketball { --x: 36; --y: 118; --h: 21; }
+            #rollon { --x: 71; --y: 126; --h: 25.5; } #todo { --x: 87; --y: 102; --h: 24.5; }
+            /* taller phones have air above her head, so the perfume slides in towards the center */
+            #rollon, #todo { --in: clamp(0cqw, (100cqh - 126cqw) * .6, 6cqw); }
+            #rollon { left: calc(var(--x) * 1cqw - var(--in)); } #todo { left: calc(var(--x) * 1cqw - var(--in) * .2); }
+            #rollon .label { top: calc(100% - 5px); }
+            .words { padding: 6px 4.6vw 0; }
+            .words .title { font-size: 8.15vw; }
+            .words .intro br { display: none; }
+            .words .intro { max-width: none; font-size: clamp(12.5px, 3.35vw, 17px); line-height: 1.4; margin-top: 7px; text-wrap: wrap; }
+        }
+        @media (max-width: 374px) {
+            .scene .her { --w: min(102cqw, 78.6cqh); }
+            .object .label strong { font-size: 12px; }
         }
         @media (prefers-reduced-motion: reduce) {
             .zone { height: auto; }
@@ -301,7 +316,7 @@
         /* She holds a laptop. Scrolling dives into its screen until the story on
            it fills the page, then lights the story up word by word. */
         .story { height: 440svh; }
-        .opening { --f: min(93svh, 100svh - 70px, 150vw); position: sticky; top: 0; height: 100svh; overflow: hidden; }
+        .opening { --f: min(93svh, 100svh - 70px, 150vw); position: sticky; top: 0; height: 100lvh; overflow: hidden; }
         .holder { position: absolute; left: 50%; bottom: 0; width: var(--f); height: var(--f); margin-left: calc(var(--f) / -2); transform-origin: 50.00% 69.92%; will-change: transform; }
         .holder > img { position: absolute; inset: 0; width: 100%; height: 100%; }
         .head { position: absolute; left: 18.96%; top: 2.61%; width: 62.19%; height: 62.19%; -webkit-mask: linear-gradient(#000 80%, transparent 87%); mask: linear-gradient(#000 80%, transparent 87%); }
@@ -421,8 +436,7 @@
             .ch { display: block; min-height: 0; padding: 12svh 24px; }
             .ch:not(.in) .say > * { translate: 40px 0; }
             .see { min-height: 0; margin-top: 34px; align-items: center; }
-            .on-about .voiceover-btn { left: auto; right: 20px; bottom: 20px; }
-            .page p { font-size: min(5.5vw, 2.6svh); line-height: 1.45; } .rider { --h: 160px; }
+            .page p { font-size: min(5.5vw, 2.88svh); line-height: 1.44; } .rider { --h: 160px; }
             .ch-kid, .ch-parsons, .ch-ergo, .ch-deloitte, .ch-columbia, .place { display: flex; gap: 22px; } .ch-kid .see, .ch-parsons .see, .ch-ergo .see, .ch-deloitte .see, .ch-columbia .see, .place .see { margin-top: 0; }
             .place { padding-block: 18px; gap: 8px; } .place h2 { font-size: 40px; } .place .when { font-size: 23px; } .place .clay { --s: 40px; } .clay { --s: 54px; }
             .jobs { gap: 6px; } .jobs i { height: 50px; } .jobs strong { font-size: 16px; margin: 10px 0 8px; } .jobs .stat b { font-size: 27px; } .jobs .stat span { font-size: 12px; }
@@ -478,16 +492,10 @@
                 </div>
                 <div class="words">
                     <h1 class="title">A Designer <span class="kern-w">W</span>ho Builds</h1>
-                    <p class="intro">I&rsquo;m a creative at heart. I design brands and build the products behind them.<br>My Parsons BFA taught me to design things people love. My Columbia MBA taught me to bring them to market.</p>
+                    <p class="intro">I&rsquo;m a creative at heart. I design brands and build the products behind them. <br>My Parsons BFA taught me to design things people love. My Columbia MBA taught me to bring them to market.</p>
                 </div>
             </div>
         </div>
-        <ul class="project-list">
-            <li><a href="nba-league-pass/index.html"><strong>NBA League Pass</strong><span>Retention redesign</span></a></li>
-            <li><a href="inde-wild-case-study/index.html"><strong>Indē Wild</strong><span>Campaign identity</span></a></li>
-            <li><a href="kaisey-case-study/index.html"><strong>Kaisey</strong><span>Brand + AI calendar</span></a></li>
-            <li><a href="whifff-case-study/index.html"><strong>Whifff</strong><span>Brand + AI fragrance recommender</span></a></li>
-        </ul>
     </main>
 </div>
 
@@ -572,7 +580,7 @@
         var f = holder.offsetWidth, st = getComputedStyle(holder).transformOrigin.split(' ');
         lap = { w: f * 0.3547, h: f * 0.2219, x: holder.offsetLeft + parseFloat(st[0]), y: holder.offsetTop + parseFloat(st[1]) };
         // where the page is taller than the laptop screen (phones), show its top there
-        lap.up = Math.max(0, vh / 2 - card.offsetTop - lap.h / 2 * w / lap.w + 22);
+        lap.up = Math.max(0, screenTall() / 2 - card.offsetTop - lap.h / 2 * w / lap.w + 22);
         dive = -1;
     }
     function mix(a, b, k) {
@@ -644,6 +652,7 @@
         [].forEach.call(story.querySelectorAll('.hint'), function (el, i) { el.style.opacity = 1 - away; el.style.transform = 'translateY(' + -away * 60 + 'px)'; });
         if (q > .02 && q < .6) Her.glance(0, .75, 250);   // she looks down at the screen as it opens
     }
+    function screenTall() { return story.firstElementChild.offsetHeight; }   // stays the same while a phone's address bar slides away
     function ride() {
         if (!shown || !marks.length) return;
         var vh = window.innerHeight;
@@ -652,7 +661,7 @@
         var a = marks[i], b = marks[i + 1], t = Math.min(1, Math.max(0, (y - a[0]) / (b[0] - a[0]))), k;
         // light the story: a soft edge about six words wide moves through it
         var room = story.offsetHeight - vh, q = calm ? 1 : Math.min(1, Math.max(0, window.scrollY / (vh * 1.15)));
-        if (!calm) zoom(q, aboutView.clientWidth, vh);
+        if (!calm) zoom(q, aboutView.clientWidth, screenTall());
         var read = Math.min(1, Math.max(0, (window.scrollY - vh) / (room - vh) * 1.12)) * (words.length + 6);
         if (!calm) words.forEach(function (el, n) {
             var o = Math.min(1, Math.max(.2, (read + 3 - n) / 6)).toFixed(2);
@@ -692,12 +701,13 @@
             var travel = zone.offsetHeight - window.innerHeight;
             var t = travel > 40 ? Math.min(1, Math.max(0, window.scrollY / (travel * .88))) : 1;
             things.forEach(function (el, i) {
-                var k = Math.min(1, Math.max(0, (t - i * .16) / .5));
+                // on phones the two beside her come out first, then the two above
+                var k = Math.min(1, Math.max(0, (t - (window.innerWidth <= 768 ? [0, 2.4, 3.2, .8][i] : i) * .16) / .5));
                 k = 1 - Math.pow(1 - k, 3);
                 el.style.setProperty('--p', k.toFixed(4));
                 el.classList.toggle('out', k > .85);
             });
-            hint.classList.toggle('gone', t > .05);
+            hint.classList.toggle('gone', t > (window.innerWidth <= 768 ? .34 : .05));   // phones keep the note until the crown needs its place
         }
         // tabbing to a project that is still tucked away brings it out
         things.forEach(function (el) { el.addEventListener('focus', function () {

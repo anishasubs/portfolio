@@ -104,8 +104,26 @@
         ty = Math.max(-1.1, Math.min(1.1, dy / (r.height * .55)));
         last = performance.now();
       }
-      window.addEventListener('pointermove', aim, { passive: true });
-      window.addEventListener('pointerdown', aim, { passive: true });
+      // Phones: follow the finger itself, because pointer events stop as soon as the page scrolls.
+      // The whole screen maps to her full range, so the edges are as far as she turns.
+      function follow(e) {
+        var f = e.touches[0]; if (!f) return;
+        var r = canvas.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
+        var ex = r.left + r.width * .5, ey = Math.max(H * .2, Math.min(H * .8, r.top + r.height * .385));
+        tx = Math.max(-WIDE, Math.min(WIDE, (f.clientX - ex) / (W * .4)));
+        var dy = f.clientY - ey;
+        ty = Math.max(-1.1, Math.min(1.1, dy / ((dy < 0 ? ey : H - ey) * .85)));
+        last = performance.now();
+      }
+      // finger lifted: hold the look a moment, then go back to glancing around
+      function lift(e) { if (!e.touches.length) last = performance.now() - 4500; }
+      function mouse(e) { if (e.pointerType !== 'touch') aim(e); }
+      window.addEventListener('pointermove', mouse, { passive: true });
+      window.addEventListener('pointerdown', mouse, { passive: true });
+      window.addEventListener('touchstart', follow, { passive: true });
+      window.addEventListener('touchmove', follow, { passive: true });
+      window.addEventListener('touchend', lift, { passive: true });
+      window.addEventListener('touchcancel', lift, { passive: true });
       document.documentElement.addEventListener('mouseleave', function () { tx = ty = 0; });
 
       function tick(now) {
