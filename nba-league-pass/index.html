@@ -619,6 +619,45 @@
         @media (max-width: 980px) { .tvs { grid-template-columns: minmax(0,1fr); gap: 40px; } .tvs > li { max-width: 440px; } .tv-d { justify-content: flex-start; } .tv-s { max-height: none; } .tv-d:has(.tv-s) { height: auto; } .tv-d:has(.tv-m) { padding-bottom: 30px; } }
         @media (max-width: 680px) { .tv-c { padding: 22px 20px; gap: 16px; } .tv-c b { font-size: 32px; } }
         .tv-m { width: 124px; }
+        .cp h3 span { margin-right: 14px; color: var(--red); } .cps .cp:first-child { margin-top: 48px; } .cp + .cp { padding-top: 48px; border-top: 1px solid var(--line); margin-top: 48px; }
+        .cp-a { display: inline-block; margin-top: 20px; padding: 6px 0; font-size: 16px; font-weight: 600; color: #5B9BFF; text-decoration: none; } .cp-a:hover { text-decoration: underline; }
+        .cp-x { aspect-ratio: 8/5; padding: 24px; display: flex; flex-direction: column; justify-content: center; border: 2px solid #3A4568; border-radius: 10px; background: var(--panel); } .cp-x b { font: 400 84px/1 'Bebas Neue', sans-serif; } .cp-x span { margin-top: 8px; max-width: 260px; font-size: 18px; line-height: 1.4; color: #C3CCE4; }
+        @media (max-width: 680px) { .cp-x { aspect-ratio: auto; padding: 22px 20px; } .cp-x b { font-size: 64px; } }
+        .trade > div > p + p { margin-top: 14px; } .trade .tr-k { padding-top: 14px; border-top: 1px solid var(--line); } .trade .tr-k b { color: var(--gold); }
+        .tr-c.is-3 > div { grid-template-columns: repeat(3, minmax(0,1fr)); } .tr-c.is-3 i { flex-direction: column; align-items: flex-start; gap: 2px; } .trade p b { display: block; } .trade .tr-k b { font-size: 18px; margin-bottom: 2px; }
+        /* ── Story: summary, chapters, go deeper ───────────── */
+        html { scroll-behavior: smooth; }
+        .short { padding: 72px 0 80px; }
+        .sv { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 0; padding: 0; }
+        .sv a { display: block; height: 100%; padding: 24px 22px 26px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); color: var(--text); text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+        .sv a:hover, .sv a:focus-visible { border-color: var(--red-br); transform: translateY(-2px); }
+        .sv span { display: block; font-size: 14px; font-weight: 700; color: var(--muted); }
+        .sv b { display: block; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 42px; line-height: 1; letter-spacing: .5px; margin: 12px 0 10px; white-space: nowrap; }
+        .sv p { font-size: 16px; line-height: 1.5; color: #C3CCE2; margin: 0; }
+        .sv .is-sum a { background: var(--gold); border-color: var(--gold); }
+        .sv .is-sum a, .sv .is-sum span, .sv .is-sum p { color: #1A1204; }
+        .chap { background: linear-gradient(90deg, #A50D26, #1D428A); scroll-margin-top: 52px; }
+        .chap .container { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 28px; align-items: center; padding-top: 34px; padding-bottom: 34px; }
+        .chap-n { grid-row: 1 / 3; font-family: 'Bebas Neue', sans-serif; font-size: 112px; line-height: .8; color: #fff; padding-top: 10px; }
+        .chap-t { font-size: 17px; font-weight: 700; color: #fff; margin: 0; align-self: end; }
+        .chap-q { font-family: 'Bebas Neue', sans-serif; font-size: clamp(30px, 4.4vw, 50px); line-height: 1; letter-spacing: .5px; color: #fff; margin: 0; align-self: start; }
+        .deep { border-top: 1px solid var(--line); background: var(--bg); }
+        .deep > summary { list-style: none; cursor: pointer; background: var(--panel); transition: background .2s ease; }
+        .deep > summary::-webkit-details-marker { display: none; }
+        .deep > summary:hover { background: var(--panel-2); }
+        .deep > summary .container { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 24px; align-items: center; padding-top: 26px; padding-bottom: 26px; }
+        .deep > summary b { color: var(--gold); font-size: 17px; white-space: nowrap; }
+        .deep > summary .container > span { font-size: 17px; color: var(--text); }
+        .deep > summary .container::after { content: "+"; font-size: 32px; line-height: 1; color: var(--gold); font-weight: 400; }
+        .deep[open] > summary .container::after { content: "\2212"; }
+        .deep > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+        @media (max-width: 980px) { .sv { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (max-width: 680px) {
+            .sv { grid-template-columns: minmax(0,1fr); }
+            .chap .container { column-gap: 18px; padding-top: 24px; padding-bottom: 24px; } .chap-n { font-size: 80px; }
+            .deep > summary .container { grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px; } .deep > summary .container > span { grid-row: 2; font-size: 16px; } .deep > summary .container::after { grid-row: 1 / 3; grid-column: 2; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
 </head>
 <body>
@@ -653,7 +692,7 @@
             <div class="hero-badge"><span class="live-dot"></span>Columbia PM Lab · In partnership with the NBA</div>
             <h1 class="hero-title">NBA LEAGUE PASS</h1>
             <div class="hero-sub">From game-night utility to daily habit</div>
-            <p class="hero-desc">Most subscribers only open League Pass when their team is live. We redesigned it to give them a reason to come back every day.</p>
+            <p class="hero-desc">The NBA wanted to keep more League Pass subscribers. The fans who plan to stay are the ones who open it often, so we designed for the days between games.</p>
             <div class="hero-ctas">
                 <a href="#trailer" class="btn btn-primary">Watch the trailer</a>
                 <a href="https://nba-league-pass.vercel.app/prototype-desktop-live.html" target="_blank" rel="noopener" class="btn btn-ghost">Open the prototype</a>
@@ -662,23 +701,45 @@
         <div class="hero-credit">Columbia PM Lab team of four · Anisha Subberwal, Chris Ebhogiaye, Mary Zeng, Ndeye Diarra · 2026</div>
     </header>
 
-    <!-- Offer -->
+    <!-- The short version -->
+    <section class="short bg-hair">
+        <div class="container">
+            <span class="section-tag">The Short Version</span>
+            <ol class="sv">
+                <li><a href="#context"><span>1. Context</span><b>42%</b><p>of Standard subscribers hadn&rsquo;t decided whether to come back. About $95M a season rides on them.</p></a></li>
+                <li><a href="#insight"><span>2. Insight</span><b>Frequency</b><p>The fans who plan to stay are the ones who open it often. It&rsquo;s a habit problem before it&rsquo;s a churn problem.</p></a></li>
+                <li><a href="#recommendation"><span>3. Recommendation</span><b>4 features</b><p>for the days between games, and one clear job for each plan: free, Standard and Premium.</p></a></li>
+                <li class="is-sum"><a href="#impact"><span>4. Impact</span><b>$9.5M&ndash;$19M</b><p>a season, by our estimate, if 10&ndash;20% of those fans stay. A beta comes first.</p></a></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 1. Context -->
+    <div class="chap" id="context"><div class="container"><span class="chap-n">1</span><p class="chap-t">Context</p><p class="chap-q">What was at stake?</p></div></div>
+
+    <!-- Stakes -->
     <section class="fade-in">
+        <div class="container">
+            <span class="section-tag">The Stakes</span>
+            <h2>Four in ten<br><span class="accent">hadn&rsquo;t decided.</span></h2>
+            <p class="section-desc">Will you come back next season? On the Standard plan, the biggest group didn&rsquo;t say yes or no. They said &ldquo;still thinking.&rdquo; Those are the fans a better product can still win.</p>
+            <div class="sg-key"><span><i class="sy"></i>Yes</span><span><i class="su"></i>Still thinking</span><span><i class="sn"></i>No, or changing plan</span></div>
+            <div class="sgs" role="img" aria-label="Standard: 32 percent yes, 42 percent still thinking, 26 percent no or changing plan. Premium: 62 percent yes, 21 percent still thinking, 17 percent no or changing plan.">
+                <div class="sg"><span class="sg-l">Standard</span><div class="sg-b"><i class="sy" style="flex:32">32%</i><i class="su" style="flex:42">42%</i><i class="sn" style="flex:26">26%</i></div></div>
+                <div class="sg"><span class="sg-l">Premium</span><div class="sg-b"><i class="sy" style="flex:62">62%</i><i class="su" style="flex:21">21%</i><i class="sn" style="flex:17">17%</i></div></div>
+            </div>
+            <p class="punch"><b>~$95M</b> a season rides on that undecided group, by our estimate.</p>
+            <p class="src-note">Our survey, Feb 2026. Standard: 93 subscribers. Premium: 24.</p>
+        </div>
+    </section>
+
+    <!-- Offer -->
+    <section class="bg-2 bg-hair fade-in">
         <div class="container">
             <span class="section-tag">The Offer</span>
             <h2>You pay for the games.<br><span class="accent">The daily fix is free.</span></h2>
             <p class="section-desc">Fans have three main choices: the free NBA App, League Pass Standard or League Pass Premium. Side by side, they show the problem: scores, news and highlights, the things fans check every day, cost nothing.</p>
             <div class="pl" role="table" aria-label="What the free NBA App, League Pass Standard and League Pass Premium include"><div class="pl-r pl-h" role="row"><span role="columnheader" class="sr">Feature</span><span role="columnheader" class=""><strong>NBA App</strong><b>Free</b><small>no subscription</small></span><span role="columnheader" class="is-f"><strong>Standard</strong><b>$109.99</b><small>a season, or $16.99 a month</small></span><span role="columnheader" class=""><strong>Premium</strong><b>$159.99</b><small>a season, or $24.99 a month</small></span></div><div class="pl-g" role="row"><span role="cell">Any day</span></div><div class="pl-r" role="row"><span role="rowheader">Scores, stats and news</span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-r" role="row"><span role="rowheader">Highlights</span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-r" role="row"><span role="rowheader">Full replays</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-r" role="row"><span role="rowheader">NBA TV channel</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-g" role="row"><span role="cell">Game night</span></div><div class="pl-r" role="row"><span role="rowheader">Live out-of-market games</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-r" role="row"><span role="rowheader">Four games on one screen</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f><i class="y" aria-label="Yes">&#10003;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div><div class="pl-r" role="row"><span role="rowheader">Blackouts</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f>Apply</span><span role="cell">Apply</span></div><div class="pl-g" role="row"><span role="cell">Comfort</span></div><div class="pl-r" role="row"><span role="rowheader">Devices at once</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f>1</span><span role="cell">3</span></div><div class="pl-r" role="row"><span role="rowheader">During breaks</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f>Commercials</span><span role="cell">Arena feed</span></div><div class="pl-r" role="row"><span role="rowheader">Downloads</span><span role="cell"><i class="n" aria-label="No">&ndash;</i></span><span role="cell" class=is-f><i class="n" aria-label="No">&ndash;</i></span><span role="cell"><i class="y" aria-label="Yes">&#10003;</i></span></div></div>
-            <div class="yr"><h3>What &ldquo;a season&rdquo; means</h3>
-                <p>You pay once for about a year of access, but live games only run for about six months.</p>
-                <div class="yr-b"><div class="is-l"><b>Live games</b><span>Oct 20 to Apr 11, the regular season</span></div><div><b>Playoffs</b><span>Mid-April to June. Replays only, not live</span></div><div><b>Off-season</b><span>To September. Replays, plus some Summer League games</span></div></div>
-                <ul><li><b>It renews by itself</b> before the next season, with an email 30 days ahead.</li><li><b>Prepaying isn&rsquo;t cheaper for live games.</b> Six monthly payments for Standard come to $101.94, less than the $109.99 season price.</li></ul>
-                <p class="yr-s">So for about half the year, there are almost no live games to open the app for. Then it&rsquo;s time to renew.</p></div>
-            <div class="yr amz"><h3>You can also buy it through Amazon</h3>
-                <p>League Pass is sold as an add-on inside Prime Video, at the same prices. Amazon handles the billing, and fans can watch without opening the NBA app.</p>
-                <div class="amz-b"><div><b>12 of 134</b><span>fans we surveyed watch through Amazon</span></div><div><b>9 of 12</b><span>of them use it only for live games</span></div></div>
-                <p>One Premium fan we interviewed watches four or five games a week this way. It was easy to set up, but he finds it hard to skip ahead or jump to live.</p>
-                <p class="yr-s">This is a limit on our idea. A daily habit in the NBA app may never reach a fan who only watches in Prime Video.</p></div>
             <div class="steps3">
                 <div><span>Free to Standard</span><b>+$110</b><p>a season buys the games.</p></div>
                 <div><span>Standard to Premium</span><b>+$50</b><p>a season buys comfort. Same games, same blackouts.</p></div>
@@ -689,7 +750,7 @@
     </section>
 
     <!-- Research -->
-    <section class="bg-2 bg-hair fade-in">
+    <section class="fade-in">
         <div class="container">
             <span class="section-tag">The Research</span>
             <h2>We asked 134 fans<br><span class="accent">what keeps them.</span></h2>
@@ -719,23 +780,31 @@
         </div>
     </section>
 
-    <!-- Stakes -->
+    <details class="deep"><summary><span class="container"><b>Go deeper</b><span>What a season really buys, and buying through Amazon</span></span></summary>
+    <!-- Season -->
     <section class="fade-in">
         <div class="container">
-            <span class="section-tag">The Stakes</span>
-            <h2>Four in ten<br><span class="accent">hadn&rsquo;t decided.</span></h2>
-            <p class="section-desc">Will you come back next season? On the Standard plan, the biggest group didn&rsquo;t say yes or no. They said &ldquo;still thinking.&rdquo; Those are the fans a better product can still win.</p>
-            <div class="sg-key"><span><i class="sy"></i>Yes</span><span><i class="su"></i>Still thinking</span><span><i class="sn"></i>No, or changing plan</span></div>
-            <div class="sgs" role="img" aria-label="Standard: 32 percent yes, 42 percent still thinking, 26 percent no or changing plan. Premium: 62 percent yes, 21 percent still thinking, 17 percent no or changing plan.">
-                <div class="sg"><span class="sg-l">Standard</span><div class="sg-b"><i class="sy" style="flex:32">32%</i><i class="su" style="flex:42">42%</i><i class="sn" style="flex:26">26%</i></div></div>
-                <div class="sg"><span class="sg-l">Premium</span><div class="sg-b"><i class="sy" style="flex:62">62%</i><i class="su" style="flex:21">21%</i><i class="sn" style="flex:17">17%</i></div></div>
-            </div>
-            <p class="src-note">Our survey, Feb 2026. Standard: 93 subscribers. Premium: 24.</p>
+            <span class="section-tag">How It&rsquo;s Sold</span>
+            <h2>What a season<br><span class="accent">really buys.</span></h2>
+            <div class="yr"><h3>What &ldquo;a season&rdquo; means</h3>
+                <p>You pay once for about a year of access, but live games only run for about six months.</p>
+                <div class="yr-b"><div class="is-l"><b>Live games</b><span>Oct 20 to Apr 11, the regular season</span></div><div><b>Playoffs</b><span>Mid-April to June. Replays only, not live</span></div><div><b>Off-season</b><span>To September. Replays, plus some Summer League games</span></div></div>
+                <ul><li><b>It renews by itself</b> before the next season, with an email 30 days ahead.</li><li><b>Prepaying isn&rsquo;t cheaper for live games.</b> Six monthly payments for Standard come to $101.94, less than the $109.99 season price.</li></ul>
+                <p class="yr-s">So for about half the year, there are almost no live games to open the app for. Then it&rsquo;s time to renew.</p></div>
+            <div class="yr amz"><h3>You can also buy it through Amazon</h3>
+                <p>League Pass is sold as an add-on inside Prime Video, at the same prices. Amazon handles the billing, and fans can watch without opening the NBA app.</p>
+                <div class="amz-b"><div><b>12 of 134</b><span>fans we surveyed watch through Amazon</span></div><div><b>9 of 12</b><span>of them use it only for live games</span></div></div>
+                <p>One Premium fan we interviewed watches four or five games a week this way. It was easy to set up, but he finds it hard to skip ahead or jump to live.</p>
+                <p class="yr-s">This is a limit on our idea. A daily habit in the NBA app may never reach a fan who only watches in Prime Video.</p></div>
         </div>
     </section>
+    </details>
+
+    <!-- 2. Insight -->
+    <div class="chap" id="insight"><div class="container"><span class="chap-n">2</span><p class="chap-t">Insight</p><p class="chap-q">Why weren&rsquo;t they sure?</p></div></div>
 
     <!-- Insight -->
-    <section class="bg-2 bg-hair fade-in">
+    <section class="fade-in">
         <div class="container">
             <span class="section-tag">The Insight</span>
             <h2>It looks like churn.<br>It's a <span class="accent">frequency</span> problem.</h2>
@@ -750,31 +819,25 @@
         </div>
     </section>
 
-    <!-- First year -->
-    <section class="fade-in">
-        <div class="container">
-            <span class="section-tag">The First Year</span>
-            <h2>The habit is won<br><span class="accent">or lost early.</span></h2>
-            <p class="section-desc">New subscribers are the least likely to plan on coming back, and the least likely to open the app. So we designed for the first two weeks, not the fourth season.</p>
-            <div class="yrs">
-                <div class="yc is-hot"><b>15%</b><span class="yc-t"><i style="height:15%"></i></span><strong>First year</strong><small>57% open it twice a week or less</small></div><div class="yc"><b>30%</b><span class="yc-t"><i style="height:30%"></i></span><strong>Second year</strong><small>32% open it twice a week or less</small></div><div class="yc"><b>44%</b><span class="yc-t"><i style="height:44%"></i></span><strong>Third year</strong><small>36% open it twice a week or less</small></div><div class="yc"><b>77%</b><span class="yc-t"><i style="height:77%"></i></span><strong>Four or more</strong><small>4% open it twice a week or less</small></div>
-            </div>
-            <p class="src-note">Share who plan to re-subscribe, by years subscribed. Groups of 25 to 46 people. Part of the gap is that unhappy fans have already left.</p>
-        </div>
-    </section>
-
-    <!-- Bet -->
+    <!-- Person -->
     <section class="bg-2 bg-hair fade-in">
         <div class="container">
-            <span class="section-tag">The Bet</span>
-            <h2>Three groups to win.<br><span class="accent">We picked the middle.</span></h2>
-            <p class="section-desc">We could bring in free fans, sell more Premium, or keep the Standard fans the NBA already has. We started with keeping them, because the other two depend on it.</p>
-            <div class="bets">
-                <div><span class="bt">Free fans</span><h3>Let them try it</h3><p>Only 15% of first-year subscribers plan to renew. So free fans should build the habit first, and see the bill second.</p><em>The way in</em></div>
-                <div class="is-pick"><span class="bt">Standard</span><h3>Keep them</h3><p>The biggest group in our survey at 69%, and 42% are undecided. The most to lose, and the most still winnable.</p><em>Our focus</em></div>
-                <div><span class="bt">Premium</span><h3>Sell them more</h3><p>62% already plan to renew. And Premium adds comfort, while Standard fans complained about price and blackouts.</p><em>Next step</em></div>
+            <span class="section-tag">Harry&rsquo;s Day</span>
+            <h2>Harry follows the NBA <span class="accent">all day.</span><br>Just not here.</h2>
+            <p class="section-desc">Harry is the fan we designed for first: a Miami Heat superfan living in Houston. On a game day he makes five stops for basketball. League Pass is one of them.</p>
+            <ol class="day">
+                <li><time>7:30 am</time><b>ESPN</b><span>Last night&rsquo;s scores</span></li>
+                <li><time>12:00 pm</time><b>X</b><span>Trade rumors</span></li>
+                <li><time>6:00 pm</time><b>YouTube</b><span>Highlights on the way home</span></li>
+                <li class="is-lp"><time>8:00 pm</time><b>League Pass</b><span>The Heat game</span></li>
+                <li><time>9:45 pm</time><b>Reddit</b><span>Game talk on r/NBA</span></li>
+            </ol>
+            <div class="facts">
+                <div><b>53%</b><span>use League Pass for live games and nothing else</span></div>
+                <div><b>72%</b><span>also follow the NBA on social media</span></div>
+                <div><b>65%</b><span>also use sports news apps like ESPN</span></div>
             </div>
-            <p class="rs-then">A fan who opens League Pass most days has a reason to <b>stay</b> first, and a reason to <b>upgrade</b> second.</p>
+            <p class="src-note">Harry&rsquo;s day is a composite. The percentages are from our survey of 134 subscribers.</p>
         </div>
     </section>
 
@@ -814,8 +877,21 @@
         </div>
     </section>
 
-    <!-- Personas -->
+    <details class="deep"><summary><span class="container"><b>Go deeper</b><span>The first year, and four kinds of fan</span></span></summary>
+    <!-- First year -->
     <section class="fade-in">
+        <div class="container">
+            <span class="section-tag">The First Year</span>
+            <h2>The habit is won<br><span class="accent">or lost early.</span></h2>
+            <p class="section-desc">New subscribers are the least likely to plan on coming back, and the least likely to open the app. So we designed for the first two weeks, not the fourth season.</p>
+            <div class="yrs">
+                <div class="yc is-hot"><b>15%</b><span class="yc-t"><i style="height:15%"></i></span><strong>First year</strong><small>57% open it twice a week or less</small></div><div class="yc"><b>30%</b><span class="yc-t"><i style="height:30%"></i></span><strong>Second year</strong><small>32% open it twice a week or less</small></div><div class="yc"><b>44%</b><span class="yc-t"><i style="height:44%"></i></span><strong>Third year</strong><small>36% open it twice a week or less</small></div><div class="yc"><b>77%</b><span class="yc-t"><i style="height:77%"></i></span><strong>Four or more</strong><small>4% open it twice a week or less</small></div>
+            </div>
+            <p class="src-note">Share who plan to re-subscribe, by years subscribed. Groups of 25 to 46 people. Part of the gap is that unhappy fans have already left.</p>
+        </div>
+    </section>
+    <!-- Personas -->
+    <section class="bg-2 bg-hair fade-in">
         <div class="container">
             <span class="section-tag">The Fans</span>
             <h2>One app.<br><span class="accent">Four kinds of fan.</span></h2>
@@ -828,39 +904,23 @@
             <p class="src-note">Women were 36 of the 134 people surveyed. Names, ages and cities are made up. Michael comes from our interviews. The other three are groups from our survey: 21 first-year and 45 longer-term Standard fans, and 24 Premium fans. Another 27 Standard fans didn&rsquo;t fit these groups. Some groups are small, so read them as patterns, not proof.</p>
         </div>
     </section>
+    </details>
 
-    <!-- Person -->
-    <section class="bg-2 bg-hair fade-in">
-        <div class="container">
-            <span class="section-tag">Harry&rsquo;s Day</span>
-            <h2>Harry follows the NBA <span class="accent">all day.</span><br>Just not here.</h2>
-            <p class="section-desc">Harry is the fan we designed for first: a Miami Heat superfan living in Houston. On a game day he makes five stops for basketball. League Pass is one of them.</p>
-            <ol class="day">
-                <li><time>7:30 am</time><b>ESPN</b><span>Last night&rsquo;s scores</span></li>
-                <li><time>12:00 pm</time><b>X</b><span>Trade rumors</span></li>
-                <li><time>6:00 pm</time><b>YouTube</b><span>Highlights on the way home</span></li>
-                <li class="is-lp"><time>8:00 pm</time><b>League Pass</b><span>The Heat game</span></li>
-                <li><time>9:45 pm</time><b>Reddit</b><span>Game talk on r/NBA</span></li>
-            </ol>
-            <div class="facts">
-                <div><b>53%</b><span>use League Pass for live games and nothing else</span></div>
-                <div><b>72%</b><span>also follow the NBA on social media</span></div>
-                <div><b>65%</b><span>also use sports news apps like ESPN</span></div>
-            </div>
-            <p class="src-note">Harry&rsquo;s day is a composite. The percentages are from our survey of 134 subscribers.</p>
-        </div>
-    </section>
+    <!-- 3. Recommendation -->
+    <div class="chap" id="recommendation"><div class="container"><span class="chap-n">3</span><p class="chap-t">Recommendation</p><p class="chap-q">What should the NBA do?</p></div></div>
 
-    <!-- Constraints -->
+    <!-- Bet -->
     <section class="fade-in">
         <div class="container">
-            <span class="section-tag">The Constraints</span>
-            <h2>What we <span class="accent">couldn't change</span></h2>
-            <div class="heard">
-                <div class="hd hd-c"><p class="hd-who"><b>Blackouts</b></p><p class="hd-say">Broadcast deals decide which games are blocked. Fans told us it was a top frustration, but the product team can&rsquo;t fix it.</p><p class="hd-to"><span>So we focused on</span>Value beyond the live game</p></div>
-                <div class="hd hd-c"><p class="hd-who"><b>The NBA calendar</b></p><p class="hd-say">Interest follows the schedule. Fans drift when their team falls out of contention, and many cancel in the off-season.</p><p class="hd-to"><span>So we planned to</span>Test in Summer League and preseason, launch on opening night</p></div>
-                <div class="hd hd-c"><p class="hd-who"><b>Traffic spikes</b></p><p class="hd-say">Opening night, Christmas Day and the playoffs bring far more viewers at once. That&rsquo;s the worst time for a stream to fail.</p><p class="hd-to"><span>So we planned for</span>Far more streams at once than a normal night</p></div>
+            <span class="section-tag">The Bet</span>
+            <h2>Three groups to win.<br><span class="accent">We picked the middle.</span></h2>
+            <p class="section-desc">We could bring in free fans, sell more Premium, or keep the Standard fans the NBA already has. We started with keeping them, because the other two depend on it.</p>
+            <div class="bets">
+                <div><span class="bt">Free fans</span><h3>Let them try it</h3><p>Only 15% of first-year subscribers plan to renew. So free fans should build the habit first, and see the bill second.</p><em>The way in</em></div>
+                <div class="is-pick"><span class="bt">Standard</span><h3>Keep them</h3><p>The biggest group in our survey at 69%, and 42% are undecided. The most to lose, and the most still winnable.</p><em>Our focus</em></div>
+                <div><span class="bt">Premium</span><h3>Sell them more</h3><p>62% already plan to renew. And Premium adds comfort, while Standard fans complained about price and blackouts.</p><em>Next step</em></div>
             </div>
+            <p class="rs-then">A fan who opens League Pass most days has a reason to <b>stay</b> first, and a reason to <b>upgrade</b> second.</p>
         </div>
     </section>
 
@@ -871,9 +931,12 @@
             <h2>18 ideas in.<br><span class="accent">Four</span> out.</h2>
             <p class="section-desc">We gave every idea a 1 to 5 on five questions. Habit counted the most, because how often people open League Pass was our clearest sign of who plans to stay.</p>
             <ol class="wt"><li style="--w:30"><b>30%</b><strong>Habit</strong><span>Will it bring you back between games?</span></li><li style="--w:25"><b>25%</b><strong>Fan need</strong><span>Does it solve something fans told us?</span></li><li style="--w:20"><b>20%</b><strong>Feasible</strong><span>Can it be built without outside partners?</span></li><li style="--w:15"><b>15%</b><strong>Business</strong><span>Does it help the NBA keep subscribers?</span></li><li style="--w:10"><b>10%</b><strong>Different</strong><span>Is it hard to copy?</span></li></ol>
-            <div class="grid" role="table" aria-label="Scores for seven of the 18 ideas on five criteria, with the weighted total"><div class="gr gr-h" role="row"><span role="columnheader">Idea</span><span role="columnheader">Habit</span><span role="columnheader">Fan need</span><span role="columnheader">Feasible</span><span role="columnheader">Business</span><span role="columnheader">Different</span><span role="columnheader">Score</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Video-first home</b><small>Prototyped</small></span><span class="gc5" role="cell" data-l="Habit">5</span><span class="gc5" role="cell" data-l="Fan need">5</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc5" role="cell" data-l="Business">5</span><span class="gc5" role="cell" data-l="Different">5</span><span class="gr-s" role="cell">4.80</span></div><div class="gr is-fold" role="row"><span class="gr-n" role="rowheader"><b>Team-first content</b><small>Built into all four</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc5" role="cell" data-l="Fan need">5</span><span class="gc5" role="cell" data-l="Feasible">5</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc3" role="cell" data-l="Different">3</span><span class="gr-s" role="cell">4.35</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Morning briefing</b><small>Prototyped</small></span><span class="gc5" role="cell" data-l="Habit">5</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc4" role="cell" data-l="Different">4</span><span class="gr-s" role="cell">4.30</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Close-game alerts</b><small>Prototyped</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc5" role="cell" data-l="Fan need">5</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc4" role="cell" data-l="Different">4</span><span class="gr-s" role="cell">4.25</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Onboarding</b><small>Prototyped</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc5" role="cell" data-l="Business">5</span><span class="gc3" role="cell" data-l="Different">3</span><span class="gr-s" role="cell">4.05</span></div><div class="gr is-later" role="row"><span class="gr-n" role="rowheader"><b>Fantasy rosters</b><small>Later: needs outside partners</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc3" role="cell" data-l="Feasible">3</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc5" role="cell" data-l="Different">5</span><span class="gr-s" role="cell">3.90</span></div><div class="gr is-cut" role="row"><span class="gr-n" role="rowheader"><b>Live game chat</b><small>Cut: only helps on game night</small></span><span class="gc2" role="cell" data-l="Habit">2</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc2" role="cell" data-l="Feasible">2</span><span class="gc2" role="cell" data-l="Business">2</span><span class="gc3" role="cell" data-l="Different">3</span><span class="gr-s" role="cell">2.60</span></div></div>
-            <div class="trade"><p><b>Why we cut live chat.</b> We scored it as high as the morning briefing on fan need. But chat only matters while a game is on. The briefing gives you a reason to come back tomorrow.</p>
-                <div class="tr-c"><div><span>Live chat</span><i><u>4</u> Fan need</i><i class="lo"><u>2</u> Habit</i></div><div><span>Morning briefing</span><i><u>4</u> Fan need</i><i class="hi"><u>5</u> Habit</i></div></div></div>
+            <div class="grid" role="table" aria-label="Scores for seven of the 18 ideas on five criteria, with the weighted total"><div class="gr gr-h" role="row"><span role="columnheader">Idea</span><span role="columnheader">Habit</span><span role="columnheader">Fan need</span><span role="columnheader">Feasible</span><span role="columnheader">Business</span><span role="columnheader">Different</span><span role="columnheader">Score</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Video-first home</b><small>Prototyped</small></span><span class="gc5" role="cell" data-l="Habit">5</span><span class="gc5" role="cell" data-l="Fan need">5</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc5" role="cell" data-l="Business">5</span><span class="gc5" role="cell" data-l="Different">5</span><span class="gr-s" role="cell">4.80</span></div><div class="gr is-fold" role="row"><span class="gr-n" role="rowheader"><b>Team-first content</b><small>Built into all four</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc5" role="cell" data-l="Fan need">5</span><span class="gc5" role="cell" data-l="Feasible">5</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc3" role="cell" data-l="Different">3</span><span class="gr-s" role="cell">4.35</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Morning briefing</b><small>Prototyped</small></span><span class="gc5" role="cell" data-l="Habit">5</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc4" role="cell" data-l="Different">4</span><span class="gr-s" role="cell">4.30</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Close-game alerts</b><small>Prototyped</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc5" role="cell" data-l="Fan need">5</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc4" role="cell" data-l="Different">4</span><span class="gr-s" role="cell">4.25</span></div><div class="gr is-in" role="row"><span class="gr-n" role="rowheader"><b>Onboarding</b><small>Prototyped</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc4" role="cell" data-l="Feasible">4</span><span class="gc5" role="cell" data-l="Business">5</span><span class="gc3" role="cell" data-l="Different">3</span><span class="gr-s" role="cell">4.05</span></div><div class="gr is-later" role="row"><span class="gr-n" role="rowheader"><b>Fantasy rosters</b><small>Later: needs outside partners</small></span><span class="gc4" role="cell" data-l="Habit">4</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc3" role="cell" data-l="Feasible">3</span><span class="gc4" role="cell" data-l="Business">4</span><span class="gc5" role="cell" data-l="Different">5</span><span class="gr-s" role="cell">3.90</span></div><div class="gr is-cut" role="row"><span class="gr-n" role="rowheader"><b>Live game chat</b><small>Cut: the NBA couldn’t moderate it</small></span><span class="gc2" role="cell" data-l="Habit">2</span><span class="gc4" role="cell" data-l="Fan need">4</span><span class="gc2" role="cell" data-l="Feasible">2</span><span class="gc2" role="cell" data-l="Business">2</span><span class="gc3" role="cell" data-l="Different">3</span><span class="gr-s" role="cell">2.60</span></div></div>
+            <div class="trade"><div><p><b>Why we cut live chat.</b> Fans wanted it. We scored it as high as the morning briefing on fan need. But the NBA couldn&rsquo;t moderate every conversation live, and anything offensive would show up right next to its games.</p>
+                <p>Our interviews showed the risk. One fan called the live comments on illegal streams &ldquo;pretty crazy&rdquo; and racist. Another likes Reddit because it has moderators.</p>
+                <p>Chat also only matters while a game is on. The briefing gives you a reason to come back tomorrow.</p>
+                <p class="tr-k"><b>What we kept</b> Fans can see how many others are reacting to a play. They get the crowd, without the comments.</p></div>
+                <div class="tr-c is-3"><div><span>Live chat</span><i><u>4</u> Fan need</i><i class="lo"><u>2</u> Feasible</i><i class="lo"><u>2</u> Habit</i></div><div><span>Morning briefing</span><i><u>4</u> Fan need</i><i class="hi"><u>4</u> Feasible</i><i class="hi"><u>5</u> Habit</i></div></div></div>
             <p class="src-note">Seven of the 18 ideas shown. Scores are our team&rsquo;s judgment, based on the survey, interviews and input from the NBA.</p>
         </div>
     </section>
@@ -892,50 +955,49 @@
         <button class="trailer-play" id="trailerPlay" aria-label="Play the trailer"></button>
         <div class="trailer-cap">&#9654;&nbsp; Watch the 55-second trailer &middot; <b>sound on</b></div>
     </div>
-            <div class="sf-grid">
-                <article class="sf">
-                    <img src="assets/still-onboarding.webp" width="1120" height="700" alt="Onboarding screen asking for a favorite team and player">
-                    <h3><span>1</span>Onboarding</h3>
-                    <p>Pick your team and players, so everything after feels like yours.</p>
-                    <a href="https://nba-league-pass.vercel.app/prototype-mobile-onboarding.html" target="_blank" rel="noopener">Try onboarding &rarr;</a>
-                </article>
-                <article class="sf">
-                    <img src="assets/still-briefing.webp" width="1120" height="700" alt="Morning briefing with last night’s score, next game and top plays">
-                    <h3><span>2</span>Morning briefing</h3>
-                    <p>Last night&rsquo;s score and tonight&rsquo;s game in 60 seconds. Free for every fan.</p>
-                    <a href="https://nba-league-pass.vercel.app/morning-briefing.html" target="_blank" rel="noopener">Play the briefing &rarr;</a>
-                </article>
-                <article class="sf">
-                    <img src="assets/still-home.webp" width="1120" height="700" alt="Home screen with a live Heat game already playing">
-                    <h3><span>3</span>Video-first home</h3>
-                    <p>Your team&rsquo;s game is already playing when you open the app.</p>
-                    <a href="https://nba-league-pass.vercel.app/prototype-desktop-home.html" target="_blank" rel="noopener">Open the home screen &rarr;</a>
-                </article>
-                <article class="sf">
-                    <img src="assets/still-live.webp" width="1120" height="700" alt="Live game view with stats and win probability over the broadcast">
-                    <h3><span>4</span>Close-game alerts</h3>
-                    <p>One tap takes you into the final minutes, with live stats on screen.</p>
-                    <a href="https://nba-league-pass.vercel.app/prototype-desktop-live.html" target="_blank" rel="noopener">Open the live game &rarr;</a>
-                </article>
+            <div class="cps">
+<article class="cp is-ph"><h3><span>1</span>Onboarding</h3><p>Michael, a Lakers fan, has never paid. Now he picks his team and player before he sees a price.</p><div class="cp-g"><figure class=""><figcaption>NBA.com, April 2026</figcaption><img src="assets/cmp-join-now.webp" width="266" height="558" alt="NBA.com sign-up page on a phone showing Premium at $24.99 a month and League Pass at $16.99 a month" loading="lazy"><ul><li>The price comes first</li><li>Nothing about his team</li></ul></figure><figure class="is-new"><figcaption>Our design</figcaption><img src="assets/cmp-join-new.webp" width="266" height="558" alt="Setup screen on a phone with the Lakers and LeBron James already picked" loading="lazy"><ul><li>His team and player come first</li><li>The price comes after a free preview</li></ul></figure></div><a class="cp-a" href="https://nba-league-pass.vercel.app/prototype-mobile-onboarding.html" target="_blank" rel="noopener">Try onboarding &rarr;</a></article>
+<article class="cp "><h3><span>2</span>Morning briefing</h3><p>Last night&rsquo;s score and tonight&rsquo;s game in 60 seconds. Free for every fan.</p><div class="cp-g"><figure><figcaption>Without it</figcaption><div class="cp-x"><b>65%</b><span>of fans we surveyed follow the NBA in sports news apps like ESPN</span></div><ul><li>They get their NBA news somewhere else</li><li>Over half use League Pass only for live games</li></ul></figure><figure class="is-new"><figcaption>Our design</figcaption><img src="assets/still-briefing.webp" width="1120" height="700" alt="Morning briefing with last night’s score, next game and top plays" loading="lazy"><ul><li>A reason to open the app on days without a game</li><li>Only his team, so it&rsquo;s quick</li></ul></figure></div><a class="cp-a" href="https://nba-league-pass.vercel.app/morning-briefing.html" target="_blank" rel="noopener">Play the briefing &rarr;</a></article>
+<article class="cp "><h3><span>3</span>Video-first home</h3><p>Harry wants to know one thing: is my team playing?</p><div class="cp-g"><figure class=""><figcaption>NBA.com, April 2026</figcaption><img src="assets/cmp-home-now.webp" width="1128" height="641" alt="NBA.com home page leading with a finished Nuggets and Timberwolves game, with scores, headlines and trivia around it" loading="lazy"><ul><li>Leads with a game that&rsquo;s over, between two teams he doesn&rsquo;t follow</li><li>Scores, headlines and trivia all compete</li></ul></figure><figure class="is-new"><figcaption>Our design</figcaption><img src="assets/cmp-home-new.webp" width="1140" height="648" alt="Redesigned home page saying Heat are playing right now, with the live game behind it and one red button" loading="lazy"><ul><li>His team&rsquo;s game, already playing</li><li>One clear button: take me to the game</li></ul></figure></div><a class="cp-a" href="https://nba-league-pass.vercel.app/prototype-desktop-home.html" target="_blank" rel="noopener">Open the home screen &rarr;</a></article>
+<article class="cp "><h3><span>4</span>Close-game alerts</h3><p>One tap takes him into the final minutes, with live stats on screen.</p><div class="cp-g"><figure class=""><figcaption>NBA.com, April 2026</figcaption><img src="assets/cmp-game-now.webp" width="1128" height="545" alt="NBA.com video page with a half-width player, a playlist of recaps and a rewards banner" loading="lazy"><ul><li>The video fills about half the page</li><li>No stats on screen, so he checks another app</li></ul></figure><figure class="is-new"><figcaption>Our design</figcaption><img src="assets/cmp-game-new.webp" width="1140" height="551" alt="Redesigned live game with player stats, score, win probability and fan reactions over full-width video" loading="lazy"><ul><li>The game fills the screen</li><li>Player stats and win probability on top</li></ul></figure></div><a class="cp-a" href="https://nba-league-pass.vercel.app/prototype-desktop-live.html" target="_blank" rel="noopener">Open the live game &rarr;</a></article>
             </div>
-        </div>
-    </section>
-
-    <!-- Compare -->
-    <section class="bg-2 bg-hair fade-in">
-        <div class="container">
-            <span class="section-tag">Before and After</span>
-            <h2>Same league.<br><span class="accent">A different front door.</span></h2>
-            <p class="section-desc">Here is NBA.com when we did this project, next to what we designed.</p>
-<div class="cp "><h3>Opening the site</h3><p>Harry wants to know one thing: is my team playing?</p><div class="cp-g"><figure class=""><figcaption>NBA.com, April 2026</figcaption><img src="assets/cmp-home-now.webp" width="1128" height="641" alt="NBA.com home page leading with a finished Nuggets and Timberwolves game, with scores, headlines and trivia around it" loading="lazy"><ul><li>Leads with a game that&rsquo;s over, between two teams he doesn&rsquo;t follow</li><li>Scores, headlines, stories and trivia all compete</li><li>Twelve links in the menu</li></ul></figure><figure class="is-new"><figcaption>Our design</figcaption><img src="assets/cmp-home-new.webp" width="1140" height="648" alt="Redesigned home page saying Heat are playing right now, with the live game behind it and one red button" loading="lazy"><ul><li>His team&rsquo;s game, already playing</li><li>One clear button: take me to the game</li><li>Four links in the menu</li></ul></figure></div></div>
-<div class="cp "><h3>Watching</h3><p>Once he&rsquo;s in, can he follow the game without picking up his phone?</p><div class="cp-g"><figure class=""><figcaption>NBA.com, April 2026</figcaption><img src="assets/cmp-game-now.webp" width="1128" height="545" alt="NBA.com video page with a half-width player, a playlist of recaps and a rewards banner" loading="lazy"><ul><li>The video fills about half the page</li><li>Recaps of other games sit beside it</li><li>No stats on screen, so he checks another app</li></ul></figure><figure class="is-new"><figcaption>Our design</figcaption><img src="assets/cmp-game-new.webp" width="1140" height="551" alt="Redesigned live game with player stats, score, win probability and fan reactions over full-width video" loading="lazy"><ul><li>The game fills the screen</li><li>Player stats and win probability on top</li><li>He can see other fans reacting</li></ul></figure></div></div>
-<div class="cp is-ph"><h3>Signing up</h3><p>Michael has never paid. What does he see first?</p><div class="cp-g"><figure class=""><figcaption>NBA.com, April 2026</figcaption><img src="assets/cmp-join-now.webp" width="266" height="558" alt="NBA.com sign-up page on a phone showing Premium at $24.99 a month and League Pass at $16.99 a month" loading="lazy"><ul><li>The price comes first</li><li>Nothing about his team</li></ul></figure><figure class="is-new"><figcaption>Our design</figcaption><img src="assets/cmp-join-new.webp" width="266" height="558" alt="Setup screen on a phone with the Lakers and LeBron James already picked" loading="lazy"><ul><li>His team and player come first</li><li>The price comes after a free preview</li></ul></figure></div></div>
             <p class="src-note">NBA.com screens were captured in April 2026. The video page is from a postgame show. The League Pass live player has a similar layout. Our screens are from the prototype.</p>
         </div>
     </section>
 
-    <!-- TV -->
+    <!-- Way in -->
+    <section class="bg-2 bg-hair fade-in">
+        <div class="container">
+            <span class="section-tag">The Way In</span>
+            <h2>Let fans feel it<br><span class="accent">before they pay.</span></h2>
+            <p class="section-desc">Michael has a free NBA account and has never paid for League Pass. Today he gets a price page. In our version, he gets a reason to want it.</p>
+            <ol class="wy">
+                <li><div class="wy-i"><img src="assets/way-1.webp" width="552" height="768" alt="Setup screen: Your team and player, with the Los Angeles Lakers and LeBron James selected" loading="lazy"></div><h3><span>1</span>Pick a team</h3><p>A short setup for every fan, free or paid. What he sees is about the Lakers from then on.</p></li>
+                <li><div class="wy-i"><img src="assets/way-2.webp" width="552" height="768" alt="Setup screen with the 60-second morning briefing switched on" loading="lazy"></div><h3><span>2</span>Get the briefing</h3><p>Free too. A 60-second update each morning brings him back tomorrow.</p></li>
+                <li><div class="wy-i"><img src="assets/way-3.webp" width="552" height="768" alt="Home screen with a five-minute free preview of Lakers against Warriors" loading="lazy"></div><h3><span>3</span>Watch five minutes</h3><p>He opens a live Lakers game. No card needed, just a timer.</p></li>
+                <li><div class="wy-i"><div class="wy-k"><small>Free preview</small><b>0:00</b><strong>Keep your season</strong><span>Your Lakers feed</span><span>Close-game alerts</span><em>Subscribe</em></div></div><h3><span>4</span>Decide</h3><p>Time runs out mid-game. His team and alerts are already set up, so paying means keeping them.</p></li>
+            </ol>
+            <h3 class="ld-h">Now each level has one job</h3>
+            <div class="ld"><div><span>Free</span><b>Build the habit</b><p>Team setup, morning briefing, five-minute previews</p></div><div><span>Standard</span><b>Watch the games</b><p>Every out-of-market game, opening on your team</p></div><div><span>Premium</span><b>Watch in comfort</b><p>No commercials, more devices, downloads</p></div></div>
+            <p class="src-note">Screens from our spring 2026 prototype. Five minutes is a starting point to test, not a proven number.</p>
+        </div>
+    </section>
+
+    <details class="deep"><summary><span class="container"><b>Go deeper</b><span>What we couldn&rsquo;t change, and getting from phone to TV</span></span></summary>
+    <!-- Constraints -->
     <section class="fade-in">
+        <div class="container">
+            <span class="section-tag">The Constraints</span>
+            <h2>What we <span class="accent">couldn't change</span></h2>
+            <div class="heard">
+                <div class="hd hd-c"><p class="hd-who"><b>Blackouts</b></p><p class="hd-say">Broadcast deals decide which games are blocked. Fans told us it was a top frustration, but the product team can&rsquo;t fix it.</p><p class="hd-to"><span>So we focused on</span>Value beyond the live game</p></div>
+                <div class="hd hd-c"><p class="hd-who"><b>The NBA calendar</b></p><p class="hd-say">Interest follows the schedule. Fans drift when their team falls out of contention, and many cancel in the off-season.</p><p class="hd-to"><span>So we planned to</span>Test in Summer League and preseason, launch on opening night</p></div>
+                <div class="hd hd-c"><p class="hd-who"><b>Traffic spikes</b></p><p class="hd-say">Opening night, Christmas Day and the playoffs bring far more viewers at once. That&rsquo;s the worst time for a stream to fail.</p><p class="hd-to"><span>So we planned for</span>Far more streams at once than a normal night</p></div>
+            </div>
+        </div>
+    </section>
+    <!-- TV -->
+    <section class="bg-2 bg-hair fade-in">
         <div class="container">
             <span class="section-tag">Phone to TV</span>
             <h2>Phone for the habit.<br><span class="accent">TV for the game.</span></h2>
@@ -949,24 +1011,10 @@
             <p class="src-note">From our team&rsquo;s wireframes, redrawn here. We designed it for Apple TV first. Our survey didn&rsquo;t ask which TV device fans use, and Roku is more common in US homes, so we&rsquo;d check that before building.</p>
         </div>
     </section>
+    </details>
 
-    <!-- Way in -->
-    <section class="bg-2 bg-hair fade-in">
-        <div class="container">
-            <span class="section-tag">The Way In</span>
-            <h2>Let fans feel it<br><span class="accent">before they pay.</span></h2>
-            <p class="section-desc">Back to Michael, the skeptic. He has a free NBA account and has never paid for League Pass. Today he gets a price page. In our version, he gets a reason to want it.</p>
-            <ol class="wy">
-                <li><div class="wy-i"><img src="assets/way-1.webp" width="552" height="768" alt="Setup screen: Your team and player, with the Los Angeles Lakers and LeBron James selected" loading="lazy"></div><h3><span>1</span>Pick a team</h3><p>A short setup for every fan, free or paid. What he sees is about the Lakers from then on.</p></li>
-                <li><div class="wy-i"><img src="assets/way-2.webp" width="552" height="768" alt="Setup screen with the 60-second morning briefing switched on" loading="lazy"></div><h3><span>2</span>Get the briefing</h3><p>Free too. A 60-second update each morning brings him back tomorrow.</p></li>
-                <li><div class="wy-i"><img src="assets/way-3.webp" width="552" height="768" alt="Home screen with a five-minute free preview of Lakers against Warriors" loading="lazy"></div><h3><span>3</span>Watch five minutes</h3><p>He opens a live Lakers game. No card needed, just a timer.</p></li>
-                <li><div class="wy-i"><div class="wy-k"><small>Free preview</small><b>0:00</b><strong>Keep your season</strong><span>Your Lakers feed</span><span>Close-game alerts</span><em>Subscribe</em></div></div><h3><span>4</span>Decide</h3><p>Time runs out mid-game. His team and alerts are already set up, so paying means keeping them.</p></li>
-            </ol>
-            <h3 class="ld-h">Now each level has one job</h3>
-            <div class="ld"><div><span>Free</span><b>Build the habit</b><p>Team setup, morning briefing, five-minute previews</p></div><div><span>Standard</span><b>Watch the games</b><p>Every out-of-market game, opening on your team</p></div><div><span>Premium</span><b>Watch in comfort</b><p>No commercials, more devices, downloads</p></div></div>
-            <p class="src-note">Screens from our spring 2026 prototype. Five minutes is a starting point to test, not a proven number.</p>
-        </div>
-    </section>
+    <!-- 4. Impact -->
+    <div class="chap" id="impact"><div class="container"><span class="chap-n">4</span><p class="chap-t">Impact</p><p class="chap-q">What is it worth, and how would we know?</p></div></div>
 
     <!-- Impact -->
     <section class="fade-in">
@@ -997,6 +1045,19 @@
                 <div><b>+5 pts</b><span>Standard renewals after full launch</span></div>
             </div>
             <p class="src-note">Targets our team set, not results. The redesign is a prototype and has not launched.</p>
+        </div>
+    </section>
+
+    <!-- Next -->
+    <section class="fade-in">
+        <div class="container">
+            <span class="section-tag">What&rsquo;s Next</span>
+            <h2>What we still<br><span class="accent">need to learn.</span></h2>
+            <div class="heard">
+                <div class="hd hd-c"><p class="hd-who"><b>Cause</b></p><p class="hd-say">Opening it more goes with staying. Our survey can&rsquo;t show that one leads to the other.</p><p class="hd-to"><span>So we&rsquo;d</span>Let the beta answer it first</p></div>
+                <div class="hd hd-c"><p class="hd-who"><b>Sharing</b></p><p class="hd-say">All three Premium fans we interviewed share their account. When two people use it, canceling takes it away from someone else too.</p><p class="hd-to"><span>So we&rsquo;d</span>Test a family plan</p></div>
+                <div class="hd hd-c"><p class="hd-who"><b>Amazon</b></p><p class="hd-say">12 of the 134 fans we surveyed watch through Prime Video, so a habit in the NBA app may never reach them.</p><p class="hd-to"><span>So we&rsquo;d</span>Look for a way to reach them there</p></div>
+            </div>
         </div>
     </section>
 
