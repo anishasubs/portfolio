@@ -911,21 +911,6 @@
             50% { opacity: 1; transform: scale(1.1); }
         }
 
-        /* ── Footer ──────────────────────────────────────────── */
-        footer {
-            background: #1B3A5C;
-            color: white;
-            padding: 60px 40px;
-            text-align: center;
-        }
-
-        footer a {
-            color: #8FC5E8;
-            text-decoration: none;
-        }
-        footer a:hover {
-            text-decoration: underline;
-        }
 
         /* ── Fade-in animation ───────────────────────────────── */
         .fade-in {
@@ -1367,6 +1352,42 @@
             background: #D4191A;
             box-shadow: 0 0 8px rgba(212,25,26,0.6);
         }
+        /* ── Story format: summary, chapters, go deeper ────── */
+        .short { min-height: 0; display: block; padding: 72px 0 80px; background: #DCF0FF; }
+        .short .container, .chap .container, .deep > summary .container { width: 100%; box-sizing: border-box; padding-left: 40px; padding-right: 40px; }
+        .short .sv-t { display: block; font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 700; color: #1F6296; margin: 0 0 20px; }
+        .sv { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 0; padding: 0; }
+        .sv li { margin: 0; padding: 0; } .sv li::before { content: none; }
+        .sv a { display: block; height: 100%; box-sizing: border-box; padding: 24px 22px 26px; border-radius: 14px; background: #FFFFFF; border: 1px solid #B4D3E9; color: #1B3A5C; text-decoration: none; text-align: left; transition: border-color .2s ease, transform .2s ease; }
+        .sv a:hover, .sv a:focus-visible { border-color: #1F6296; transform: translateY(-2px); }
+        .sv span { display: block; font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; color: #4B6A8A; }
+        .sv b { display: block; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 32px; line-height: 1.1; margin: 12px 0 10px; color: #1B3A5C; }
+        .sv p { font-family: 'Nunito', sans-serif; font-size: 16px; line-height: 1.5; color: #1B3A5C; margin: 0; }
+        .sv .is-sum a { background: #1B3A5C; border-color: #1B3A5C; } .sv .is-sum span, .sv .is-sum b, .sv .is-sum p { color: #FFFFFF; }
+        .chap { background: linear-gradient(90deg, #1B3A5C, #3577A8); scroll-margin-top: 52px; }
+        .chap .container { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 28px; align-items: center; padding-top: 30px; padding-bottom: 30px; }
+        .chap-n { grid-row: 1 / 3; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 92px; line-height: 1; color: #fff; font-variant-numeric: lining-nums; }
+        .chap .chap-t { font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.4; color: #fff; margin: 0; align-self: end; }
+        .chap .chap-q { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; color: #fff; margin: 0; align-self: start; }
+        .deep { border-top: 1px solid #B4D3E9; }
+        .deep > summary { list-style: none; cursor: pointer; background: #C9E5F7; }
+        .deep > summary::-webkit-details-marker { display: none; }
+        .deep > summary .container { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 24px; align-items: center; padding-top: 24px; padding-bottom: 24px; }
+        .deep > summary b { font-family: 'Nunito', sans-serif; color: #1F6296; font-size: 17px; white-space: nowrap; }
+        .deep > summary .container > span { font-family: 'Nunito', sans-serif; font-size: 17px; line-height: 1.45; color: #1B3A5C; }
+        .deep > summary .container::after { content: "+"; font-family: 'Nunito', sans-serif; font-size: 30px; line-height: 1; color: #1F6296; }
+        .deep[open] > summary .container::after { content: "\2212"; }
+        .deep > summary:focus-visible { outline: 2px solid #1F6296; outline-offset: -4px; }
+        @media (max-width: 980px) { .sv { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (max-width: 680px) {
+            .short { padding: 52px 0 60px; } .sv { grid-template-columns: minmax(0,1fr); }
+            .short .container, .chap .container, .deep > summary .container { padding-left: 24px; padding-right: 24px; }
+            .chap .container { column-gap: 18px; padding-top: 22px; padding-bottom: 22px; } .chap-n { font-size: 66px; }
+            .deep > summary .container { grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px; } .deep > summary .container > span { grid-row: 2; font-size: 16px; } .deep > summary .container::after { grid-row: 1 / 3; grid-column: 2; }
+        }
+        .tl { margin-top: 32px; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid #B4D3E9; } .tl-r { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; padding: 20px 28px; align-items: center; border-top: 1px solid #D9EAF6; font-size: 17px; line-height: 1.45; color: #1B3A5C; }
+        .tl-r b { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 700; } .tl-h { border-top: 0; padding: 14px 28px; background: #EAF5FD; font-size: 15px; font-weight: 700; color: #4B6A8A; }
+        @media (max-width: 680px) { .tl-r { grid-template-columns: minmax(0,1fr); gap: 4px; padding: 16px 20px; } .tl-h { display: none; } }
     </style>
 </head>
 <body>
@@ -1424,22 +1445,21 @@
         <div class="hero-credit">L'Oréal Brandstorm 2026 · Team Eau My God · Anisha Subberwal + Tiantian Luo + Jessica Setiawan Tjie · CBS MBA 2026</div>
     </div>
 
-    <!-- 2. Demo Video -->
-    <section class="bg-sky fade-in" id="demo">
+    <!-- The short version -->
+    <section class="short">
         <div class="container">
-            <span class="section-tag">Demo</span>
-            <h2>See Whifff in 45 seconds</h2>
-            <p class="section-desc">From signature scent to personalized discovery kit — a walkthrough of the end-to-end experience.</p>
-            <div class="demo-video-wrapper">
-                <video controls preload="metadata" playsinline>
-                    <source src="whifff-demo.mp4" type="video/mp4">
-                    Your browser doesn't support HTML5 video.
-                </video>
-            </div>
+            <span class="sv-t">The short version</span>
+            <ol class="sv">
+                <li><a href="#context"><span>1. Context</span><b>Costly guesses</b><p>Perfume costs $80 to $300 or more, and most bottles can&rsquo;t be returned once opened.</p></a></li>
+                <li><a href="#insight"><span>2. Insight</span><b>Lost in translation</b><p>People know which scents they love, but not the notes that explain why.</p></a></li>
+                <li><a href="#solution"><span>3. Solution</span><b>6 steps</b><p>Everyday questions go in. Three matches come out, with the reasons why.</p></a></li>
+                <li class="is-sum"><a href="#impact"><span>4. What&rsquo;s next</span><b>Try it yourself</b><p>The quiz is online, with a public, anonymous record of results.</p></a></li>
+            </ol>
         </div>
     </section>
 
-    <!-- 3. The Problem -->
+    <!-- 1. Context -->
+    <div class="chap" id="context"><div class="container"><span class="chap-n">1</span><p class="chap-t">Context</p><p class="chap-q">Why is buying perfume so hard?</p></div></div>
     <section class="bg-light fade-in">
         <div class="container">
             <span class="section-tag">The Problem</span>
@@ -1466,7 +1486,38 @@
         </div>
     </section>
 
-    <!-- 4. How It Works -->
+    <!-- 2. Insight -->
+    <div class="chap" id="insight"><div class="container"><span class="chap-n">2</span><p class="chap-t">Insight</p><p class="chap-q">What do shoppers already know?</p></div></div>
+    <section class="bg-sky fade-in">
+        <div class="container">
+            <span class="section-tag">The Insight</span>
+            <h2>They Know What They Love. Not the Notes.</h2>
+            <p class="section-desc">Shoppers can name a perfume, a mood or a night out. Fragrance brands answer in notes and accords. So Whifff asks in everyday words and does the translating.</p>
+            <div class="tl" role="table" aria-label="What a shopper says and what Whifff hears">
+                <div class="tl-r tl-h" role="row"><span role="columnheader">You say</span><span role="columnheader">Whifff hears</span></div>
+                <div class="tl-r" role="row"><b role="cell">&ldquo;I love Glossier You and Santal 33&rdquo;</b><span role="cell">White musk, iris root, sandalwood, cardamom, leather</span></div>
+                <div class="tl-r" role="row"><b role="cell">&ldquo;Something woody&rdquo;</b><span role="cell">Sandalwood, cedar, vetiver, oud</span></div>
+                <div class="tl-r" role="row"><b role="cell">&ldquo;It&rsquo;s for date night&rdquo;</b><span role="cell">Warm spicy, gourmand, amber</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Solution -->
+    <div class="chap" id="solution"><div class="container"><span class="chap-n">3</span><p class="chap-t">Solution</p><p class="chap-q">How do you turn taste into a match?</p></div></div>
+    <section class="bg-sky fade-in" id="demo">
+        <div class="container">
+            <span class="section-tag">Demo</span>
+            <h2>See Whifff in 45 seconds</h2>
+            <p class="section-desc">From signature scent to personalized discovery kit — a walkthrough of the end-to-end experience.</p>
+            <div class="demo-video-wrapper">
+                <video controls preload="metadata" playsinline>
+                    <source src="whifff-demo.mp4" type="video/mp4">
+                    Your browser doesn't support HTML5 video.
+                </video>
+            </div>
+        </div>
+    </section>
+
     <section class="bg-light fade-in">
         <div class="container">
             <span class="section-tag">How It Works</span>
@@ -1507,7 +1558,28 @@
         </div>
     </section>
 
-    <!-- 5. What I Built — The Engine -->
+    <section class="bg-light fade-in">
+        <div class="container">
+            <span class="section-tag">Product Decisions</span>
+            <h2>Why I Built It This Way</h2>
+            <div class="decisions-grid">
+                <div class="decision-card">
+                    <h4>Chat UI Over Static Results</h4>
+                    <p>A static results page feels like a dead end. The chat interface lets users dig deeper, ask "why this one?", and get alternatives &mdash; turning a one-shot quiz into a conversation. This increases engagement and trust in the recommendation.</p>
+                </div>
+                <div class="decision-card">
+                    <h4>Scoring Over If/Then Rules</h4>
+                    <p>Hard-coded if/then rules break when preferences are nuanced ("I want something woody but also sweet"). Whifff scores every perfume on eight signals instead, so a mix of tastes can still find a match. Vector search is the next step.</p>
+                </div>
+                <div class="decision-card">
+                    <h4>No Login Required</h4>
+                    <p>Fragrance discovery is impulse-driven. Requiring sign-up before seeing results would kill conversion. The quiz is fully anonymous with an optional save feature planned for returning users.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <details class="deep"><summary><span class="container"><b>Go deeper</b><span>How the engine scores every perfume, and how it scales</span></span></summary>
     <section class="bg-sky fade-in">
         <div class="container">
             <span class="section-tag">What I Built</span>
@@ -1543,8 +1615,6 @@
             </div>
         </div>
     </section>
-
-    <!-- 5b. Under the Hood — How the Matching Works -->
     <section class="bg-light fade-in">
         <div class="container">
             <span class="section-tag">Under the Hood</span>
@@ -1688,30 +1758,10 @@
             </div>
         </div>
     </section>
+    </details>
 
-    <!-- 6. Key Product Decisions -->
-    <section class="bg-light fade-in">
-        <div class="container">
-            <span class="section-tag">Product Decisions</span>
-            <h2>Why I Built It This Way</h2>
-            <div class="decisions-grid">
-                <div class="decision-card">
-                    <h4>Chat UI Over Static Results</h4>
-                    <p>A static results page feels like a dead end. The chat interface lets users dig deeper, ask "why this one?", and get alternatives &mdash; turning a one-shot quiz into a conversation. This increases engagement and trust in the recommendation.</p>
-                </div>
-                <div class="decision-card">
-                    <h4>Vectors Over Rule-Based Matching</h4>
-                    <p>Hard-coded if/then rules break when preferences are nuanced ("I want something woody but also sweet"). Vector similarity captures the continuous nature of scent preference, producing matches that feel intuitive rather than mechanical.</p>
-                </div>
-                <div class="decision-card">
-                    <h4>No Login Required</h4>
-                    <p>Fragrance discovery is impulse-driven. Requiring sign-up before seeing results would kill conversion. The quiz is fully anonymous with an optional save feature planned for returning users.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6b. Public Results Ledger -->
+    <!-- 4. What&rsquo;s next -->
+    <div class="chap" id="impact"><div class="container"><span class="chap-n">4</span><p class="chap-t">What&rsquo;s next</p><p class="chap-q">Where does it go from here?</p></div></div>
     <section class="bg-sky fade-in">
         <div class="container" style="text-align:center;">
             <span class="section-tag">Social Proof</span>
@@ -1731,7 +1781,6 @@
         </div>
     </section>
 
-    <!-- 7. What's Next -->
     <section class="bg-light fade-in">
         <div class="container">
             <span class="section-tag">What's Next</span>
@@ -1757,7 +1806,6 @@
         </div>
     </section>
 
-    <!-- 8. Final CTA -->
     <section class="final-cta fade-in">
         <div class="sparkle"></div>
         <div class="sparkle"></div>
@@ -1771,12 +1819,6 @@
         </a>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <h3>Anisha Subberwal</h3>
-        <p style="margin: 20px 0;">MBA Candidate, Columbia Business School 2026</p>
-        <p><a href="mailto:anisha.subberwal2@gmail.com">anisha.subberwal2@gmail.com</a> | +1 (646) 512-1483</p>
-    </footer>
 
     <script>
         // Fade in animations on scroll

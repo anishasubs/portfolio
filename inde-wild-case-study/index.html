@@ -523,18 +523,6 @@
             color: #1c4e89;
         }
         
-        /* Footer */
-        footer {
-            background: #1c4e89;
-            color: white;
-            padding: 60px 40px;
-            text-align: center;
-        }
-        
-        footer a {
-            color: #cc99ff;
-            text-decoration: none;
-        }
         
         /* Animations */
         .fade-in {
@@ -1101,6 +1089,80 @@
             z-index: 10;
             line-height: 1.5;
         }
+        /* ── Story format: summary, chapters, go deeper ────── */
+        .short { min-height: 0; display: block; padding: 72px 0 80px; background: #fffaed; }
+        .short .container, .chap .container, .deep > summary .container { width: 100%; box-sizing: border-box; padding-left: 0; padding-right: 0; }
+        .short .sv-t { display: block; font-family: 'Raleway', sans-serif; font-size: 17px; font-weight: 700; color: #7A3FB0; margin: 0 0 20px; }
+        .sv { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 0; padding: 0; }
+        .sv li { margin: 0; padding: 0; } .sv li::before { content: none; }
+        .sv a { display: block; height: 100%; box-sizing: border-box; padding: 24px 22px 26px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3D6BD; color: #1c4e89; text-decoration: none; text-align: left; transition: border-color .2s ease, transform .2s ease; }
+        .sv a:hover, .sv a:focus-visible { border-color: #7A3FB0; transform: translateY(-2px); }
+        .sv span { display: block; font-family: 'Raleway', sans-serif; font-size: 14px; font-weight: 700; color: #5a6f86; }
+        .sv b { display: block; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 32px; line-height: 1.1; margin: 12px 0 10px; color: #1c4e89; }
+        .sv p { font-family: 'Raleway', sans-serif; font-size: 16px; line-height: 1.5; color: #1c4e89; margin: 0; }
+        .sv .is-sum a { background: #1c4e89; border-color: #1c4e89; } .sv .is-sum span, .sv .is-sum b, .sv .is-sum p { color: #FFFFFF; }
+        .chap { background: linear-gradient(90deg, #1c4e89, #8452B8); scroll-margin-top: 52px; }
+        .chap .container { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 28px; align-items: center; padding-top: 30px; padding-bottom: 30px; }
+        .chap-n { grid-row: 1 / 3; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 92px; line-height: 1; color: #fff; font-variant-numeric: lining-nums; }
+        .chap .chap-t { font-family: 'Raleway', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.4; color: #fff; margin: 0; align-self: end; }
+        .chap .chap-q { font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; color: #fff; margin: 0; align-self: start; }
+        .deep { border-top: 1px solid #E3D6BD; }
+        .deep > summary { list-style: none; cursor: pointer; background: #F3EAFB; }
+        .deep > summary::-webkit-details-marker { display: none; }
+        .deep > summary .container { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 24px; align-items: center; padding-top: 24px; padding-bottom: 24px; }
+        .deep > summary b { font-family: 'Raleway', sans-serif; color: #7A3FB0; font-size: 17px; white-space: nowrap; }
+        .deep > summary .container > span { font-family: 'Raleway', sans-serif; font-size: 17px; line-height: 1.45; color: #1c4e89; }
+        .deep > summary .container::after { content: "+"; font-family: 'Raleway', sans-serif; font-size: 30px; line-height: 1; color: #7A3FB0; }
+        .deep[open] > summary .container::after { content: "\2212"; }
+        .deep > summary:focus-visible { outline: 2px solid #7A3FB0; outline-offset: -4px; }
+        @media (max-width: 980px) { .sv { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (max-width: 680px) {
+            .short { padding: 52px 0 60px; } .sv { grid-template-columns: minmax(0,1fr); }
+            .short .container, .chap .container, .deep > summary .container { padding-left: 24px; padding-right: 24px; }
+            .chap .container { column-gap: 18px; padding-top: 22px; padding-bottom: 22px; } .chap-n { font-size: 66px; }
+            .deep > summary .container { grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px; } .deep > summary .container > span { grid-row: 2; font-size: 16px; } .deep > summary .container::after { grid-row: 1 / 3; grid-column: 2; }
+        }
+        .short, .chap, .deep > summary { padding-left: 40px; padding-right: 40px; }
+        @media (max-width: 680px) { .short, .chap, .deep > summary { padding-left: 20px; padding-right: 20px; } .short .container, .chap .container, .deep > summary .container { padding-left: 0; padding-right: 0; } }
+        section { min-height: 0; padding-top: 88px; padding-bottom: 88px; } .results { padding-top: 88px; padding-bottom: 88px; }
+        .sv b, .chap-n, .chap-q { font-optical-sizing: none; font-variation-settings: 'opsz' 11; font-variant-numeric: lining-nums; }
+        @media (max-width: 680px) { section, .results { padding-top: 60px; padding-bottom: 60px; } }
+        /* ── Clearer sale story ────────────────────────────── */
+        .hero-products { grid-template-columns: repeat(2, minmax(0,1fr)); max-width: 640px; }
+        .lead { font-size: 20px; line-height: 1.6; color: #3d6088; max-width: 760px; margin: 0 0 44px; }
+        .path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 14px; }
+        .path li { background: #fff; border-radius: 12px; padding: 24px 20px 26px; margin: 0; border-top: 4px solid #d4a76a; } .path li::before { content: none; }
+        .path span { display: block; font-size: 15px; font-weight: 700; color: #5a7a94; }
+        .path b { display: block; font-size: 19px; line-height: 1.3; color: #1c4e89; margin: 6px 0 8px; } .path p { font-size: 16px; line-height: 1.5; color: #3d6088; margin: 0; }
+        .path .is-now { background: #1c4e89; border-color: #7A3FB0; } .path .is-now b, .path .is-now p, .path .is-now span { color: #fff; }
+        .sale { background: #fff; border: 1px solid #E3D6BD; border-radius: 14px; padding: 40px; display: grid; grid-template-columns: 260px minmax(0,1fr); gap: 32px 56px; }
+        .sale-nums { display: grid; gap: 28px; align-content: center; }
+        .sale-nums > div { border-left: 4px solid #B98A3E; padding-left: 20px; } .sale-nums .n25 { border-color: #7A3FB0; }
+        .sale-nums span { font-size: 16px; font-weight: 700; color: #5a6f86; } .sale-nums b { display: block; font-family: 'Bodoni Moda', serif; font-optical-sizing: none; font-variation-settings: 'opsz' 11; font-variant-numeric: lining-nums; font-weight: 500; font-size: 52px; line-height: 1.1; color: #1c4e89; } .sale-nums .n25 b { font-size: 72px; }
+        .sale-nums p { font-size: 16px; line-height: 1.5; color: #3d6088; margin: 6px 0 0; }
+        .sale-t { font-size: 17px; font-weight: 700; color: #1c4e89; margin: 0 0 8px; }
+        .key { display: flex; gap: 22px; font-size: 15px; color: #3d6088; margin-bottom: 26px; } .key span { display: flex; align-items: center; gap: 8px; } .key i { width: 12px; height: 12px; border-radius: 3px; }
+        i.b25 { background: #7A3FB0; } i.b24 { background: #B98A3E; }
+        .plot { position: relative; height: 290px; padding-left: 48px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); }
+        .plot .grid { position: absolute; left: 0; right: 0; top: 0; bottom: 30px; } .plot u { position: absolute; left: 48px; right: 0; border-top: 1px solid #EDE4D3; text-decoration: none; } .plot s { position: absolute; right: 100%; margin-right: 10px; top: -11px; font-size: 14px; line-height: 20px; color: #5a6f86; text-decoration: none; }
+        .day { position: relative; display: grid; grid-template-rows: 260px 30px; outline: none; } .pair { display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+        .pair i { position: relative; width: 24px; border-radius: 4px 4px 0 0; } .pair em { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 15px; font-weight: 700; color: #1c4e89; padding-bottom: 3px; }
+        .pair .b24 em { left: auto; right: 0; transform: none; } .pair .b25 em { left: 0; transform: none; }
+        .results h2 { line-height: 1.25; } .video-container h4 { color: #7A3FB0; }
+        .day > span { text-align: center; font-size: 14px; line-height: 20px; align-self: end; color: #3d6088; }
+        .tipp { position: absolute; z-index: 3; bottom: 100%; left: 50%; transform: translate(-50%, 24px); background: #1c4e89; color: #fff; font-size: 14px; line-height: 1.5; padding: 8px 14px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s ease; } .tipp strong { display: block; }
+        .day:hover .tipp, .day:focus .tipp { opacity: 1; } .day:hover .pair, .day:focus .pair { background: rgba(122,63,176,.07); }
+        .day:last-child .tipp { left: auto; right: 0; transform: translate(0, 24px); }
+        .sale-note { grid-column: 1 / -1; font-size: 15px; line-height: 1.55; color: #5a6f86; margin: 0; padding-top: 22px; border-top: 1px solid #EDE4D3; }
+        .season { background: #fff; border: 1px solid #E3D6BD; border-radius: 14px; margin-top: 14px; } .season summary { cursor: pointer; list-style: none; padding: 20px 40px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 17px; color: #3d6088; } .season summary::-webkit-details-marker { display: none; } .season summary b { color: #7A3FB0; } .season summary::after { content: "+"; margin-left: auto; font-size: 26px; line-height: 1; color: #7A3FB0; } .season[open] summary::after { content: "\2212"; }
+        .season summary:focus-visible { outline: 2px solid #7A3FB0; outline-offset: 2px; border-radius: 14px; } .season .rev-chart-wrap { margin: 0; padding: 0; margin: 10px 40px 32px; }
+        .results h3.sub { font-size: 24px; color: #1c4e89; margin: 64px 0 24px; } .results .sub + .stats-grid { margin: 0 0 14px; gap: 14px; }
+        #results .stat-label { text-transform: none; letter-spacing: 0; font-size: 16px; line-height: 1.4; } #results .stat-number { font-optical-sizing: none; font-variation-settings: 'opsz' 11; font-variant-numeric: lining-nums; }
+        .channel { background: #F3EAFB; border-radius: 14px; padding: 32px 40px; } .channel h3 { font-size: 22px; color: #1c4e89; margin: 0 0 10px; } .channel p { font-size: 17px; line-height: 1.65; color: #3d6088; margin: 0; max-width: 820px; }
+        .learning-card p { font-size: 16px; }
+        @media (max-width: 980px) { .path { grid-template-columns: minmax(0,1fr); } .sale { grid-template-columns: minmax(0,1fr); } .sale-nums { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (max-width: 680px) { .lead { font-size: 18px; margin-bottom: 32px; } .sale { padding: 26px 18px; } .sale-nums { grid-template-columns: minmax(0,1fr); } .plot { padding-left: 40px; } .plot u { left: 40px; } .pair i { width: 18px; } .pair em { font-size: 13px; } .day > span { font-size: 12px; } .season summary { padding: 18px; } .season .rev-chart-wrap { margin: 6px 12px 22px; } .channel { padding: 26px 20px; } #results .stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } #results .stat-card { padding: 24px 12px; } #results .stat-number { font-size: 40px; } }
+        @media (max-width: 480px) { .hero-products { grid-template-columns: minmax(0,1fr); } }
     </style>
 </head>
 <body>
@@ -1131,7 +1193,7 @@
     <div class="hero">
         <div class="hero-content">
             <h1>Scaling Creator Commerce<br>at <span class="brand">Indē Wild</span></h1>
-            <p>Labor Day TikTok Shop Campaign: 160+ creators activated in 72 hours, generating 481K+ views, in a quarter that closed at $344K in total brand sales</p>
+            <p>Labor Day TikTok Shop Campaign: 160+ creators activated in 72 hours, with 481K+ views and about 13% more sales than the same five days the year before</p>
             <div class="meta">Case Study by Anisha Subberwal | Columbia Business School MBA 2026</div>
             
             <!-- Hero Video -->
@@ -1158,33 +1220,73 @@
         </div>
     </div>
 
-    <!-- Business Results (moved up — the headline payoff) -->
-    <section class="results fade-in" id="business-results">
+    <!-- The short version -->
+    <section class="short">
         <div class="container">
-            <h2>Business Results</h2>
-            <p style="font-size: 20px; color: #5a7a94; margin-bottom: 60px;">72 hours. 160+ creators. Real revenue.</p>
-            <div class="stats-grid">
-                <div class="stat-card purple">
-                    <div class="stat-number">$344K</div>
-                    <div class="stat-label">Total brand sales, Q3 (+30% YoY)</div>
-                </div>
-                <div class="stat-card orange">
-                    <div class="stat-number">+20%</div>
-                    <div class="stat-label">Conversion Rate Lift</div>
-                </div>
-                <div class="stat-card blue">
-                    <div class="stat-number">867→1,015</div>
-                    <div class="stat-label">TikTok Follower Growth</div>
-                </div>
-                <div class="stat-card pink">
-                    <div class="stat-number">28%</div>
-                    <div class="stat-label">Creator Activation Rate (~2x benchmark)</div>
+            <span class="sv-t">The short version</span>
+            <ol class="sv">
+                <li><a href="#context"><span>1. Context</span><b>72 hours</b><p>to plan and run a Labor Day creator campaign, on a small budget with no playbook.</p></a></li>
+                <li><a href="#insight"><span>2. Insight</span><b>Recognition</b><p>She already knows these rituals. She wants a brand that sees her, not one that explains them.</p></a></li>
+                <li><a href="#strategy"><span>3. Strategy</span><b>Two tiers</b><p>105 community creators to make it feel real, and 55 influencers to reach further and sell.</p></a></li>
+                <li class="is-sum"><a href="#impact"><span>4. Impact</span><b>$112K</b><p>in store sales over five days. About 13% more than the same days in 2024, and not resting on one.</p></a></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 1. Context -->
+    <div class="chap" id="context"><div class="container"><span class="chap-n">1</span><p class="chap-t">Context</p><p class="chap-q">What did we have to pull off?</p></div></div>
+    <section class="challenge fade-in" id="challenge">
+        <div class="container">
+            <h2>Three Days, No Playbook</h2>
+            <div class="challenge-box">
+                <h3>3 Days to Execute a Complex Creator Campaign</h3>
+                <p style="font-size: 18px; margin-bottom: 30px;">With 72 hours to work with and the Labor Day sale about to open, design and execute a creator-led commerce campaign to drive TikTok Shop revenue and build brand awareness ahead of Sephora launch (Feb 2026).</p>
+                <p style="font-size: 17px; color: #3d6088; margin-bottom: 30px; line-height: 1.75;">The constraints were real: a crowded beauty space, scrappy budget, tight timelines, and no existing TikTok presence to lean on. There was no playbook. The only growth lever available was authenticity — building a community that genuinely wanted to talk about this brand.</p>
+                <div style="display: flex; gap: 40px; font-family: 'Raleway', sans-serif; font-size: 14px; color: #5a7a94; text-transform: uppercase; letter-spacing: 0.12em; flex-wrap: wrap;">
+                    <div><strong style="color: #1c4e89;">Campaign Launch:</strong> August 27, 2025</div>
+                    <div><strong style="color: #1c4e89;">Sale:</strong> Early bird August 28, full sale August 29</div>
+                    <div><strong style="color: #1c4e89;">Timeline:</strong> 72-hour sprint, August 27–29</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- The User Section -->
+    <details class="deep"><summary><span class="container"><b>Go deeper</b><span>About Ind&#275; Wild, the market and my role</span></span></summary>
+    <section class="foundation fade-in" id="brand">
+        <div class="container">
+            <h2>About Indē Wild</h2>
+            <div class="foundation-box">
+                <h3>Modern Ayurvedic Beauty Meets Clean Beauty Standards</h3>
+                <div class="two-col" style="margin-top: 30px;">
+                    <div>
+                        <p style="font-size: 16px; margin-bottom: 20px;"><strong>Indē Wild</strong> is a Unilever Ventures-backed Ayurvedic beauty brand bridging cultural heritage with modern clean beauty.</p>
+                        <ul style="font-size: 16px;">
+                            <li><strong>Founded:</strong> By Diipa Khosla, influencer with 2.6M following</li>
+                            <li><strong>Positioning:</strong> Modern Ayurveda meets clean beauty</li>
+                            <li><strong>Price Point:</strong> $25-45 (accessible premium)</li>
+                            <li><strong>Products:</strong> Ayurvedic skincare, hair oil, lip care</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p style="font-size: 16px; margin-bottom: 20px;"><strong>Market Context:</strong></p>
+                        <ul style="font-size: 16px;">
+                            <li><strong>Current:</strong> DTC in U.S., UK, India; Sephora UK</li>
+                            <li><strong>Launch:</strong> U.S. Sephora February 2026</li>
+                            <li><strong>Distribution:</strong> Nykaa India (leading beauty retailer)</li>
+                            <li><strong>Key Ingredients:</strong> Bakuchiol, Vitamin C, Amla, Squalane</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top: 30px; padding-top: 30px; border-top: 1px solid #e8ddd0; font-size: 18px; color: #5a7a94;">
+                    <strong>My Role:</strong> U.S. Growth Lead (Summer 2025) - Led monetization, GTM strategy, and TikTok Shop creator commerce campaigns ahead of retail expansion.
+                </p>
+            </div>
+        </div>
+    </section>
+    </details>
+
+    <!-- 2. Insight -->
+    <div class="chap" id="insight"><div class="container"><span class="chap-n">2</span><p class="chap-t">Insight</p><p class="chap-q">Who were we really talking to?</p></div></div>
     <section class="the-user fade-in" id="the-user">
         <div class="container">
             <div class="user-eyebrow">Who We're Building For</div>
@@ -1226,43 +1328,9 @@
         </div>
     </section>
 
-    <!-- Brand Introduction Section -->
-    <section class="foundation fade-in" id="brand">
-        <div class="container">
-            <h2>About Indē Wild</h2>
-            <div class="foundation-box">
-                <h3>Modern Ayurvedic Beauty Meets Clean Beauty Standards</h3>
-                <div class="two-col" style="margin-top: 30px;">
-                    <div>
-                        <p style="font-size: 16px; margin-bottom: 20px;"><strong>Indē Wild</strong> is a Unilever Ventures-backed Ayurvedic beauty brand bridging cultural heritage with modern clean beauty.</p>
-                        <ul style="font-size: 16px;">
-                            <li><strong>Founded:</strong> By Diipa Khosla, influencer with 2.6M following</li>
-                            <li><strong>Positioning:</strong> Modern Ayurveda meets clean beauty</li>
-                            <li><strong>Price Point:</strong> $25-45 (accessible premium)</li>
-                            <li><strong>Products:</strong> Ayurvedic skincare, hair oil, lip care</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <p style="font-size: 16px; margin-bottom: 20px;"><strong>Market Context:</strong></p>
-                        <ul style="font-size: 16px;">
-                            <li><strong>Current:</strong> DTC in U.S., UK, India; Sephora UK</li>
-                            <li><strong>Launch:</strong> U.S. Sephora February 2026</li>
-                            <li><strong>Distribution:</strong> Nykaa India (leading beauty retailer)</li>
-                            <li><strong>Key Ingredients:</strong> Bakuchiol, Vitamin C, Amla, Squalane</li>
-                        </ul>
-                    </div>
-                </div>
-                <p style="margin-top: 30px; padding-top: 30px; border-top: 1px solid #e8ddd0; font-size: 18px; color: #5a7a94;">
-                    <strong>My Role:</strong> U.S. Growth Lead (Summer 2025) - Led monetization, GTM strategy, and TikTok Shop creator commerce campaigns ahead of retail expansion.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Competitive Positioning Section -->
     <section class="results fade-in" id="positioning">
         <div class="container">
-            <h2>Competitive Positioning</h2>
+            <h2>Rooted in Heritage, Modern on the Shelf</h2>
             <p style="font-size: 20px; color: #5a7a94; margin-bottom: 40px;">Where Indē Wild sits in the beauty landscape</p>
             
             <div class="graph-embed">
@@ -1333,11 +1401,11 @@
                         
                         <div class="brand-point south-asian" data-heritage="7" data-modernity="8.2" data-delay="1100">
                             <div class="dot"></div>
-                            <div class="brand-label" style="position: absolute; top: 25px; left: 50%; transform: translateX(-50%);">Ranavat</div>
+                            <div class="brand-label" style="position: absolute; top: 50%; right: 25px; left: auto; transform: translateY(-50%);">Ranavat</div>
                         </div>
                         
                         <div class="brand-point south-asian" data-heritage="6" data-modernity="9.3" data-delay="1400">
-                            <div class="brand-label" style="position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%);">Fable & Mane</div>
+                            <div class="brand-label" style="position: absolute; top: 25px; left: 50%; transform: translateX(-50%);">Fable & Mane</div>
                             <div class="dot"></div>
                         </div>
                         
@@ -1347,7 +1415,7 @@
                         </div>
                         
                         <div class="brand-point south-asian" data-heritage="7.2" data-modernity="7.8" data-delay="2000">
-                            <div class="brand-label" style="position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%);">Aavrani</div>
+                            <div class="brand-label" style="position: absolute; top: 25px; left: 50%; transform: translateX(-50%);">Aavrani</div>
                             <div class="dot"></div>
                         </div>
                         
@@ -1378,52 +1446,33 @@
                 </div>
                 
                 <div style="background: white; padding: 40px; border-radius: 12px; margin-top: 40px;">
-                    <h4 style="font-size: 20px; margin-bottom: 20px; color: #cc99ff;">Strategic Sweet Spot</h4>
+                    <h4 style="font-size: 20px; margin-bottom: 20px; color: #7A3FB0;">Strategic Sweet Spot</h4>
                     <p style="font-size: 16px; color: #5a7a94;">Indē Wild occupies a unique position - high on both heritage authenticity and modern appeal. Unlike traditional Ayurvedic brands (Forest Essentials, Kama Ayurveda) that skew heavily traditional, or global clean beauty brands (Summer Fridays) with minimal cultural depth, Indē Wild bridges both worlds. This positioning creates opportunities for TikTok Shop success by appealing to both heritage-seeking and trend-forward consumers.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Challenge Section -->
-    <section class="challenge fade-in" id="challenge">
-        <div class="container">
-            <h2>The Challenge</h2>
-            <div class="challenge-box">
-                <h3>3 Days to Execute a Complex Creator Campaign</h3>
-                <p style="font-size: 18px; margin-bottom: 30px;">With only 3 days until Labor Day sale (Aug 30-31), design and execute a creator-led commerce campaign to drive TikTok Shop revenue and build brand awareness ahead of Sephora launch (Feb 2026).</p>
-                <p style="font-size: 17px; color: #3d6088; margin-bottom: 30px; line-height: 1.75;">The constraints were real: a crowded beauty space, scrappy budget, tight timelines, and no existing TikTok presence to lean on. There was no playbook. The only growth lever available was authenticity — building a community that genuinely wanted to talk about this brand.</p>
-                <div style="display: flex; gap: 40px; font-family: 'Raleway', sans-serif; font-size: 14px; color: #5a7a94; text-transform: uppercase; letter-spacing: 0.12em; flex-wrap: wrap;">
-                    <div><strong style="color: #1c4e89;">Campaign Launch:</strong> August 27, 2025</div>
-                    <div><strong style="color: #1c4e89;">Sale Dates:</strong> August 30-31, 2025</div>
-                    <div><strong style="color: #1c4e89;">Timeline:</strong> 72-hour sprint</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Foundation Section -->
+    <!-- 3. Strategy -->
+    <div class="chap" id="strategy"><div class="container"><span class="chap-n">3</span><p class="chap-t">Strategy</p><p class="chap-q">How do you launch in three days?</p></div></div>
     <section class="challenge fade-in">
         <div class="container">
-            <h2>The Foundation</h2>
-            <div class="challenge-box">
-                <h3>Building Creator Networks Through Viral Content</h3>
-                <p style="font-size: 18px; margin-bottom: 30px;"><strong>All creators needed to already have Indē Wild products.</strong> We had seeded 160+ creators after going viral on TikTok on August 3rd—so that's who we activated for the campaign.</p>
-                <p style="font-size: 16px;">This viral-to-seeding strategy enabled rapid execution:</p>
-                <ul style="margin-top: 20px; font-size: 16px;">
-                    <li>Built engaged creator community organically through authentic viral content</li>
-                    <li>Pre-seeded products eliminated friction (creators had product in hand)</li>
-                    <li>Established brand credibility and trust before campaign ask</li>
-                </ul>
-            </div>
+            <h2>The Community Came First</h2>
+            <p class="lead">We could launch in three days because creators already had the product in their hands.</p>
+            <ol class="path">
+                <li><span>1</span><b>Posted for her</b><p>TikToks made for a woman who already knows these rituals.</p></li>
+                <li><span>2</span><b>Met in person</b><p>A New York event with a South Asian retail partner.</p></li>
+                <li><span>3</span><b>Went viral</b><p>August 3. Proof that the idea worked.</p></li>
+                <li><span>4</span><b>Sent product</b><p>160+ creators seeded while interest was high.</p></li>
+                <li class="is-now"><span>5</span><b>Made the ask</b><p>August 27. Post about the Labor Day sale.</p></li>
+            </ol>
         </div>
     </section>
 
-    <!-- Execution Section -->
     <section class="execution fade-in" id="execution">
         <div class="container">
-            <h2>Strategic Execution</h2>
-            <h3>Two-Tiered Creator Activation</h3>
+            <h2>Two Groups, Two Jobs</h2>
+            <p class="lead">Community creators made it feel real. Influencers took it further.</p>
             
             <div class="two-col">
                 <div class="tier-box orange">
@@ -1436,7 +1485,7 @@
                 </div>
 
                 <div class="tier-box blue">
-                    <div class="tier-title">Influencers (55 creators, 6K+)</div>
+                    <div class="tier-title">Influencers (55, with 6K+ followers)</div>
                     <p><strong>Outreach:</strong> Personalized email and direct messages highlighting commission structure and Spark Ads support</p>
                     <p><strong>Incentive:</strong> 10% TikTok Shop commission + Spark Ads boost</p>
                     <p><strong>Approach:</strong> Shoppable content with direct attribution</p>
@@ -1452,7 +1501,7 @@
                     <video 
                         controls 
                         preload="metadata"
-                        style="max-width: 325px; width: 100%; height: 740px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); background: #000; object-fit: contain;"
+                        style="max-width: 325px; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); background: #000; object-fit: contain;"
                         poster="">
                         <source src="Tiktok-Challenge.mp4" type="video/mp4">
                         Your browser doesn't support video playback. <a href="https://www.tiktok.com/@indewildofficial/video/7543368825828429069" target="_blank">Watch on TikTok</a>
@@ -1462,14 +1511,14 @@
             </div>
             
             <div style="background: white; padding: 40px; border-radius: 12px; margin-top: 40px;">
-                <h4 style="font-size: 20px; font-weight: 600; color: #cc99ff; margin-bottom: 10px; text-align: center;">Top 3 Winning Creative Submissions</h4>
+                <h4 style="font-size: 20px; font-weight: 600; color: #7A3FB0; margin-bottom: 10px; text-align: center;">Top 3 Winning Creative Submissions</h4>
                 <p style="font-size: 16px; color: #5a7a94; margin-bottom: 30px; text-align: center;">Most creative ads from our community creators, featured on PR list</p>
                 <div class="winners-grid">
                     <div class="winner-video">
                         <video 
                             controls 
                             preload="metadata"
-                            style="max-width: 325px; width: 100%; height: 740px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); background: #000; object-fit: contain;">
+                            style="max-width: 325px; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); background: #000; object-fit: contain;">
                             <source src="Winner-1.mp4" type="video/mp4">
                             Your browser doesn't support video playback. <a href="https://www.tiktok.com/@indewildofficial/video/7548183293317975326" target="_blank">Watch on TikTok</a>
                         </video>
@@ -1479,7 +1528,7 @@
                         <video 
                             controls 
                             preload="metadata"
-                            style="max-width: 325px; width: 100%; height: 740px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); background: #000; object-fit: contain;">
+                            style="max-width: 325px; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); background: #000; object-fit: contain;">
                             <source src="Winner-2.mp4" type="video/mp4">
                             Your browser doesn't support video playback. <a href="https://www.tiktok.com/@indewildofficial/video/7548264253535309086" target="_blank">Watch on TikTok</a>
                         </video>
@@ -1489,7 +1538,7 @@
                         <video 
                             controls 
                             preload="metadata"
-                            style="max-width: 325px; width: 100%; height: 740px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); background: #000; object-fit: contain;">
+                            style="max-width: 325px; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); background: #000; object-fit: contain;">
                             <source src="Winner 3.mp4" type="video/mp4">
                             Your browser doesn't support video playback. <a href="https://www.tiktok.com/@indewildofficial/video/7548477368399039775" target="_blank">Watch on TikTok</a>
                         </video>
@@ -1500,72 +1549,61 @@
             
             <div style="background: white; padding: 40px; border-radius: 12px; margin-top: 40px; text-align: center;">
                 <p style="font-size: 18px; color: #5a7a94;">45 sale posts from 160 pre-seeded creators within 72-hour window</p>
-                <p style="font-size: 48px; font-weight: 700; color: #cc99ff; margin-top: 20px;">28% Activation Rate</p>
+                <p style="font-size: 48px; font-weight: 700; color: #7A3FB0; margin-top: 20px;">28% Activation Rate</p>
                 <p style="font-size: 16px; color: #5a7a94; margin-top: 15px;">Nearly 2x industry standard for rapid campaigns</p>
             </div>
         </div>
     </section>
 
-    <!-- Results Section -->
+    <!-- 4. Impact -->
+    <div class="chap" id="impact"><div class="container"><span class="chap-n">4</span><p class="chap-t">Impact</p><p class="chap-q">What changed, and what did I learn?</p></div></div>
     <section class="results fade-in" id="results">
         <div class="container">
-            <h2>Campaign Impact</h2>
-            <p style="font-size: 20px; color: #5a7a94; margin-bottom: 60px;">Comprehensive campaign summary: execution, reach, and business results</p>
-            
-            <h3 style="font-size: 18px; color: #5a7a94; margin-bottom: 30px; font-weight: 600;">Campaign Execution</h3>
-            <div class="stats-grid">
-                <div class="stat-card purple">
-                    <div class="stat-number">72</div>
-                    <div class="stat-label">Hour Execution</div>
+            <h2>2024 Had the Bigger Day.<br>2025 Had the Bigger Weekend.</h2>
+            <p class="lead">In 2024, one day made more than half of the five-day total. In 2025 the best day was smaller, but people kept buying through Labor Day, so the five days together brought in more.</p>
+
+            <div class="sale">
+                <div class="sale-nums">
+                    <div class="n25"><span>2025, five days</span><b>$112K</b><p>About 13% more. The best day, $36K, was 32% of it.</p></div>
+                    <div class="n24"><span>2024, same five days</span><b>$99K</b><p>The best day, $52K, was 53% of it.</p></div>
                 </div>
-                <div class="stat-card orange">
-                    <div class="stat-number">160+</div>
-                    <div class="stat-label">Creators Seeded</div>
+                <div class="sale-chart">
+                    <p class="sale-t">Store sales per day, August 28 to September 1</p>
+                    <div class="key"><span><i class="b25"></i>2025</span><span><i class="b24"></i>2024</span></div>
+                    <div class="plot"><div class="grid" aria-hidden="true"><u style="bottom:0.00%"><s>$0</s></u><u style="bottom:33.33%"><s>$20K</s></u><u style="bottom:66.67%"><s>$40K</s></u><u style="bottom:100.00%"><s>$60K</s></u></div>
+                        <div class="day" tabindex="0" aria-label="Aug 28: about $11K in 2024, about $28K in 2025"><div class="pair"><i class="b24" style="height:18.5%"></i><i class="b25" style="height:46.0%"></i></div><span>Aug 28</span><div class="tipp"><strong>Aug 28</strong>2025: about $28K<br>2024: about $11K</div></div>
+                        <div class="day" tabindex="0" aria-label="Aug 29: about $52K in 2024, about $36K in 2025"><div class="pair"><i class="b24" style="height:87.2%"><em>$52K</em></i><i class="b25" style="height:60.3%"><em>$36K</em></i></div><span>Aug 29</span><div class="tipp"><strong>Aug 29</strong>2025: about $36K<br>2024: about $52K</div></div>
+                        <div class="day" tabindex="0" aria-label="Aug 30: about $24K in 2024, about $18K in 2025"><div class="pair"><i class="b24" style="height:40.7%"></i><i class="b25" style="height:30.8%"></i></div><span>Aug 30</span><div class="tipp"><strong>Aug 30</strong>2025: about $18K<br>2024: about $24K</div></div>
+                        <div class="day" tabindex="0" aria-label="Aug 31: about $9K in 2024, about $11K in 2025"><div class="pair"><i class="b24" style="height:14.7%"></i><i class="b25" style="height:17.8%"></i></div><span>Aug 31</span><div class="tipp"><strong>Aug 31</strong>2025: about $11K<br>2024: about $9K</div></div>
+                        <div class="day" tabindex="0" aria-label="Sep 1: about $2K in 2024, about $19K in 2025"><div class="pair"><i class="b24" style="height:3.5%"><em>$2K</em></i><i class="b25" style="height:31.3%"><em>$19K</em></i></div><span>Sep 1</span><div class="tipp"><strong>Sep 1</strong>2025: about $19K<br>2024: about $2K</div></div>
+                    </div>
                 </div>
-                <div class="stat-card blue">
-                    <div class="stat-number">45</div>
-                    <div class="stat-label">TikTok Sale Posts</div>
-                </div>
-                <div class="stat-card pink">
-                    <div class="stat-number">481K+</div>
-                    <div class="stat-label">Total Views</div>
-                </div>
+                <p class="sale-note">Total store sales, read from the Shopify chart, so daily figures are approximate. In 2025, early bird shopping opened August 28 and the full sale August 29. The 2024 figures cover the same dates. The campaign and the sale ran together, so the campaign shares the credit.</p>
             </div>
-            
-            <!-- Revenue Distribution Chart -->
-            <div style="background: white; padding: 50px; border-radius: 12px; margin-top: 60px;">
-                <h3 style="font-size: 24px; font-weight: 700; color: #1c4e89; margin-bottom: 20px;">Campaign Analytics</h3>
-                
-                <!-- Chart Title -->
-                <h4 style="font-size: 18px; font-weight: 600; color: #cc99ff; margin-bottom: 10px;">Complete Shopify Dashboard: Labor Day Campaign Impact</h4>
-                <p style="font-size: 14px; color: #5a7a94; margin-bottom: 30px;">Real-time data from Indē Wild Shopify Analytics (Jul 1 - Sep 10, 2025)</p>
-                
+
+            <details class="season"><summary><b>See the whole summer</b><span>$344.7K from July 1 to September 10, up 30% on 2024</span></summary>
                 <!-- Animated Revenue Chart -->
                 <div class="rev-chart-wrap" id="revChartWrap">
                     <svg class="rev-chart-svg" id="revChart" viewBox="0 0 960 440" preserveAspectRatio="xMidYMid meet"></svg>
                     <div class="rev-tooltip" id="revTooltip"></div>
                 </div>
                 
-                <!-- Key Insights -->
-                <div class="strategy-comparison" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
-                    <div style="background: #f0edf5; padding: 25px; border-radius: 8px; border-left: 4px solid #1c4e89;">
-                        <h5 style="font-size: 16px; font-weight: 700; color: #1c4e89; margin-bottom: 10px;">📈 Revenue Spike</h5>
-                        <p style="font-size: 14px; color: #5a7a94; margin-bottom: 10px;">The Labor Day campaign (Aug 30-31) created a clear revenue spike visible in the "Total sales over time" graph, with sustained momentum carrying into early September.</p>
-                        <p style="font-size: 14px; color: #1c4e89; font-weight: 600;">→ Result: $344,729.80 total sales (+30% YoY)</p>
-                    </div>
-                    <div style="background: #f5eef3; padding: 25px; border-radius: 8px; border-left: 4px solid #cc99ff;">
-                        <h5 style="font-size: 16px; font-weight: 700; color: #cc99ff; margin-bottom: 10px;">🎯 Multi-Channel Success</h5>
-                        <p style="font-size: 14px; color: #5a7a94; margin-bottom: 10px;">TikTok Shop was a net-new channel, live for the first time during this campaign: $676.65 in direct first-weeks attribution against 481K+ views. The point of the push was standing the channel up and proving creator demand, with the reach feeding the online store alongside it.</p>
-                        <p style="font-size: 14px; color: #1c4e89; font-weight: 600;">→ Result: A new creator-commerce channel live and measurable</p>
-                    </div>
-                </div>
-                
-                <p style="font-size: 14px; color: #5a7a94; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e8ddd0; text-align: center;">Campaign contributed to strong Q3 performance across key metrics: $344,729.80 total sales (+30% YoY)</p>
+            </details>
+
+            <h3 class="sub">What the campaign did</h3>
+            <div class="stats-grid">
+                <div class="stat-card purple"><div class="stat-number">481K+</div><div class="stat-label">Views</div></div>
+                <div class="stat-card orange"><div class="stat-number">45</div><div class="stat-label">Sale posts</div></div>
+                <div class="stat-card blue"><div class="stat-number">28%</div><div class="stat-label">Creator activation rate</div></div>
+                <div class="stat-card pink"><div class="stat-number">+20%</div><div class="stat-label">Store conversion rate, Jul 1 to Sep 10</div></div>
+            </div>
+            <div class="channel">
+                <h3>A new channel, still small</h3>
+                <p>TikTok Shop was brand new, and brought in $679 of the $344.7K by September 10. It has since reached $5.9K and 186 items sold in total, and the account grew from 867 followers before the campaign to 4,600+. The early win was proving that creators would post, and that people would watch.</p>
             </div>
         </div>
     </section>
 
-    <!-- Learnings Section -->
     <section class="learnings fade-in" id="learnings">
         <div class="container">
             <h2>Key Learnings</h2>
@@ -1577,7 +1615,7 @@
             
             <div class="learning-card">
                 <h4>✓ Timing matters</h4>
-                <p>Staggered creator posts across weekend captured different shopping behaviors vs. single-day blast</p>
+                <p>Creators posted across the weekend, and sales spread over five days instead of resting on one</p>
             </div>
             
             <div class="learning-card">
@@ -1593,13 +1631,7 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <h3>Anisha Subberwal</h3>
-        <p style="margin: 20px 0;">MBA Candidate, Columbia Business School 2026</p>
-        <p><a href="/cdn-cgi/l/email-protection#43223074757b7a032430216d202c2f362e212a226d262736"><span class="__cf_email__" data-cfemail="3f5e4c080907067f584c5d115c50534a525d565e115a5b4a">[email&#160;protected]</span></a> | +1 (646) 512-1483</p>
-    </footer>
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         // Fade in animations on scroll
         const observerOptions = {
             threshold: 0.1,
@@ -1771,15 +1803,16 @@
             var tip = document.getElementById('revTooltip');
             if (!svg || !wrap) return;
 
-            // ── Hardcoded data ──
-            var d25 = [3000,4500,3200,2800,2000,5000,1800,1200,1500,1000,1200,1400,1100,900,1300,6500,7000,1200,900,800,1100,1000,1400,1200,900,1000,1100,800,900,1200,3000,4000,5000,3500,2800,2200,1000,900,1100,800,1200,1000,900,1100,800,1000,1200,900,1100,1000,800,1200,900,1000,1100,3000,5000,8000,14000,22000,34000,26000,16000,8000,4000,5000,6000,3500,2000,1800,1500,1200];
-            var d24 = [1200,1800,1000,800,700,2000,800,600,700,500,800,900,600,500,700,1500,1800,600,500,600,700,500,600,700,500,600,700,600,500,700,600,500,600,700,600,500,600,700,600,500,700,600,500,600,700,600,500,600,700,600,500,600,700,800,900,1200,2000,4000,55000,5000,1500,500,300,200,300,200,300,200,300,200,300];
+            // ── Daily sales traced from the Shopify chart (approximate) ──
+            var d25 = [3600, 3500, 2500, 3600, 2900, 8200, 3100, 2900, 2600, 3400, 3400, 2900, 3000, 2000, 2500, 2500, 2400, 10900, 5700, 8000, 3600, 3400, 2300, 2900, 3400, 5200, 5200, 6300, 5100, 4400, 3600, 3400, 3400, 4600, 3600, 1900, 4000, 2500, 3600, 3800, 2900, 3600, 4300, 2700, 3600, 3100, 3300, 2900, 2900, 2900, 2900, 2700, 2700, 2700, 3100, 2300, 2700, 2800, 27600, 36200, 18500, 10700, 18800, 4000, 1300, 1300, 1200, 2500, 5000, 2400, 2500, 800];
+            var d24 = [2100, 1000, 1500, 1800, 1400, 1600, 2100, 2000, 2100, 2400, 1300, 1300, 1200, 1500, 1500, 1500, 1600, 1700, 1400, 1600, 2200, 1400, 2000, 2500, 3000, 3400, 4100, 3400, 3800, 2600, 2800, 1900, 2400, 3000, 2800, 2600, 2600, 3400, 4400, 6500, 7100, 5400, 6500, 2700, 3200, 3100, 3300, 2900, 2900, 2900, 2900, 2700, 2700, 2700, 3100, 2300, 2700, 4500, 11100, 52350, 24400, 8800, 2100, 1300, 1100, 1300, 1500, 1700, 2600, 1500, 1600, 1600];
 
-            var W = 960, H = 440;
+            var small = window.innerWidth < 700, W = small ? 480 : 960, H = 440;
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H);
             var pad = {top: 24, right: 24, bottom: 58, left: 56};
             var cw = W - pad.left - pad.right;
             var ch = H - pad.top - pad.bottom;
-            var maxY = Math.ceil(Math.max.apply(null, d25.concat(d24)) * 1.1 / 1000) * 1000;
+            var maxY = 60000;
             var n25 = d25.length, n24 = d24.length;
             var totalPts = Math.max(n25, n24);
 
@@ -1829,21 +1862,21 @@
             for (var t = 0; t < yT.length; t++) {
                 var gy = y(yT[t]);
                 if (yT[t] > 0) s += '<line x1="'+pad.left+'" y1="'+gy+'" x2="'+(W-pad.right)+'" y2="'+gy+'" stroke="#e8ddd0" stroke-width="0.7"/>';
-                s += '<text x="'+(pad.left-8)+'" y="'+(gy+4)+'" text-anchor="end" fill="#8a9bb5" font-family="Raleway,sans-serif" font-size="10.5">'+fmtK(yT[t])+'</text>';
+                s += '<text x="'+(pad.left-8)+'" y="'+(gy+4)+'" text-anchor="end" fill="#5a7a94" font-family="Raleway,sans-serif" font-size="15">'+fmtK(yT[t])+'</text>';
             }
 
             // X labels
             var xL = [{i:0,l:'Jul 1'},{i:5,l:'Jul 6'},{i:10,l:'Jul 11'},{i:15,l:'Jul 16'},{i:20,l:'Jul 21'},{i:25,l:'Jul 26'},{i:30,l:'Jul 31'},{i:35,l:'Aug 5'},{i:40,l:'Aug 10'},{i:45,l:'Aug 15'},{i:50,l:'Aug 20'},{i:55,l:'Aug 25'},{i:60,l:'Aug 30'},{i:65,l:'Sep 4'},{i:70,l:'Sep 9'}];
-            for (var j = 0; j < xL.length; j++) {
+            for (var j = 0; j < xL.length; j += small ? 5 : 2) {
                 var lx = x(xL[j].i);
-                s += '<text x="'+lx+'" y="'+(H-pad.bottom+20)+'" text-anchor="middle" fill="#8a9bb5" font-family="Raleway,sans-serif" font-size="10">'+xL[j].l+'</text>';
+                s += '<text x="'+lx+'" y="'+(H-pad.bottom+20)+'" text-anchor="middle" fill="#5a7a94" font-family="Raleway,sans-serif" font-size="15">'+xL[j].l+'</text>';
             }
             // Baseline axis
             s += '<line x1="'+pad.left+'" y1="'+(H-pad.bottom)+'" x2="'+(W-pad.right)+'" y2="'+(H-pad.bottom)+'" stroke="#e8ddd0" stroke-width="0.7"/>';
 
             // ── 2024 dashed line (drawn first) ──
             var dl24 = l24.len.toFixed(0);
-            s += '<path d="'+l24.d+'" fill="none" stroke="#cc99ff" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4" style="stroke-dashoffset:'+dl24+'">';
+            s += '<path d="'+l24.d+'" fill="none" stroke="#B98A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4" style="stroke-dashoffset:'+dl24+'">';
             s += '<animate id="a24" attributeName="stroke-dashoffset" from="'+dl24+'" to="0" dur="1.2s" fill="freeze" begin="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1"/>';
             s += '</path>';
 
@@ -1854,47 +1887,25 @@
 
             // ── 2025 solid line (drawn second) ──
             var dl25 = l25.len.toFixed(0);
-            s += '<path d="'+l25.d+'" fill="none" stroke="#cc99ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dl25+'" stroke-dashoffset="'+dl25+'">';
+            s += '<path d="'+l25.d+'" fill="none" stroke="#7A3FB0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dl25+'" stroke-dashoffset="'+dl25+'">';
             s += '<animate id="a25" attributeName="stroke-dashoffset" from="'+dl25+'" to="0" dur="2s" fill="freeze" begin="a24.end" calcMode="spline" keySplines="0.42 0 0.58 1"/>';
             s += '</path>';
 
             // ── Annotations (fade in after 2025 completes) ──
             s += '<g id="revAnnotations" style="transition:opacity 0.2s">';
 
-            // 1. Baseline label — centered over days 15–45
-            var blX = (x(15) + x(45)) / 2, blY2 = y(0) - 10;
-            s += '<text x="'+blX+'" y="'+blY2+'" text-anchor="middle" fill="#b0a898" font-family="Raleway,sans-serif" font-size="11" font-style="italic" opacity="0">';
-            s += '\u2190 weeks with no TikTok presence \u2192';
-            s += '<animate attributeName="opacity" from="0" to="1" dur="0.4s" fill="freeze" begin="a25.end"/>';
-            s += '</text>';
-
-            // 2. 2025 peak dot + callout (day 60)
-            var pkX = x(60), pkY = y(34000);
-            s += '<g opacity="0">';
-            s += '<animate attributeName="opacity" from="0" to="1" dur="0.4s" fill="freeze" begin="a25.end"/>';
-            s += '<circle cx="'+pkX+'" cy="'+pkY+'" r="4.5" fill="#cc99ff" stroke="#fff" stroke-width="2"/>';
-            // Callout box — positioned above the dot
-            var bx = pkX - 120, by2 = pkY - 52;
-            s += '<rect x="'+bx+'" y="'+by2+'" width="240" height="42" rx="6" fill="rgba(28,78,137,0.92)"/>';
-            s += '<text x="'+(bx+12)+'" y="'+(by2+16)+'" fill="#fff" font-family="Raleway,sans-serif" font-size="10.5" font-weight="700">Aug 29\u2013Sep 1 \u00b7 Labor Day Sale</text>';
-            s += '<text x="'+(bx+12)+'" y="'+(by2+32)+'" fill="rgba(255,255,255,0.75)" font-family="Raleway,sans-serif" font-size="10.5">community kept buying into September</text>';
-            s += '</g>';
-
-            // 3. 2024 spike label (day 59 = peak in 2024 data, $55K)
-            var spX = x(59), spY = y(55000);
-            s += '<g opacity="0">';
-            s += '<animate attributeName="opacity" from="0" to="1" dur="0.4s" fill="freeze" begin="a25.end"/>';
-            s += '<text x="'+(spX-10)+'" y="'+(spY+4)+'" text-anchor="end" fill="#8a9bb5" font-family="Raleway,sans-serif" font-size="10" font-style="italic">2024: spike, no tail \u2192</text>';
-            s += '</g>';
+            var lab = function (tx, ty, t, w) { return '<text x="'+tx+'" y="'+ty+'" text-anchor="end" fill="#1c4e89" font-family="Raleway,sans-serif" font-size="15" font-weight="700" opacity="0">'+t+'<animate attributeName="opacity" from="0" to="1" dur="0.4s" fill="freeze" begin="a25.end"/></text>'; };
+            s += lab(x(59) - 14, y(52350) + 14, '2024: $52K in a day');
+            s += lab(x(58) - 12, y(30000), '2025: a longer sale');
 
             s += '</g>'; // close #revAnnotations
 
             // Legend
             var lgY = H - 10, lgC = W / 2;
-            s += '<line x1="'+(lgC-155)+'" y1="'+lgY+'" x2="'+(lgC-125)+'" y2="'+lgY+'" stroke="#cc99ff" stroke-width="2.2"/>';
-            s += '<text x="'+(lgC-120)+'" y="'+(lgY+4)+'" fill="#5a7a94" font-family="Raleway,sans-serif" font-size="10.5">Jul 1\u2013Sep 10, 2025</text>';
-            s += '<line x1="'+(lgC+35)+'" y1="'+lgY+'" x2="'+(lgC+65)+'" y2="'+lgY+'" stroke="#cc99ff" stroke-width="1.8" stroke-opacity="0.45" stroke-dasharray="6,4"/>';
-            s += '<text x="'+(lgC+70)+'" y="'+(lgY+4)+'" fill="#5a7a94" font-family="Raleway,sans-serif" font-size="10.5">Jul 1\u2013Sep 30, 2024</text>';
+            s += '<line x1="'+(lgC-155)+'" y1="'+lgY+'" x2="'+(lgC-125)+'" y2="'+lgY+'" stroke="#7A3FB0" stroke-width="2.4"/>';
+            s += '<text x="'+(lgC-120)+'" y="'+(lgY+4)+'" fill="#5a7a94" font-family="Raleway,sans-serif" font-size="15">2025</text>';
+            s += '<line x1="'+(lgC+35)+'" y1="'+lgY+'" x2="'+(lgC+65)+'" y2="'+lgY+'" stroke="#B98A3E" stroke-width="2" stroke-dasharray="6,4"/>';
+            s += '<text x="'+(lgC+70)+'" y="'+(lgY+4)+'" fill="#5a7a94" font-family="Raleway,sans-serif" font-size="15">2024</text>';
 
             // Hit areas
             s += '<g id="revHit">';
@@ -1911,8 +1922,8 @@
                 r.addEventListener('mouseenter', function() {
                     var i = +this.getAttribute('data-i');
                     var dt = dayLabel(i);
-                    var t25 = i < n25 ? '$' + d25[i].toLocaleString() : '\u2014';
-                    var t24 = i < n24 ? '$' + d24[i].toLocaleString() : '\u2014';
+                    var t25 = i < n25 ? 'about $' + (d25[i]/1000).toFixed(1) + 'K' : '\u2014';
+                    var t24 = i < n24 ? 'about $' + (d24[i]/1000).toFixed(1) + 'K' : '\u2014';
                     tip.innerHTML = '<b>' + dt + '</b><br>2025: ' + t25 + '<br>2024: ' + t24;
                     tip.style.opacity = '1';
                     if (annot) annot.style.opacity = '0';

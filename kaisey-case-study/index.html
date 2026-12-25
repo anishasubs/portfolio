@@ -471,29 +471,6 @@
             line-height: 1.5;
         }
 
-        /* ── Footer ──────────────────────────────────────────── */
-        footer {
-            background: var(--navy);
-            color: var(--cream);
-            padding: 60px 40px;
-            text-align: center;
-        }
-        footer h3 {
-            font-family: 'Bodoni Moda', serif;
-            font-size: 1.8rem;
-            margin-bottom: 0.75rem;
-        }
-        footer p {
-            font-size: 1rem;
-            opacity: 0.85;
-        }
-        footer a {
-            color: #c4b3e0;
-            text-decoration: none;
-        }
-        footer a:hover {
-            text-decoration: underline;
-        }
 
         /* ── Fade-in animation ───────────────────────────────── */
         .fade-in {
@@ -1195,6 +1172,40 @@
         .ct-task { display: grid; gap: 0.6rem; justify-items: center; color: var(--navy); } .ct-task .was { color: var(--text-secondary); text-decoration: line-through; } .ct-task em { font-style: normal; color: var(--violet); }
         .ct-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; } .ct-btns span { padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid #E6E6EE; background: #fff; font-size: 0.85rem; font-weight: 600; color: var(--navy); } .ct-btns span:first-child { background: #0E0E12; border-color: #0E0E12; color: #FAFAFC; }
         @media (max-width: 900px) { .control { grid-template-columns: 1fr; } .ct-ui { min-height: 96px; } }
+        /* ── Story format: summary, chapters, go deeper ────── */
+        .short { min-height: 0; display: block; padding: 72px 0 80px; background: #FAFAFC; }
+        .short .container, .chap .container, .deep > summary .container { width: 100%; box-sizing: border-box; padding-left: 40px; padding-right: 40px; }
+        .short .sv-t { display: block; font-family: 'Instrument Sans', sans-serif; font-size: 17px; font-weight: 700; color: #5B4CF0; margin: 0 0 20px; }
+        .sv { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 0; padding: 0; }
+        .sv li { margin: 0; padding: 0; } .sv li::before { content: none; }
+        .sv a { display: block; height: 100%; box-sizing: border-box; padding: 24px 22px 26px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DDDCE8; color: #0E0E12; text-decoration: none; text-align: left; transition: border-color .2s ease, transform .2s ease; }
+        .sv a:hover, .sv a:focus-visible { border-color: #5B4CF0; transform: translateY(-2px); }
+        .sv span { display: block; font-family: 'Instrument Sans', sans-serif; font-size: 14px; font-weight: 700; color: #5E5E6E; }
+        .sv b { display: block; font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1; margin: 12px 0 10px; color: #0E0E12; }
+        .sv p { font-family: 'Instrument Sans', sans-serif; font-size: 16px; line-height: 1.5; color: #0E0E12; margin: 0; }
+        .sv .is-sum a { background: #0E0E12; border-color: #0E0E12; } .sv .is-sum span, .sv .is-sum b, .sv .is-sum p { color: #FAFAFC; }
+        .chap { background: linear-gradient(90deg, #0E0E12, #4A3CD6); scroll-margin-top: 52px; }
+        .chap .container { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 28px; align-items: center; padding-top: 30px; padding-bottom: 30px; }
+        .chap-n { grid-row: 1 / 3; font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 92px; line-height: 1; color: #fff; font-variant-numeric: lining-nums; }
+        .chap .chap-t { font-family: 'Instrument Sans', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.4; color: #fff; margin: 0; align-self: end; }
+        .chap .chap-q { font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; color: #fff; margin: 0; align-self: start; }
+        .deep { border-top: 1px solid #DDDCE8; }
+        .deep > summary { list-style: none; cursor: pointer; background: #F1F0FD; }
+        .deep > summary::-webkit-details-marker { display: none; }
+        .deep > summary .container { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 24px; align-items: center; padding-top: 24px; padding-bottom: 24px; }
+        .deep > summary b { font-family: 'Instrument Sans', sans-serif; color: #5B4CF0; font-size: 17px; white-space: nowrap; }
+        .deep > summary .container > span { font-family: 'Instrument Sans', sans-serif; font-size: 17px; line-height: 1.45; color: #0E0E12; }
+        .deep > summary .container::after { content: "+"; font-family: 'Instrument Sans', sans-serif; font-size: 30px; line-height: 1; color: #5B4CF0; }
+        .deep[open] > summary .container::after { content: "\2212"; }
+        .deep > summary:focus-visible { outline: 2px solid #5B4CF0; outline-offset: -4px; }
+        @media (max-width: 980px) { .sv { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (max-width: 680px) {
+            .short { padding: 52px 0 60px; } .sv { grid-template-columns: minmax(0,1fr); }
+            .short .container, .chap .container, .deep > summary .container { padding-left: 24px; padding-right: 24px; }
+            .chap .container { column-gap: 18px; padding-top: 22px; padding-bottom: 22px; } .chap-n { font-size: 66px; }
+            .deep > summary .container { grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px; } .deep > summary .container > span { grid-row: 2; font-size: 16px; } .deep > summary .container::after { grid-row: 1 / 3; grid-column: 2; }
+        }
+        .chap-q, .sv b { letter-spacing: -0.02em; }
     </style>
 </head>
 <body>
@@ -1242,7 +1253,21 @@
         </div>
     </section>
 
-    <!-- ═══ 2. THE PROBLEM ═══ -->
+    <!-- The short version -->
+    <section class="short">
+        <div class="container">
+            <span class="sv-t">The short version</span>
+            <ol class="sv">
+                <li><a href="#context"><span>1. Context</span><b>Four demands</b><p>Classes, recruiting, friends and sleep compete for one student&rsquo;s week.</p></a></li>
+                <li><a href="#insight"><span>2. Insight</span><b>A smarter layer</b><p>Students already have a calendar. What it doesn&rsquo;t know is what matters most to them.</p></a></li>
+                <li><a href="#solution"><span>3. Solution</span><b>You decide</b><p>Kaisey suggests the changes. Nothing moves until the student accepts.</p></a></li>
+                <li class="is-sum"><a href="#impact"><span>4. Impact</span><b>4% to 16%</b><p>of the week spent on recruiting, in a sample week. The closed beta tests it on real ones.</p></a></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 1. Context -->
+    <div class="chap" id="context"><div class="container"><span class="chap-n">1</span><p class="chap-t">Context</p><p class="chap-q">What gets lost in a busy week?</p></div></div>
     <section class="problem" id="problem">
         <div class="container fade-in">
             <div class="solves-head">
@@ -1289,7 +1314,8 @@
         </div>
     </section>
 
-    <!-- ═══ 3. THE SOLUTION ═══ -->
+    <!-- 2. Insight -->
+    <div class="chap" id="insight"><div class="container"><span class="chap-n">2</span><p class="chap-t">Insight</p><p class="chap-q">What does a calendar not know?</p></div></div>
     <section class="solution" id="layer">
         <div class="container fade-in">
             <span class="section-tag">The idea</span>
@@ -1374,7 +1400,53 @@
         <div class="card-fly" aria-hidden="true"><span class="cat-block cat-academics"></span><span class="cat-block cat-recruiting"></span><span class="cat-block cat-social"></span><span class="cat-block cat-wellness"></span></div>
     </section>
 
-    <!-- ═══ BRANDING ═══ -->
+    <!-- 3. Solution -->
+    <div class="chap" id="solution"><div class="container"><span class="chap-n">3</span><p class="chap-t">Solution</p><p class="chap-q">How does it help without taking over?</p></div></div>
+    <section class="decisions">
+        <div class="container fade-in">
+            <span class="section-tag">The strategy</span>
+            <h2 class="section-title">Kaisey Suggests. <span style="white-space:nowrap">You Decide.</span></h2>
+            <p class="section-desc">An AI could run the whole calendar. But priorities are personal, and they change between a morning lecture and an afternoon coffee chat. So Kaisey does the sorting, and the student makes every call.</p>
+            <ol class="control">
+                <li>
+                    <div class="ct-ui" aria-hidden="true"><div class="focus-chips"><span><i style="background:var(--k-academics)"></i>Academics</span><span class="is-on"><i style="background:var(--k-recruiting)"></i>Recruiting</span><span><i style="background:var(--k-social)"></i>Social</span><span><i style="background:var(--k-wellness)"></i>Wellness</span></div></div>
+                    <h3>You set the priority</h3>
+                    <p>One tap picks your focus. No ranking every event.</p>
+                </li>
+                <li>
+                    <div class="ct-ui" aria-hidden="true"><div class="ct-task"><b>Networking</b><div class="focus-chips"><span class="was"><i style="background:var(--k-social)"></i>Social</span><em>&rarr;</em><span><i style="background:var(--k-recruiting)"></i>Recruiting</span></div></div></div>
+                    <h3>You correct the AI</h3>
+                    <p>Change any category, length or time it gets wrong.</p>
+                </li>
+                <li>
+                    <div class="ct-ui" aria-hidden="true"><div class="ct-btns"><span>Accept plan</span><span>Dismiss</span></div></div>
+                    <h3>You approve the plan</h3>
+                    <p>No suggestion reaches your calendar until you accept it.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="demo" id="demo">
+        <div class="container fade-in">
+            <span class="section-tag">Demo</span>
+            <h2 class="section-title">See Kaisey in Action</h2>
+            <p class="section-desc" style="margin-bottom: 1.5rem;">A student asks for more recruiting time. Kaisey finds it.</p>
+
+            <div class="video-wrapper">
+                <video controls preload="metadata" playsinline poster="../kaisey/kaisey-demo-poster.jpg">
+                    <source src="../kaisey/kaisey-demo.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <a href="../kaisey/index.html" class="cta-btn cta-primary" target="_blank" style="background: var(--violet); color: white;">Try the Live App &rarr;</a>
+            </div>
+            <p class="demo-note">Designed in Figma. Built in React with OpenAI and two-way Google Calendar sync. Calendar data goes to OpenAI to make suggestions.</p>
+        </div>
+    </section>
+
     <section class="brand" id="branding">
         <div class="container fade-in">
             <span class="section-tag">The brand</span>
@@ -1418,54 +1490,23 @@
         </div>
     </section>
 
-    <!-- ═══ STRATEGY ═══ -->
-    <section class="decisions">
+    <details class="deep"><summary><span class="container"><b>Go deeper</b><span>What each design and build tool was for</span></span></summary>
+    <section class="tools" id="tools">
         <div class="container fade-in">
-            <span class="section-tag">The strategy</span>
-            <h2 class="section-title">Kaisey Suggests. <span style="white-space:nowrap">You Decide.</span></h2>
-            <p class="section-desc">An AI could run the whole calendar. But priorities are personal, and they change between a morning lecture and an afternoon coffee chat. So Kaisey does the sorting, and the student makes every call.</p>
-            <ol class="control">
-                <li>
-                    <div class="ct-ui" aria-hidden="true"><div class="focus-chips"><span><i style="background:var(--k-academics)"></i>Academics</span><span class="is-on"><i style="background:var(--k-recruiting)"></i>Recruiting</span><span><i style="background:var(--k-social)"></i>Social</span><span><i style="background:var(--k-wellness)"></i>Wellness</span></div></div>
-                    <h3>You set the priority</h3>
-                    <p>One tap picks your focus. No ranking every event.</p>
-                </li>
-                <li>
-                    <div class="ct-ui" aria-hidden="true"><div class="ct-task"><b>Networking</b><div class="focus-chips"><span class="was"><i style="background:var(--k-social)"></i>Social</span><em>&rarr;</em><span><i style="background:var(--k-recruiting)"></i>Recruiting</span></div></div></div>
-                    <h3>You correct the AI</h3>
-                    <p>Change any category, length or time it gets wrong.</p>
-                </li>
-                <li>
-                    <div class="ct-ui" aria-hidden="true"><div class="ct-btns"><span>Accept plan</span><span>Dismiss</span></div></div>
-                    <h3>You approve the plan</h3>
-                    <p>No suggestion reaches your calendar until you accept it.</p>
-                </li>
-            </ol>
+            <span class="section-tag">The toolkit</span>
+            <h2 class="section-title">What Each Tool Was For</h2>
+            <dl class="tl">
+                <div><dt>Design</dt><dd><b>Figma</b><span>Wireframes, screens and the logo</span></dd><dd><b>Figma Make</b><span>First working version of the app</span></dd><dd><b>Blender</b><span>3D logo animation</span></dd></div>
+                <div><dt>Build</dt><dd><b>Claude Code + Figma MCP</b><span>Turning designs into code</span></dd><dd><b>React, Vite, Tailwind</b><span>The app itself</span></dd><dd><b>Framer Motion</b><span>Motion inside the app</span></dd></div>
+                <div><dt>Connect</dt><dd><b>OpenAI API</b><span>Reads a brain dump, proposes a plan</span></dd><dd><b>Google Auth</b><span>Sign-in and calendar access</span></dd><dd><b>Google Calendar API</b><span>Reads events, writes changes back</span></dd><dd><b>Oura API</b><span>Optional sleep and readiness</span></dd></div>
+                <div><dt>Show</dt><dd><b>Remotion</b><span>Original product demo video</span></dd><dd><b>Playwright</b><span>App captures for demos</span></dd></div>
+            </dl>
         </div>
     </section>
+    </details>
 
-    <!-- ═══ 5. DEMO / VIDEO ═══ -->
-    <section class="demo" id="demo">
-        <div class="container fade-in">
-            <span class="section-tag">Demo</span>
-            <h2 class="section-title">See Kaisey in Action</h2>
-            <p class="section-desc" style="margin-bottom: 1.5rem;">A student asks for more recruiting time. Kaisey finds it.</p>
-
-            <div class="video-wrapper">
-                <video controls preload="metadata" playsinline poster="../kaisey/kaisey-demo-poster.jpg">
-                    <source src="../kaisey/kaisey-demo.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-
-            <div style="margin-top: 2rem;">
-                <a href="../kaisey/index.html" class="cta-btn cta-primary" target="_blank" style="background: var(--violet); color: white;">Try the Live App &rarr;</a>
-            </div>
-            <p class="demo-note">Designed in Figma. Built in React with OpenAI and two-way Google Calendar sync. Calendar data goes to OpenAI to make suggestions.</p>
-        </div>
-    </section>
-
-    <!-- ═══ WHAT'S NEXT ═══ -->
+    <!-- 4. Impact -->
+    <div class="chap" id="impact"><div class="container"><span class="chap-n">4</span><p class="chap-t">Impact</p><p class="chap-q">How would I know it works?</p></div></div>
     <section class="roadmap">
         <div class="container fade-in">
             <span class="section-tag">Measuring impact</span>
@@ -1484,25 +1525,6 @@
         </div>
     </section>
 
-    <section class="tools" id="tools">
-        <div class="container fade-in">
-            <span class="section-tag">The toolkit</span>
-            <h2 class="section-title">What Each Tool Was For</h2>
-            <dl class="tl">
-                <div><dt>Design</dt><dd><b>Figma</b><span>Wireframes, screens and the logo</span></dd><dd><b>Figma Make</b><span>First working version of the app</span></dd><dd><b>Blender</b><span>3D logo animation</span></dd></div>
-                <div><dt>Build</dt><dd><b>Claude Code + Figma MCP</b><span>Turning designs into code</span></dd><dd><b>React, Vite, Tailwind</b><span>The app itself</span></dd><dd><b>Framer Motion</b><span>Motion inside the app</span></dd></div>
-                <div><dt>Connect</dt><dd><b>OpenAI API</b><span>Reads a brain dump, proposes a plan</span></dd><dd><b>Google Auth</b><span>Sign-in and calendar access</span></dd><dd><b>Google Calendar API</b><span>Reads events, writes changes back</span></dd><dd><b>Oura API</b><span>Optional sleep and readiness</span></dd></div>
-                <div><dt>Show</dt><dd><b>Remotion</b><span>Original product demo video</span></dd><dd><b>Playwright</b><span>App captures for demos</span></dd></div>
-            </dl>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <h3>Anisha Subberwal</h3>
-        <p style="margin: 20px 0;">MBA, Columbia Business School 2026</p>
-        <p><a href="mailto:anisha.subberwal2@gmail.com">anisha.subberwal2@gmail.com</a> | +1 (646) 512-1483</p>
-    </footer>
 
     <script>
     // The real app flow: screenshots (1280 x 800) stepped through with a cursor, plus the week filling up
